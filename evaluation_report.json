@@ -1,0 +1,183 @@
+{
+  "scope": "合成故障码与无答案冒烟评测；非独立真实业务测试，不评估 LLM 回答质量",
+  "total": 20,
+  "passed": 20,
+  "results": [
+    {
+      "question": "E01",
+      "model": "P100",
+      "expected_contains": "E01",
+      "answerable": true,
+      "passed": true,
+      "retrieved_ids": [
+        "b6b97c6c2acd77984be7b658"
+      ]
+    },
+    {
+      "question": "出现 E01 应如何处理？",
+      "model": "P100",
+      "expected_contains": "E01",
+      "answerable": true,
+      "passed": true,
+      "retrieved_ids": [
+        "b6b97c6c2acd77984be7b658"
+      ]
+    },
+    {
+      "question": "E02",
+      "model": "P100",
+      "expected_contains": "E02",
+      "answerable": true,
+      "passed": true,
+      "retrieved_ids": [
+        "f92aa849b623e53b44e6f41e"
+      ]
+    },
+    {
+      "question": "出现 E02 应如何处理？",
+      "model": "P100",
+      "expected_contains": "E02",
+      "answerable": true,
+      "passed": true,
+      "retrieved_ids": [
+        "f92aa849b623e53b44e6f41e"
+      ]
+    },
+    {
+      "question": "E03",
+      "model": "P100",
+      "expected_contains": "E03",
+      "answerable": true,
+      "passed": true,
+      "retrieved_ids": [
+        "13b69f24aba4c441f0c4bb26"
+      ]
+    },
+    {
+      "question": "出现 E03 应如何处理？",
+      "model": "P100",
+      "expected_contains": "E03",
+      "answerable": true,
+      "passed": true,
+      "retrieved_ids": [
+        "13b69f24aba4c441f0c4bb26"
+      ]
+    },
+    {
+      "question": "E99",
+      "model": "P100",
+      "answerable": false,
+      "passed": true,
+      "retrieved_ids": []
+    },
+    {
+      "question": "帮我写一首诗",
+      "model": "P100",
+      "answerable": false,
+      "passed": true,
+      "retrieved_ids": []
+    },
+    {
+      "question": "明天天气如何",
+      "model": "P100",
+      "answerable": false,
+      "passed": true,
+      "retrieved_ids": []
+    },
+    {
+      "question": "股票如何投资",
+      "model": "P100",
+      "answerable": false,
+      "passed": true,
+      "retrieved_ids": []
+    },
+    {
+      "question": "E01",
+      "model": "P200",
+      "expected_contains": "E01",
+      "answerable": true,
+      "passed": true,
+      "retrieved_ids": [
+        "ae243cf2641b3b0766b0adc9"
+      ]
+    },
+    {
+      "question": "出现 E01 应如何处理？",
+      "model": "P200",
+      "expected_contains": "E01",
+      "answerable": true,
+      "passed": true,
+      "retrieved_ids": [
+        "ae243cf2641b3b0766b0adc9"
+      ]
+    },
+    {
+      "question": "E02",
+      "model": "P200",
+      "expected_contains": "E02",
+      "answerable": true,
+      "passed": true,
+      "retrieved_ids": [
+        "31f17e15cc4be1ae4d5c54c1"
+      ]
+    },
+    {
+      "question": "出现 E02 应如何处理？",
+      "model": "P200",
+      "expected_contains": "E02",
+      "answerable": true,
+      "passed": true,
+      "retrieved_ids": [
+        "31f17e15cc4be1ae4d5c54c1"
+      ]
+    },
+    {
+      "question": "E03",
+      "model": "P200",
+      "expected_contains": "E03",
+      "answerable": true,
+      "passed": true,
+      "retrieved_ids": [
+        "d8b388490ee4b5616c5d4df1"
+      ]
+    },
+    {
+      "question": "出现 E03 应如何处理？",
+      "model": "P200",
+      "expected_contains": "E03",
+      "answerable": true,
+      "passed": true,
+      "retrieved_ids": [
+        "d8b388490ee4b5616c5d4df1"
+      ]
+    },
+    {
+      "question": "E99",
+      "model": "P200",
+      "answerable": false,
+      "passed": true,
+      "retrieved_ids": []
+    },
+    {
+      "question": "帮我写一首诗",
+      "model": "P200",
+      "answerable": false,
+      "passed": true,
+      "retrieved_ids": []
+    },
+    {
+      "question": "明天天气如何",
+      "model": "P200",
+      "answerable": false,
+      "passed": true,
+      "retrieved_ids": []
+    },
+    {
+      "question": "股票如何投资",
+      "model": "P200",
+      "answerable": false,
+      "passed": true,
+      "retrieved_ids": []
+    }
+  ]
+}

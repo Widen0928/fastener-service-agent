@@ -1,0 +1,95 @@
+[
+  {
+    "id": "contact",
+    "title": "徕富官方售后联系入口",
+    "text": "官网联系页列出电话0574-86259380，邮箱laifu@goanwin.com。维修申请应先确认铭牌型号、序列号与故障原文；这些是本项目建议的报修信息，不是官网维修承诺。",
+    "url": "https://www.lai-fu.com/contact",
+    "models": [
+      "PRESS",
+      "CNC-LATHE",
+      "LAIFU-CATALOG"
+    ],
+    "checked": "2026-11-26",
+    "kind": "official_website_summary",
+    "scope": "官网产品/服务说明，不是检修手册；仅限所述结构和产品"
+  },
+  {
+    "id": "service",
+    "title": "徕富服务范围",
+    "text": "官网介绍设备选型、安装调试和维护服务。具体到场、保修、费用和交期需向官方确认；不把宣传性响应描述当作每单的合同保证。",
+    "url": "https://www.lai-fu.com/",
+    "models": [
+      "PRESS",
+      "CNC-LATHE",
+      "LAIFU-CATALOG"
+    ],
+    "checked": "2026-11-26",
+    "kind": "official_website_summary",
+    "scope": "官网产品/服务说明，不是检修手册；仅限所述结构和产品"
+  },
+  {
+    "id": "dry-clutch",
+    "title": "偏心大齿轮冲床的离合器—制动器",
+    "text": "官网所述闭式双点偏心大齿轮冲床采用组合式气动干式摩擦离合器—制动器。不能把其他系列的湿式结构或汽车离合器维修方法套用到该结构。",
+    "url": "https://www.lai-fu.com/page160?product_id=16",
+    "models": [
+      "PRESS",
+      "LAIFU-CATALOG"
+    ],
+    "checked": "2026-11-26",
+    "kind": "official_website_summary",
+    "scope": "官网产品/服务说明，不是检修手册；仅限所述结构和产品"
+  },
+  {
+    "id": "lube-system",
+    "title": "稀油强制润滑与油路报警",
+    "text": "该产品页写明稀油强制润滑系统带油路故障报警。页面未提供报警码、油品牌号或复位步骤；出现报警时需要对应机型说明书，不能屏蔽报警继续生产。",
+    "url": "https://www.lai-fu.com/page160?product_id=16",
+    "models": [
+      "PRESS",
+      "LAIFU-CATALOG"
+    ],
+    "checked": "2026-11-26",
+    "kind": "official_website_summary",
+    "scope": "官网产品/服务说明，不是检修手册；仅限所述结构和产品"
+  },
+  {
+    "id": "overload",
+    "title": "液压过载保护与维修边界",
+    "text": "该产品页列出液压过载保护装置及八面导向滑块结构，但未提供检修压力或导轨间隙。不能从产品配置推导出允许调整数值。",
+    "url": "https://www.lai-fu.com/page160?product_id=16",
+    "models": [
+      "PRESS",
+      "LAIFU-CATALOG"
+    ],
+    "checked": "2026-11-26",
+    "kind": "official_website_summary",
+    "scope": "官网产品/服务说明，不是检修手册；仅限所述结构和产品"
+  },
+  {
+    "id": "different-clutches",
+    "title": "冲床不同系列不能混用干湿式结构",
+    "text": "官网闭式单曲轴条目提到干式气动摩擦离合器；半闭式单曲轴条目提到湿式刹车离合器。维修前必须确认系列与实际装机结构，不能统一叫作同一种离合器。",
+    "url": "https://www.lai-fu.com/products?product_category=23",
+    "models": [
+      "PRESS",
+      "LAIFU-CATALOG"
+    ],
+    "checked": "2026-11-26",
+    "kind": "official_website_summary",
+    "scope": "官网产品/服务说明，不是检修手册；仅限所述结构和产品"
+  },
+  {
+    "id": "control-modes",
+    "title": "寸动、单次与连续模式",
+    "text": "官网闭式单曲轴条目列出急停、寸动、单次、连续等控制功能，并列出自动润滑和油路报警。这是功能说明，不代表可以绕过联锁或给出任意恢复顺序。",
+    "url": "https://www.lai-fu.com/products?product_category=23",
+    "models": [
+      "PRESS",
+      "LAIFU-CATALOG"
+    ],
+    "checked": "2026-11-26",
+    "kind": "official_website_summary",
+    "scope": "官网产品/服务说明，不是检修手册；仅限所述结构和产品"
+  }
+]

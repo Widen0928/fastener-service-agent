@@ -1,0 +1,106 @@
+[
+  {
+    "id": "pump-a-e03",
+    "model": "P100",
+    "title": "P100 水泵维护手册",
+    "section": "3.2 E03",
+    "text": "P100 出现 E03 表示进水滤网堵塞。关闭电源，关闭进水阀，清洁滤网后复位。若仍报警，联系售后。",
+    "part": "FILTER-P100"
+  },
+  {
+    "id": "pump-b-e03",
+    "model": "P200",
+    "title": "P200 水泵维护手册",
+    "section": "4.1 E03",
+    "text": "P200 出现 E03 表示温度传感器异常。关闭电源并联系售后检修，不要自行拆卸传感器。",
+    "part": "SENSOR-P200"
+  },
+  {
+    "id": "pump-a-maint",
+    "model": "P100",
+    "title": "P100 水泵维护手册",
+    "section": "5.1 定期维护",
+    "text": "P100 每运行 200 小时检查滤网，每运行 1000 小时安排售后保养。维护前关闭电源。",
+    "part": null
+  },
+  {
+    "id": "P100-E01",
+    "model": "P100",
+    "title": "P100 故障码说明",
+    "section": "E01",
+    "text": "P100 出现 E01 表示电源电压异常。关闭电源，联系电工检查供电电压。",
+    "part": null
+  },
+  {
+    "id": "P100-E02",
+    "model": "P100",
+    "title": "P100 故障码说明",
+    "section": "E02",
+    "text": "P100 出现 E02 表示出水压力过低。关闭电源，检查出水管路是否漏水。",
+    "part": null
+  },
+  {
+    "id": "P200-E01",
+    "model": "P200",
+    "title": "P200 故障码说明",
+    "section": "E01",
+    "text": "P200 出现 E01 表示电机过载。关闭电源，联系售后检查电机。",
+    "part": null
+  },
+  {
+    "id": "P200-E02",
+    "model": "P200",
+    "title": "P200 故障码说明",
+    "section": "E02",
+    "text": "P200 出现 E02 表示水位过低。关闭电源，补充水箱水量后再启动。",
+    "part": null
+  },
+  {
+    "id": "P100-warranty",
+    "model": "P100",
+    "title": "P100 使用说明",
+    "section": "warranty",
+    "text": "P100 保修期限为购买后 12 个月。申请保修需提供设备编号和购买凭证。",
+    "part": null
+  },
+  {
+    "id": "P100-install",
+    "model": "P100",
+    "title": "P100 使用说明",
+    "section": "install",
+    "text": "P100 安装位置应平整通风，禁止在积水环境中使用。安装接线必须由合格人员完成。",
+    "part": null
+  },
+  {
+    "id": "P100-noise",
+    "model": "P100",
+    "title": "P100 使用说明",
+    "section": "noise",
+    "text": "P100 运行噪声异常时，关闭电源，检查底座固定情况；无法排除时联系售后。",
+    "part": null
+  },
+  {
+    "id": "P200-warranty",
+    "model": "P200",
+    "title": "P200 使用说明",
+    "section": "warranty",
+    "text": "P200 保修期限为购买后 12 个月。申请保修需提供设备编号和购买凭证。",
+    "part": null
+  },
+  {
+    "id": "P200-install",
+    "model": "P200",
+    "title": "P200 使用说明",
+    "section": "install",
+    "text": "P200 安装位置应平整通风，禁止在积水环境中使用。安装接线必须由合格人员完成。",
+    "part": null
+  },
+  {
+    "id": "P200-noise",
+    "model": "P200",
+    "title": "P200 使用说明",
+    "section": "noise",
+    "text": "P200 运行噪声异常时，关闭电源，检查底座固定情况；无法排除时联系售后。",
+    "part": null
+  }
+]

@@ -1,0 +1,72 @@
+[
+  {
+    "series": "LFU",
+    "name": "开式单点高性能精密冲床",
+    "verified_pdf_page": 2
+  },
+  {
+    "series": "LFU-N",
+    "name": "开式单曲轴精密冲床",
+    "verified_pdf_page": 2
+  },
+  {
+    "series": "LFH",
+    "name": "半闭式单曲轴精密冲床",
+    "verified_pdf_page": 2
+  },
+  {
+    "series": "LFN",
+    "name": "闭式单曲轴高刚性精密冲床",
+    "verified_pdf_page": 2
+  },
+  {
+    "series": "LFW",
+    "name": "开式双曲轴精密冲床",
+    "verified_pdf_page": 2
+  },
+  {
+    "series": "LFM",
+    "name": "闭式双曲轴精密冲床",
+    "verified_pdf_page": 2
+  },
+  {
+    "series": "LFE",
+    "name": "闭式双点高性能冲床",
+    "verified_pdf_page": 2
+  },
+  {
+    "series": "LFS",
+    "name": "偏心大齿轮冲床",
+    "verified_pdf_page": 2
+  },
+  {
+    "series": "LFG",
+    "name": "三圆导柱高速冲床",
+    "verified_pdf_page": 2
+  },
+  {
+    "series": "LFL",
+    "name": "龙门四导柱高速冲床",
+    "verified_pdf_page": 2
+  },
+  {
+    "series": "GT",
+    "name": "肘节连杆超高速超精密冲床",
+    "verified_pdf_page": 2
+  },
+  {
+    "series": "GPH",
+    "name": "龙门式六圆柱高速精密冲床",
+    "verified_pdf_page": 2
+  },
+  {
+    "series": "GP",
+    "name": "龙门式六圆半导柱高速精密冲床",
+    "verified_pdf_page": 2
+  },
+  {
+    "series": "LSF",
+    "name": "伺服冲床",
+    "verified_pdf_page": 2
+  }
+]

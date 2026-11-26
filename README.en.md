@@ -1,0 +1,75 @@
+# Fastener Equipment After-sales Assistant
+
+[简体中文](README.md) | English
+
+An educational RAG and tool-calling project for cold heading, flat-die thread rolling, nut tapping, CNC lathes and presses. Built with Python, FastAPI, SQLite and scikit-learn. The application is independently implemented; upstream patterns and licenses are documented in [GITHUB_REFERENCE.md](GITHUB_REFERENCE.md).
+
+## Features
+
+- Chat interface with clickable sample questions, conversation history, source citations and per-answer feedback.
+- Category-filtered lexical retrieval, document import and page-level PDF references.
+- Guided troubleshooting with follow-up questions, persistent progress and handover summaries.
+- Six allowlisted tools: manual search, equipment lookup, ticket draft, diagnostic topics, diagnostic guide and current-equipment ticket status. Creating a ticket requires separate confirmation.
+- Local retrieval mode, model-assisted RAG and tool-calling Agent mode.
+- Optional free local inference through Ollama; optional compatible cloud API configuration.
+
+## Knowledge coverage
+
+Five industrial categories and 46 troubleshooting topics: 19 public-source summaries and 27 general, unverified knowledge entries. The development question bank contains 138 paraphrases, not an independent benchmark. Twenty synthetic equipment assets are demonstration data.
+
+The supplied Laifu catalogue has 29 scanned pages, 51,149 OCR characters and 14 manually checked series names. Original pages, OCR confidence and provenance are retained. Product tables have not been fully verified and are not maintenance instructions. Seven official-site summaries and fifteen editorial terminology records supplement the catalogue. This is not an exhaustive fault database.
+
+## Quick start
+
+Python 3.11+ is recommended; the development environment uses Python 3.14 on macOS.
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+python -m uvicorn server:app --host 127.0.0.1 --port 8000
+```
+
+Open http://127.0.0.1:8000. API documentation is at `/docs`. SQLite state is stored in `runtime/`.
+
+### Free local model
+
+Install [Ollama](https://ollama.com), copy `.env.free.example` to `.env`, then run:
+
+```bash
+python start_free.py
+```
+
+This launcher selects local Ollama, disables cloud use and downloads `qwen3:4b` if missing (approximately 2.5 GB). On macOS you can use `start-free.command` after installing Python dependencies. Model weights are not included in this repository. Local inference has no model API fee; hardware, electricity and connectivity still have costs. Model quality and tool-calling behavior require real-model validation; mocked protocol tests do not establish answer quality.
+
+For optional cloud APIs, see `.env.deepseek.example` and [MODEL_DEPLOYMENT.md](MODEL_DEPLOYMENT.md). Cloud providers may charge. Never commit `.env` or API keys.
+
+## Validation
+
+```bash
+python -m unittest discover -s tests -q
+python evaluate_knowledge.py
+```
+
+Forty automated tests passed during development before this documentation update. They cover application behavior and mocked model interactions, not real equipment repairs. Retrieval evaluation uses a development set and must not be presented as a maintenance success rate. Docker configurations and Windows launch scripts are provided but have not been tested on those platforms.
+
+## Scope and deployment
+
+The server binds to loopback by default: other phones and computers cannot access it directly. A running, awake Mac can support a pilot after network access is configured. Internet hosting still needs authentication, separation of customer and administrator permissions, HTTPS and request limits. These are not implemented here; this repository is a local learning prototype.
+
+Uploaded TXT/MD must be UTF-8. Text PDFs are supported up to 5 MB and 100 pages; generic upload OCR is not implemented. The bundled scanned catalogue was processed separately. Retrieval uses character n-gram TF-IDF, not semantic embeddings or reranking. Guided diagnostics use authored rules, not learned repair decisions.
+
+General advice must not be treated as a verified machine-specific diagnosis. There are no verified model-specific Laifu maintenance manuals or physical machine control integrations. Never fabricate operating pressures, clearances, strokes, speeds or alarm mappings.
+
+## Documentation
+
+- [Agent workflow and learning guide](AGENT_GUIDE.md)
+- [Sources and provenance](SOURCES.md)
+- [Catalogue import](LAIFU_IMPORT.md)
+- [Official-site and terminology additions](OFFICIAL_UPDATE.md)
+- [Question bank](QUESTION_BANK.md)
+- [Upstream references and licenses](GITHUB_REFERENCE.md)
+
+`app.py` and `evaluate.py` retain an earlier, separate command-line teaching baseline. Runtime records, secrets, model weights and obsolete demo screenshots are excluded from Git.
+
+Third-party excerpts retain their upstream licenses under `references/`. The manufacturer catalogue and source material are not relicensed as original project code.

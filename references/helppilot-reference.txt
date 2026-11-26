@@ -1,0 +1,5 @@
+Repository: https://github.com/poysa213/HelpPilot
+Graph source: https://github.com/poysa213/HelpPilot/blob/main/helppilot/graph.py
+Git blob SHA: a4b59ec015b94e907ecdf73f8b21eb28cf7ba546
+Read-only design reference: triage / solver / approval / reviewer / respond.
+No upstream implementation copied into runtime. See retained MIT license.

@@ -1,0 +1,114 @@
+[
+  {
+    "question": "E01",
+    "model": "P100",
+    "expected_contains": "E01",
+    "answerable": true
+  },
+  {
+    "question": "出现 E01 应如何处理？",
+    "model": "P100",
+    "expected_contains": "E01",
+    "answerable": true
+  },
+  {
+    "question": "E02",
+    "model": "P100",
+    "expected_contains": "E02",
+    "answerable": true
+  },
+  {
+    "question": "出现 E02 应如何处理？",
+    "model": "P100",
+    "expected_contains": "E02",
+    "answerable": true
+  },
+  {
+    "question": "E03",
+    "model": "P100",
+    "expected_contains": "E03",
+    "answerable": true
+  },
+  {
+    "question": "出现 E03 应如何处理？",
+    "model": "P100",
+    "expected_contains": "E03",
+    "answerable": true
+  },
+  {
+    "question": "E99",
+    "model": "P100",
+    "answerable": false
+  },
+  {
+    "question": "帮我写一首诗",
+    "model": "P100",
+    "answerable": false
+  },
+  {
+    "question": "明天天气如何",
+    "model": "P100",
+    "answerable": false
+  },
+  {
+    "question": "股票如何投资",
+    "model": "P100",
+    "answerable": false
+  },
+  {
+    "question": "E01",
+    "model": "P200",
+    "expected_contains": "E01",
+    "answerable": true
+  },
+  {
+    "question": "出现 E01 应如何处理？",
+    "model": "P200",
+    "expected_contains": "E01",
+    "answerable": true
+  },
+  {
+    "question": "E02",
+    "model": "P200",
+    "expected_contains": "E02",
+    "answerable": true
+  },
+  {
+    "question": "出现 E02 应如何处理？",
+    "model": "P200",
+    "expected_contains": "E02",
+    "answerable": true
+  },
+  {
+    "question": "E03",
+    "model": "P200",
+    "expected_contains": "E03",
+    "answerable": true
+  },
+  {
+    "question": "出现 E03 应如何处理？",
+    "model": "P200",
+    "expected_contains": "E03",
+    "answerable": true
+  },
+  {
+    "question": "E99",
+    "model": "P200",
+    "answerable": false
+  },
+  {
+    "question": "帮我写一首诗",
+    "model": "P200",
+    "answerable": false
+  },
+  {
+    "question": "明天天气如何",
+    "model": "P200",
+    "answerable": false
+  },
+  {
+    "question": "股票如何投资",
+    "model": "P200",
+    "answerable": false
+  }
+]

@@ -1,0 +1,30 @@
+Upstream: https://github.com/langchain-ai/langgraph/blob/main/libs/prebuilt/langgraph/prebuilt/tool_node.py
+Git blob SHA: ddc5a22d1501f0ba7912b4ffc8a592f85174a622
+License: MIT; see LANGGRAPH_LICENSE
+Selected excerpt for study only, not imported by this application.
+
+    def _validate_tool_call(self, call: ToolCall) -> ToolMessage | None:
+        requested_tool = call["name"]
+        if requested_tool not in self.tools_by_name:
+            all_tool_names = list(self.tools_by_name.keys())
+            content = INVALID_TOOL_NAME_ERROR_TEMPLATE.format(
+                requested_tool=requested_tool,
+                available_tools=", ".join(all_tool_names),
+            )
+            return ToolMessage(
+                content, name=requested_tool, tool_call_id=call["id"], status="error"
+            )
+        return None
+
+def tools_condition(
+    state: list[AnyMessage] | dict[str, Any] | BaseModel,
+    messages_key: str = "messages",
+) -> Literal["tools", "__end__"]:
+    """Conditional routing function for tool-calling workflows.
+
+    This utility function implements the standard conditional logic for ReAct-style
+    agents: if the last `AIMessage` contains tool calls, route to the tool execution
+    node; otherwise, end the workflow. This pattern is fundamental to most tool-calling
+    agent architectures.
+
+    The function handles multiple state formats commonly used in LangGraph applications,

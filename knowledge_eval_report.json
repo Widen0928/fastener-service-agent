@@ -1,0 +1,1493 @@
+{
+  "scope": "由知识条目派生的开发练习集，非独立留出测试；只测检索不测诊断或 LLM",
+  "total": 138,
+  "hit_at_3": 122,
+  "results": [
+    {
+      "id": "cold-heading-1-q1",
+      "model": "COLD-HEADING",
+      "question": "头部开裂怎么办？",
+      "expected_issue": "cold-heading-1",
+      "type": "development_not_holdout",
+      "hit_at_3": true,
+      "retrieved": [
+        "cold-heading-1"
+      ]
+    },
+    {
+      "id": "cold-heading-1-q2",
+      "model": "COLD-HEADING",
+      "question": "爆头怎么查？",
+      "expected_issue": "cold-heading-1",
+      "type": "development_not_holdout",
+      "hit_at_3": false,
+      "retrieved": []
+    },
+    {
+      "id": "cold-heading-1-q3",
+      "model": "COLD-HEADING",
+      "question": "我们厂冷镦开裂，应该先提供什么信息？",
+      "expected_issue": "cold-heading-1",
+      "type": "development_not_holdout",
+      "hit_at_3": true,
+      "retrieved": [
+        "cold-heading-1"
+      ]
+    },
+    {
+      "id": "cold-heading-2-q1",
+      "model": "COLD-HEADING",
+      "question": "成品表面划伤与折叠疑点怎么办？",
+      "expected_issue": "cold-heading-2",
+      "type": "development_not_holdout",
+      "hit_at_3": true,
+      "retrieved": [
+        "cold-heading-2"
+      ]
+    },
+    {
+      "id": "cold-heading-2-q2",
+      "model": "COLD-HEADING",
+      "question": "划伤怎么查？",
+      "expected_issue": "cold-heading-2",
+      "type": "development_not_holdout",
+      "hit_at_3": true,
+      "retrieved": [
+        "cold-heading-2"
+      ]
+    },
+    {
+      "id": "cold-heading-2-q3",
+      "model": "COLD-HEADING",
+      "question": "我们厂折叠纹，应该先提供什么信息？",
+      "expected_issue": "cold-heading-2",
+      "type": "development_not_holdout",
+      "hit_at_3": true,
+      "retrieved": [
+        "cold-heading-2"
+      ]
+    },
+    {
+      "id": "cold-heading-3-q1",
+      "model": "COLD-HEADING",
+      "question": "头部尺寸超差怎么办？",
+      "expected_issue": "cold-heading-3",
+      "type": "development_not_holdout",
+      "hit_at_3": true,
+      "retrieved": [
+        "cold-heading-3"
+      ]
+    },
+    {
+      "id": "cold-heading-3-q2",
+      "model": "COLD-HEADING",
+      "question": "头径不稳怎么查？",
+      "expected_issue": "cold-heading-3",
+      "type": "development_not_holdout",
+      "hit_at_3": true,
+      "retrieved": [
+        "cold-heading-3"
+      ]
+    },
+    {
+      "id": "cold-heading-3-q3",
+      "model": "COLD-HEADING",
+      "question": "我们厂头部直径超差，应该先提供什么信息？",
+      "expected_issue": "cold-heading-3",
+      "type": "development_not_holdout",
+      "hit_at_3": true,
+      "retrieved": [
+        "cold-heading-3"
+      ]
+    },
+    {
+      "id": "cold-heading-4-q1",
+      "model": "COLD-HEADING",
+      "question": "工件卡模不脱料怎么办？",
+      "expected_issue": "cold-heading-4",
+      "type": "development_not_holdout",
+      "hit_at_3": true,
+      "retrieved": [
+        "cold-heading-4"
+      ]
+    },
+    {
+      "id": "cold-heading-4-q2",
+      "model": "COLD-HEADING",
+      "question": "卡模怎么查？",
+      "expected_issue": "cold-heading-4",
+      "type": "development_not_holdout",
+      "hit_at_3": true,
+      "retrieved": [
+        "cold-heading-4"
+      ]
+    },
+    {
+      "id": "cold-heading-4-q3",
+      "model": "COLD-HEADING",
+      "question": "我们厂顶不出料，应该先提供什么信息？",
+      "expected_issue": "cold-heading-4",
+      "type": "development_not_holdout",
+      "hit_at_3": true,
+      "retrieved": [
+        "cold-heading-4"
+      ]
+    },
+    {
+      "id": "cold-heading-5-q1",
+      "model": "COLD-HEADING",
+      "question": "异常敲击或撞击声怎么办？",
+      "expected_issue": "cold-heading-5",
+      "type": "development_not_holdout",
+      "hit_at_3": true,
+      "retrieved": [
+        "cold-heading-5"
+      ]
+    },
+    {
+      "id": "cold-heading-5-q2",
+      "model": "COLD-HEADING",
+      "question": "异响怎么查？",
+      "expected_issue": "cold-heading-5",
+      "type": "development_not_holdout",
+      "hit_at_3": false,
+      "retrieved": []
+    },
+    {
+      "id": "cold-heading-5-q3",
+      "model": "COLD-HEADING",
+      "question": "我们厂机器响，应该先提供什么信息？",
+      "expected_issue": "cold-heading-5",
+      "type": "development_not_holdout",
+      "hit_at_3": true,
+      "retrieved": [
+        "cold-heading-5"
+      ]
+    },
+    {
+      "id": "cold-heading-6-q1",
+      "model": "COLD-HEADING",
+      "question": "过载与跳闸怎么办？",
+      "expected_issue": "cold-heading-6",
+      "type": "development_not_holdout",
+      "hit_at_3": true,
+      "retrieved": [
+        "cold-heading-6"
+      ]
+    },
+    {
+      "id": "cold-heading-6-q2",
+      "model": "COLD-HEADING",
+      "question": "过载怎么查？",
+      "expected_issue": "cold-heading-6",
+      "type": "development_not_holdout",
+      "hit_at_3": true,
+      "retrieved": [
+        "cold-heading-6"
+      ]
+    },
+    {
+      "id": "cold-heading-6-q3",
+      "model": "COLD-HEADING",
+      "question": "我们厂闷车，应该先提供什么信息？",
+      "expected_issue": "cold-heading-6",
+      "type": "development_not_holdout",
+      "hit_at_3": false,
+      "retrieved": []
+    },
+    {
+      "id": "cold-heading-7-q1",
+      "model": "COLD-HEADING",
+      "question": "头部偏心或歪头怎么办？",
+      "expected_issue": "cold-heading-7",
+      "type": "development_not_holdout",
+      "hit_at_3": true,
+      "retrieved": [
+        "cold-heading-7"
+      ]
+    },
+    {
+      "id": "cold-heading-7-q2",
+      "model": "COLD-HEADING",
+      "question": "偏心怎么查？",
+      "expected_issue": "cold-heading-7",
+      "type": "development_not_holdout",
+      "hit_at_3": true,
+      "retrieved": [
+        "cold-heading-7"
+      ]
+    },
+    {
+      "id": "cold-heading-7-q3",
+      "model": "COLD-HEADING",
+      "question": "我们厂头杆不正，应该先提供什么信息？",
+      "expected_issue": "cold-heading-7",
+      "type": "development_not_holdout",
+      "hit_at_3": true,
+      "retrieved": [
+        "cold-heading-7"
+      ]
+    },
+    {
+      "id": "cold-heading-8-q1",
+      "model": "COLD-HEADING",
+      "question": "头部充不满怎么办？",
+      "expected_issue": "cold-heading-8",
+      "type": "development_not_holdout",
+      "hit_at_3": true,
+      "retrieved": [
+        "cold-heading-8"
+      ]
+    },
+    {
+      "id": "cold-heading-8-q2",
+      "model": "COLD-HEADING",
+      "question": "缺肉怎么查？",
+      "expected_issue": "cold-heading-8",
+      "type": "development_not_holdout",
+      "hit_at_3": false,
+      "retrieved": []
+    },
+    {
+      "id": "cold-heading-8-q3",
+      "model": "COLD-HEADING",
+      "question": "我们厂头部不饱满，应该先提供什么信息？",
+      "expected_issue": "cold-heading-8",
+      "type": "development_not_holdout",
+      "hit_at_3": true,
+      "retrieved": [
+        "cold-heading-8"
+      ]
+    },
+    {
+      "id": "cold-heading-9-q1",
+      "model": "COLD-HEADING",
+      "question": "毛刺与切料端面异常怎么办？",
+      "expected_issue": "cold-heading-9",
+      "type": "development_not_holdout",
+      "hit_at_3": true,
+      "retrieved": [
+        "cold-heading-9"
+      ]
+    },
+    {
+      "id": "cold-heading-9-q2",
+      "model": "COLD-HEADING",
+      "question": "毛边怎么查？",
+      "expected_issue": "cold-heading-9",
+      "type": "development_not_holdout",
+      "hit_at_3": false,
+      "retrieved": []
+    },
+    {
+      "id": "cold-heading-9-q3",
+      "model": "COLD-HEADING",
+      "question": "我们厂切料不齐，应该先提供什么信息？",
+      "expected_issue": "cold-heading-9",
+      "type": "development_not_holdout",
+      "hit_at_3": true,
+      "retrieved": [
+        "cold-heading-9"
+      ]
+    },
+    {
+      "id": "cold-heading-10-q1",
+      "model": "COLD-HEADING",
+      "question": "工位移送掉料怎么办？",
+      "expected_issue": "cold-heading-10",
+      "type": "development_not_holdout",
+      "hit_at_3": true,
+      "retrieved": [
+        "cold-heading-10"
+      ]
+    },
+    {
+      "id": "cold-heading-10-q2",
+      "model": "COLD-HEADING",
+      "question": "夹料不稳怎么查？",
+      "expected_issue": "cold-heading-10",
+      "type": "development_not_holdout",
+      "hit_at_3": true,
+      "retrieved": [
+        "cold-heading-10"
+      ]
+    },
+    {
+      "id": "cold-heading-10-q3",
+      "model": "COLD-HEADING",
+      "question": "我们厂移送不准，应该先提供什么信息？",
+      "expected_issue": "cold-heading-10",
+      "type": "development_not_holdout",
+      "hit_at_3": true,
+      "retrieved": [
+        "cold-heading-10"
+      ]
+    },
+    {
+      "id": "flat-rolling-1-q1",
+      "model": "FLAT-ROLLING",
+      "question": "搓出双牙或乱牙怎么办？",
+      "expected_issue": "flat-rolling-1",
+      "type": "development_not_holdout",
+      "hit_at_3": true,
+      "retrieved": [
+        "flat-rolling-1"
+      ]
+    },
+    {
+      "id": "flat-rolling-1-q2",
+      "model": "FLAT-ROLLING",
+      "question": "双丝怎么查？",
+      "expected_issue": "flat-rolling-1",
+      "type": "development_not_holdout",
+      "hit_at_3": false,
+      "retrieved": []
+    },
+    {
+      "id": "flat-rolling-1-q3",
+      "model": "FLAT-ROLLING",
+      "question": "我们厂乱牙，应该先提供什么信息？",
+      "expected_issue": "flat-rolling-1",
+      "type": "development_not_holdout",
+      "hit_at_3": true,
+      "retrieved": [
+        "flat-rolling-1"
+      ]
+    },
+    {
+      "id": "flat-rolling-2-q1",
+      "model": "FLAT-ROLLING",
+      "question": "牙型不饱满怎么办？",
+      "expected_issue": "flat-rolling-2",
+      "type": "development_not_holdout",
+      "hit_at_3": true,
+      "retrieved": [
+        "flat-rolling-2"
+      ]
+    },
+    {
+      "id": "flat-rolling-2-q2",
+      "model": "FLAT-ROLLING",
+      "question": "缺牙怎么查？",
+      "expected_issue": "flat-rolling-2",
+      "type": "development_not_holdout",
+      "hit_at_3": false,
+      "retrieved": []
+    },
+    {
+      "id": "flat-rolling-2-q3",
+      "model": "FLAT-ROLLING",
+      "question": "我们厂牙顶不饱满，应该先提供什么信息？",
+      "expected_issue": "flat-rolling-2",
+      "type": "development_not_holdout",
+      "hit_at_3": true,
+      "retrieved": [
+        "flat-rolling-2"
+      ]
+    },
+    {
+      "id": "flat-rolling-3-q1",
+      "model": "FLAT-ROLLING",
+      "question": "螺纹表面粗糙怎么办？",
+      "expected_issue": "flat-rolling-3",
+      "type": "development_not_holdout",
+      "hit_at_3": true,
+      "retrieved": [
+        "flat-rolling-3"
+      ]
+    },
+    {
+      "id": "flat-rolling-3-q2",
+      "model": "FLAT-ROLLING",
+      "question": "烂牙怎么查？",
+      "expected_issue": "flat-rolling-3",
+      "type": "development_not_holdout",
+      "hit_at_3": false,
+      "retrieved": []
+    },
+    {
+      "id": "flat-rolling-3-q3",
+      "model": "FLAT-ROLLING",
+      "question": "我们厂牙底粗糙，应该先提供什么信息？",
+      "expected_issue": "flat-rolling-3",
+      "type": "development_not_holdout",
+      "hit_at_3": true,
+      "retrieved": [
+        "flat-rolling-3"
+      ]
+    },
+    {
+      "id": "flat-rolling-4-q1",
+      "model": "FLAT-ROLLING",
+      "question": "牙板异常磨损或崩损怎么办？",
+      "expected_issue": "flat-rolling-4",
+      "type": "development_not_holdout",
+      "hit_at_3": true,
+      "retrieved": [
+        "flat-rolling-4"
+      ]
+    },
+    {
+      "id": "flat-rolling-4-q2",
+      "model": "FLAT-ROLLING",
+      "question": "牙板崩了怎么查？",
+      "expected_issue": "flat-rolling-4",
+      "type": "development_not_holdout",
+      "hit_at_3": true,
+      "retrieved": [
+        "flat-rolling-4"
+      ]
+    },
+    {
+      "id": "flat-rolling-4-q3",
+      "model": "FLAT-ROLLING",
+      "question": "我们厂牙板磨损，应该先提供什么信息？",
+      "expected_issue": "flat-rolling-4",
+      "type": "development_not_holdout",
+      "hit_at_3": true,
+      "retrieved": [
+        "flat-rolling-4"
+      ]
+    },
+    {
+      "id": "flat-rolling-5-q1",
+      "model": "FLAT-ROLLING",
+      "question": "螺纹裂纹怎么办？",
+      "expected_issue": "flat-rolling-5",
+      "type": "development_not_holdout",
+      "hit_at_3": true,
+      "retrieved": [
+        "flat-rolling-5"
+      ]
+    },
+    {
+      "id": "flat-rolling-5-q2",
+      "model": "FLAT-ROLLING",
+      "question": "牙底裂怎么查？",
+      "expected_issue": "flat-rolling-5",
+      "type": "development_not_holdout",
+      "hit_at_3": true,
+      "retrieved": [
+        "flat-rolling-5"
+      ]
+    },
+    {
+      "id": "flat-rolling-5-q3",
+      "model": "FLAT-ROLLING",
+      "question": "我们厂螺纹裂纹，应该先提供什么信息？",
+      "expected_issue": "flat-rolling-5",
+      "type": "development_not_holdout",
+      "hit_at_3": true,
+      "retrieved": [
+        "flat-rolling-5"
+      ]
+    },
+    {
+      "id": "flat-rolling-6-q1",
+      "model": "FLAT-ROLLING",
+      "question": "通止规不合格怎么办？",
+      "expected_issue": "flat-rolling-6",
+      "type": "development_not_holdout",
+      "hit_at_3": true,
+      "retrieved": [
+        "flat-rolling-6"
+      ]
+    },
+    {
+      "id": "flat-rolling-6-q2",
+      "model": "FLAT-ROLLING",
+      "question": "通规不过怎么查？",
+      "expected_issue": "flat-rolling-6",
+      "type": "development_not_holdout",
+      "hit_at_3": true,
+      "retrieved": [
+        "flat-rolling-6"
+      ]
+    },
+    {
+      "id": "flat-rolling-6-q3",
+      "model": "FLAT-ROLLING",
+      "question": "我们厂螺纹尺寸超差，应该先提供什么信息？",
+      "expected_issue": "flat-rolling-6",
+      "type": "development_not_holdout",
+      "hit_at_3": true,
+      "retrieved": [
+        "flat-rolling-6"
+      ]
+    },
+    {
+      "id": "flat-rolling-7-q1",
+      "model": "FLAT-ROLLING",
+      "question": "送料卡料与夹坯怎么办？",
+      "expected_issue": "flat-rolling-7",
+      "type": "development_not_holdout",
+      "hit_at_3": true,
+      "retrieved": [
+        "flat-rolling-7"
+      ]
+    },
+    {
+      "id": "flat-rolling-7-q2",
+      "model": "FLAT-ROLLING",
+      "question": "卡料怎么查？",
+      "expected_issue": "flat-rolling-7",
+      "type": "development_not_holdout",
+      "hit_at_3": true,
+      "retrieved": [
+        "flat-rolling-7"
+      ]
+    },
+    {
+      "id": "flat-rolling-7-q3",
+      "model": "FLAT-ROLLING",
+      "question": "我们厂毛坯进不去，应该先提供什么信息？",
+      "expected_issue": "flat-rolling-7",
+      "type": "development_not_holdout",
+      "hit_at_3": true,
+      "retrieved": [
+        "flat-rolling-7"
+      ]
+    },
+    {
+      "id": "flat-rolling-8-q1",
+      "model": "FLAT-ROLLING",
+      "question": "牙板寿命与材料适配怎么办？",
+      "expected_issue": "flat-rolling-8",
+      "type": "development_not_holdout",
+      "hit_at_3": true,
+      "retrieved": [
+        "flat-rolling-8"
+      ]
+    },
+    {
+      "id": "flat-rolling-8-q2",
+      "model": "FLAT-ROLLING",
+      "question": "材料太硬怎么查？",
+      "expected_issue": "flat-rolling-8",
+      "type": "development_not_holdout",
+      "hit_at_3": true,
+      "retrieved": [
+        "flat-rolling-8"
+      ]
+    },
+    {
+      "id": "flat-rolling-8-q3",
+      "model": "FLAT-ROLLING",
+      "question": "我们厂牙板寿命，应该先提供什么信息？",
+      "expected_issue": "flat-rolling-8",
+      "type": "development_not_holdout",
+      "hit_at_3": true,
+      "retrieved": [
+        "flat-rolling-8"
+      ]
+    },
+    {
+      "id": "flat-rolling-9-q1",
+      "model": "FLAT-ROLLING",
+      "question": "尾牙不足或尾部歪斜怎么办？",
+      "expected_issue": "flat-rolling-9",
+      "type": "development_not_holdout",
+      "hit_at_3": true,
+      "retrieved": [
+        "flat-rolling-9"
+      ]
+    },
+    {
+      "id": "flat-rolling-9-q2",
+      "model": "FLAT-ROLLING",
+      "question": "尾牙没搓到怎么查？",
+      "expected_issue": "flat-rolling-9",
+      "type": "development_not_holdout",
+      "hit_at_3": true,
+      "retrieved": [
+        "flat-rolling-9"
+      ]
+    },
+    {
+      "id": "flat-rolling-9-q3",
+      "model": "FLAT-ROLLING",
+      "question": "我们厂尾部缺牙，应该先提供什么信息？",
+      "expected_issue": "flat-rolling-9",
+      "type": "development_not_holdout",
+      "hit_at_3": true,
+      "retrieved": [
+        "flat-rolling-9"
+      ]
+    },
+    {
+      "id": "nut-tapping-1-q1",
+      "model": "NUT-TAPPING",
+      "question": "丝锥折断怎么办？",
+      "expected_issue": "nut-tapping-1",
+      "type": "development_not_holdout",
+      "hit_at_3": true,
+      "retrieved": [
+        "nut-tapping-1"
+      ]
+    },
+    {
+      "id": "nut-tapping-1-q2",
+      "model": "NUT-TAPPING",
+      "question": "断丝锥怎么查？",
+      "expected_issue": "nut-tapping-1",
+      "type": "development_not_holdout",
+      "hit_at_3": true,
+      "retrieved": [
+        "nut-tapping-1"
+      ]
+    },
+    {
+      "id": "nut-tapping-1-q3",
+      "model": "NUT-TAPPING",
+      "question": "我们厂攻牙断刀，应该先提供什么信息？",
+      "expected_issue": "nut-tapping-1",
+      "type": "development_not_holdout",
+      "hit_at_3": true,
+      "retrieved": [
+        "nut-tapping-1"
+      ]
+    },
+    {
+      "id": "nut-tapping-2-q1",
+      "model": "NUT-TAPPING",
+      "question": "丝锥崩刃或快速磨损怎么办？",
+      "expected_issue": "nut-tapping-2",
+      "type": "development_not_holdout",
+      "hit_at_3": true,
+      "retrieved": [
+        "nut-tapping-2"
+      ]
+    },
+    {
+      "id": "nut-tapping-2-q2",
+      "model": "NUT-TAPPING",
+      "question": "崩牙怎么查？",
+      "expected_issue": "nut-tapping-2",
+      "type": "development_not_holdout",
+      "hit_at_3": false,
+      "retrieved": []
+    },
+    {
+      "id": "nut-tapping-2-q3",
+      "model": "NUT-TAPPING",
+      "question": "我们厂丝锥磨得快，应该先提供什么信息？",
+      "expected_issue": "nut-tapping-2",
+      "type": "development_not_holdout",
+      "hit_at_3": true,
+      "retrieved": [
+        "nut-tapping-2"
+      ]
+    },
+    {
+      "id": "nut-tapping-3-q1",
+      "model": "NUT-TAPPING",
+      "question": "内螺纹表面撕裂或咬伤怎么办？",
+      "expected_issue": "nut-tapping-3",
+      "type": "development_not_holdout",
+      "hit_at_3": true,
+      "retrieved": [
+        "nut-tapping-3"
+      ]
+    },
+    {
+      "id": "nut-tapping-3-q2",
+      "model": "NUT-TAPPING",
+      "question": "烂牙怎么查？",
+      "expected_issue": "nut-tapping-3",
+      "type": "development_not_holdout",
+      "hit_at_3": false,
+      "retrieved": []
+    },
+    {
+      "id": "nut-tapping-3-q3",
+      "model": "NUT-TAPPING",
+      "question": "我们厂牙面拉伤，应该先提供什么信息？",
+      "expected_issue": "nut-tapping-3",
+      "type": "development_not_holdout",
+      "hit_at_3": true,
+      "retrieved": [
+        "nut-tapping-3"
+      ]
+    },
+    {
+      "id": "nut-tapping-4-q1",
+      "model": "NUT-TAPPING",
+      "question": "螺纹尺寸偏大怎么办？",
+      "expected_issue": "nut-tapping-4",
+      "type": "development_not_holdout",
+      "hit_at_3": true,
+      "retrieved": [
+        "nut-tapping-4"
+      ]
+    },
+    {
+      "id": "nut-tapping-4-q2",
+      "model": "NUT-TAPPING",
+      "question": "止规能进怎么查？",
+      "expected_issue": "nut-tapping-4",
+      "type": "development_not_holdout",
+      "hit_at_3": true,
+      "retrieved": [
+        "nut-tapping-4"
+      ]
+    },
+    {
+      "id": "nut-tapping-4-q3",
+      "model": "NUT-TAPPING",
+      "question": "我们厂螺纹扩孔，应该先提供什么信息？",
+      "expected_issue": "nut-tapping-4",
+      "type": "development_not_holdout",
+      "hit_at_3": true,
+      "retrieved": [
+        "nut-tapping-4"
+      ]
+    },
+    {
+      "id": "nut-tapping-5-q1",
+      "model": "NUT-TAPPING",
+      "question": "通规不过或有效牙长不足怎么办？",
+      "expected_issue": "nut-tapping-5",
+      "type": "development_not_holdout",
+      "hit_at_3": true,
+      "retrieved": [
+        "nut-tapping-5"
+      ]
+    },
+    {
+      "id": "nut-tapping-5-q2",
+      "model": "NUT-TAPPING",
+      "question": "通规不过怎么查？",
+      "expected_issue": "nut-tapping-5",
+      "type": "development_not_holdout",
+      "hit_at_3": true,
+      "retrieved": [
+        "nut-tapping-5"
+      ]
+    },
+    {
+      "id": "nut-tapping-5-q3",
+      "model": "NUT-TAPPING",
+      "question": "我们厂攻不透，应该先提供什么信息？",
+      "expected_issue": "nut-tapping-5",
+      "type": "development_not_holdout",
+      "hit_at_3": false,
+      "retrieved": []
+    },
+    {
+      "id": "nut-tapping-6-q1",
+      "model": "NUT-TAPPING",
+      "question": "自动送料卡螺母怎么办？",
+      "expected_issue": "nut-tapping-6",
+      "type": "development_not_holdout",
+      "hit_at_3": true,
+      "retrieved": [
+        "nut-tapping-6"
+      ]
+    },
+    {
+      "id": "nut-tapping-6-q2",
+      "model": "NUT-TAPPING",
+      "question": "螺母卡料怎么查？",
+      "expected_issue": "nut-tapping-6",
+      "type": "development_not_holdout",
+      "hit_at_3": true,
+      "retrieved": [
+        "nut-tapping-6"
+      ]
+    },
+    {
+      "id": "nut-tapping-6-q3",
+      "model": "NUT-TAPPING",
+      "question": "我们厂螺母进不去，应该先提供什么信息？",
+      "expected_issue": "nut-tapping-6",
+      "type": "development_not_holdout",
+      "hit_at_3": true,
+      "retrieved": [
+        "nut-tapping-6"
+      ]
+    },
+    {
+      "id": "nut-tapping-7-q1",
+      "model": "NUT-TAPPING",
+      "question": "漏攻与出料混料怎么办？",
+      "expected_issue": "nut-tapping-7",
+      "type": "development_not_holdout",
+      "hit_at_3": true,
+      "retrieved": [
+        "nut-tapping-7"
+      ]
+    },
+    {
+      "id": "nut-tapping-7-q2",
+      "model": "NUT-TAPPING",
+      "question": "漏攻怎么查？",
+      "expected_issue": "nut-tapping-7",
+      "type": "development_not_holdout",
+      "hit_at_3": true,
+      "retrieved": [
+        "nut-tapping-7"
+      ]
+    },
+    {
+      "id": "nut-tapping-7-q3",
+      "model": "NUT-TAPPING",
+      "question": "我们厂出料混料，应该先提供什么信息？",
+      "expected_issue": "nut-tapping-7",
+      "type": "development_not_holdout",
+      "hit_at_3": true,
+      "retrieved": [
+        "nut-tapping-7"
+      ]
+    },
+    {
+      "id": "nut-tapping-8-q1",
+      "model": "NUT-TAPPING",
+      "question": "切削与挤压攻丝混淆怎么办？",
+      "expected_issue": "nut-tapping-8",
+      "type": "development_not_holdout",
+      "hit_at_3": true,
+      "retrieved": [
+        "nut-tapping-8"
+      ]
+    },
+    {
+      "id": "nut-tapping-8-q2",
+      "model": "NUT-TAPPING",
+      "question": "挤压丝锥怎么查？",
+      "expected_issue": "nut-tapping-8",
+      "type": "development_not_holdout",
+      "hit_at_3": true,
+      "retrieved": [
+        "nut-tapping-8"
+      ]
+    },
+    {
+      "id": "nut-tapping-8-q3",
+      "model": "NUT-TAPPING",
+      "question": "我们厂底孔应该多大，应该先提供什么信息？",
+      "expected_issue": "nut-tapping-8",
+      "type": "development_not_holdout",
+      "hit_at_3": true,
+      "retrieved": [
+        "nut-tapping-8"
+      ]
+    },
+    {
+      "id": "nut-tapping-9-q1",
+      "model": "NUT-TAPPING",
+      "question": "加工扭矩或负载异常怎么办？",
+      "expected_issue": "nut-tapping-9",
+      "type": "development_not_holdout",
+      "hit_at_3": true,
+      "retrieved": [
+        "nut-tapping-9"
+      ]
+    },
+    {
+      "id": "nut-tapping-9-q2",
+      "model": "NUT-TAPPING",
+      "question": "攻牙费劲怎么查？",
+      "expected_issue": "nut-tapping-9",
+      "type": "development_not_holdout",
+      "hit_at_3": true,
+      "retrieved": [
+        "nut-tapping-9"
+      ]
+    },
+    {
+      "id": "nut-tapping-9-q3",
+      "model": "NUT-TAPPING",
+      "question": "我们厂扭矩升高，应该先提供什么信息？",
+      "expected_issue": "nut-tapping-9",
+      "type": "development_not_holdout",
+      "hit_at_3": true,
+      "retrieved": [
+        "nut-tapping-9"
+      ]
+    },
+    {
+      "id": "nut-tapping-10-q1",
+      "model": "NUT-TAPPING",
+      "question": "切屑堵塞与排屑异常怎么办？",
+      "expected_issue": "nut-tapping-10",
+      "type": "development_not_holdout",
+      "hit_at_3": true,
+      "retrieved": [
+        "nut-tapping-10"
+      ]
+    },
+    {
+      "id": "nut-tapping-10-q2",
+      "model": "NUT-TAPPING",
+      "question": "堵屑怎么查？",
+      "expected_issue": "nut-tapping-10",
+      "type": "development_not_holdout",
+      "hit_at_3": false,
+      "retrieved": []
+    },
+    {
+      "id": "nut-tapping-10-q3",
+      "model": "NUT-TAPPING",
+      "question": "我们厂排屑不好，应该先提供什么信息？",
+      "expected_issue": "nut-tapping-10",
+      "type": "development_not_holdout",
+      "hit_at_3": true,
+      "retrieved": [
+        "nut-tapping-10"
+      ]
+    },
+    {
+      "id": "cnc-lathe-1-q1",
+      "model": "CNC-LATHE",
+      "question": "工件夹不牢或打滑怎么办？",
+      "expected_issue": "cnc-lathe-1",
+      "type": "development_not_holdout",
+      "hit_at_3": true,
+      "retrieved": [
+        "cnc-lathe-1"
+      ]
+    },
+    {
+      "id": "cnc-lathe-1-q2",
+      "model": "CNC-LATHE",
+      "question": "卡盘夹不紧怎么查？",
+      "expected_issue": "cnc-lathe-1",
+      "type": "development_not_holdout",
+      "hit_at_3": true,
+      "retrieved": [
+        "cnc-lathe-1"
+      ]
+    },
+    {
+      "id": "cnc-lathe-1-q3",
+      "model": "CNC-LATHE",
+      "question": "我们厂夹持力小，应该先提供什么信息？",
+      "expected_issue": "cnc-lathe-1",
+      "type": "development_not_holdout",
+      "hit_at_3": true,
+      "retrieved": [
+        "cnc-lathe-1"
+      ]
+    },
+    {
+      "id": "cnc-lathe-2-q1",
+      "model": "CNC-LATHE",
+      "question": "卡盘不能夹紧或松开怎么办？",
+      "expected_issue": "cnc-lathe-2",
+      "type": "development_not_holdout",
+      "hit_at_3": true,
+      "retrieved": [
+        "cnc-lathe-2"
+      ]
+    },
+    {
+      "id": "cnc-lathe-2-q2",
+      "model": "CNC-LATHE",
+      "question": "卡盘打不开怎么查？",
+      "expected_issue": "cnc-lathe-2",
+      "type": "development_not_holdout",
+      "hit_at_3": true,
+      "retrieved": [
+        "cnc-lathe-2"
+      ]
+    },
+    {
+      "id": "cnc-lathe-2-q3",
+      "model": "CNC-LATHE",
+      "question": "我们厂夹紧不动作，应该先提供什么信息？",
+      "expected_issue": "cnc-lathe-2",
+      "type": "development_not_holdout",
+      "hit_at_3": true,
+      "retrieved": [
+        "cnc-lathe-2"
+      ]
+    },
+    {
+      "id": "cnc-lathe-3-q1",
+      "model": "CNC-LATHE",
+      "question": "夹持后变形或表面异常怎么办？",
+      "expected_issue": "cnc-lathe-3",
+      "type": "development_not_holdout",
+      "hit_at_3": true,
+      "retrieved": [
+        "cnc-lathe-3"
+      ]
+    },
+    {
+      "id": "cnc-lathe-3-q2",
+      "model": "CNC-LATHE",
+      "question": "夹变形怎么查？",
+      "expected_issue": "cnc-lathe-3",
+      "type": "development_not_holdout",
+      "hit_at_3": true,
+      "retrieved": [
+        "cnc-lathe-3"
+      ]
+    },
+    {
+      "id": "cnc-lathe-3-q3",
+      "model": "CNC-LATHE",
+      "question": "我们厂卡爪压伤，应该先提供什么信息？",
+      "expected_issue": "cnc-lathe-3",
+      "type": "development_not_holdout",
+      "hit_at_3": true,
+      "retrieved": [
+        "cnc-lathe-3"
+      ]
+    },
+    {
+      "id": "cnc-lathe-4-q1",
+      "model": "CNC-LATHE",
+      "question": "刀塔不转或换刀不到位怎么办？",
+      "expected_issue": "cnc-lathe-4",
+      "type": "development_not_holdout",
+      "hit_at_3": true,
+      "retrieved": [
+        "cnc-lathe-4"
+      ]
+    },
+    {
+      "id": "cnc-lathe-4-q2",
+      "model": "CNC-LATHE",
+      "question": "刀架不转怎么查？",
+      "expected_issue": "cnc-lathe-4",
+      "type": "development_not_holdout",
+      "hit_at_3": true,
+      "retrieved": [
+        "cnc-lathe-4"
+      ]
+    },
+    {
+      "id": "cnc-lathe-4-q3",
+      "model": "CNC-LATHE",
+      "question": "我们厂换刀失败，应该先提供什么信息？",
+      "expected_issue": "cnc-lathe-4",
+      "type": "development_not_holdout",
+      "hit_at_3": true,
+      "retrieved": [
+        "cnc-lathe-4"
+      ]
+    },
+    {
+      "id": "cnc-lathe-5-q1",
+      "model": "CNC-LATHE",
+      "question": "刀塔位置或动力刀异响怎么办？",
+      "expected_issue": "cnc-lathe-5",
+      "type": "development_not_holdout",
+      "hit_at_3": true,
+      "retrieved": [
+        "cnc-lathe-5"
+      ]
+    },
+    {
+      "id": "cnc-lathe-5-q2",
+      "model": "CNC-LATHE",
+      "question": "刀位不对怎么查？",
+      "expected_issue": "cnc-lathe-5",
+      "type": "development_not_holdout",
+      "hit_at_3": true,
+      "retrieved": [
+        "cnc-lathe-5"
+      ]
+    },
+    {
+      "id": "cnc-lathe-5-q3",
+      "model": "CNC-LATHE",
+      "question": "我们厂刀塔振动，应该先提供什么信息？",
+      "expected_issue": "cnc-lathe-5",
+      "type": "development_not_holdout",
+      "hit_at_3": true,
+      "retrieved": [
+        "cnc-lathe-5"
+      ]
+    },
+    {
+      "id": "cnc-lathe-6-q1",
+      "model": "CNC-LATHE",
+      "question": "外径尺寸漂移或锥度怎么办？",
+      "expected_issue": "cnc-lathe-6",
+      "type": "development_not_holdout",
+      "hit_at_3": true,
+      "retrieved": [
+        "cnc-lathe-6"
+      ]
+    },
+    {
+      "id": "cnc-lathe-6-q2",
+      "model": "CNC-LATHE",
+      "question": "尺寸越车越大怎么查？",
+      "expected_issue": "cnc-lathe-6",
+      "type": "development_not_holdout",
+      "hit_at_3": true,
+      "retrieved": [
+        "cnc-lathe-6"
+      ]
+    },
+    {
+      "id": "cnc-lathe-6-q3",
+      "model": "CNC-LATHE",
+      "question": "我们厂锥度，应该先提供什么信息？",
+      "expected_issue": "cnc-lathe-6",
+      "type": "development_not_holdout",
+      "hit_at_3": true,
+      "retrieved": [
+        "cnc-lathe-6"
+      ]
+    },
+    {
+      "id": "cnc-lathe-7-q1",
+      "model": "CNC-LATHE",
+      "question": "车削振纹与断屑不良怎么办？",
+      "expected_issue": "cnc-lathe-7",
+      "type": "development_not_holdout",
+      "hit_at_3": true,
+      "retrieved": [
+        "cnc-lathe-7"
+      ]
+    },
+    {
+      "id": "cnc-lathe-7-q2",
+      "model": "CNC-LATHE",
+      "question": "振刀怎么查？",
+      "expected_issue": "cnc-lathe-7",
+      "type": "development_not_holdout",
+      "hit_at_3": false,
+      "retrieved": []
+    },
+    {
+      "id": "cnc-lathe-7-q3",
+      "model": "CNC-LATHE",
+      "question": "我们厂切屑不断，应该先提供什么信息？",
+      "expected_issue": "cnc-lathe-7",
+      "type": "development_not_holdout",
+      "hit_at_3": true,
+      "retrieved": [
+        "cnc-lathe-7"
+      ]
+    },
+    {
+      "id": "cnc-lathe-8-q1",
+      "model": "CNC-LATHE",
+      "question": "主轴/进给/回零报警怎么办？",
+      "expected_issue": "cnc-lathe-8",
+      "type": "development_not_holdout",
+      "hit_at_3": true,
+      "retrieved": [
+        "cnc-lathe-8"
+      ]
+    },
+    {
+      "id": "cnc-lathe-8-q2",
+      "model": "CNC-LATHE",
+      "question": "伺服报警怎么查？",
+      "expected_issue": "cnc-lathe-8",
+      "type": "development_not_holdout",
+      "hit_at_3": true,
+      "retrieved": [
+        "cnc-lathe-8"
+      ]
+    },
+    {
+      "id": "cnc-lathe-8-q3",
+      "model": "CNC-LATHE",
+      "question": "我们厂主轴不启动，应该先提供什么信息？",
+      "expected_issue": "cnc-lathe-8",
+      "type": "development_not_holdout",
+      "hit_at_3": true,
+      "retrieved": [
+        "cnc-lathe-8"
+      ]
+    },
+    {
+      "id": "cnc-lathe-9-q1",
+      "model": "CNC-LATHE",
+      "question": "冷却润滑与排屑异常怎么办？",
+      "expected_issue": "cnc-lathe-9",
+      "type": "development_not_holdout",
+      "hit_at_3": true,
+      "retrieved": [
+        "cnc-lathe-9"
+      ]
+    },
+    {
+      "id": "cnc-lathe-9-q2",
+      "model": "CNC-LATHE",
+      "question": "不出冷却液怎么查？",
+      "expected_issue": "cnc-lathe-9",
+      "type": "development_not_holdout",
+      "hit_at_3": true,
+      "retrieved": [
+        "cnc-lathe-9"
+      ]
+    },
+    {
+      "id": "cnc-lathe-9-q3",
+      "model": "CNC-LATHE",
+      "question": "我们厂排屑不动，应该先提供什么信息？",
+      "expected_issue": "cnc-lathe-9",
+      "type": "development_not_holdout",
+      "hit_at_3": true,
+      "retrieved": [
+        "cnc-lathe-9"
+      ]
+    },
+    {
+      "id": "press-1-q1",
+      "model": "PRESS",
+      "question": "冲床不动作或不启动怎么办？",
+      "expected_issue": "press-1",
+      "type": "development_not_holdout",
+      "hit_at_3": true,
+      "retrieved": [
+        "press-1"
+      ]
+    },
+    {
+      "id": "press-1-q2",
+      "model": "PRESS",
+      "question": "不冲怎么查？",
+      "expected_issue": "press-1",
+      "type": "development_not_holdout",
+      "hit_at_3": false,
+      "retrieved": []
+    },
+    {
+      "id": "press-1-q3",
+      "model": "PRESS",
+      "question": "我们厂不能启动，应该先提供什么信息？",
+      "expected_issue": "press-1",
+      "type": "development_not_holdout",
+      "hit_at_3": true,
+      "retrieved": [
+        "press-1"
+      ]
+    },
+    {
+      "id": "press-2-q1",
+      "model": "PRESS",
+      "question": "连冲或停止位置异常怎么办？",
+      "expected_issue": "press-2",
+      "type": "development_not_holdout",
+      "hit_at_3": true,
+      "retrieved": [
+        "press-2"
+      ]
+    },
+    {
+      "id": "press-2-q2",
+      "model": "PRESS",
+      "question": "连冲怎么查？",
+      "expected_issue": "press-2",
+      "type": "development_not_holdout",
+      "hit_at_3": true,
+      "retrieved": [
+        "press-2"
+      ]
+    },
+    {
+      "id": "press-2-q3",
+      "model": "PRESS",
+      "question": "我们厂停位不准，应该先提供什么信息？",
+      "expected_issue": "press-2",
+      "type": "development_not_holdout",
+      "hit_at_3": true,
+      "retrieved": [
+        "press-2"
+      ]
+    },
+    {
+      "id": "press-3-q1",
+      "model": "PRESS",
+      "question": "滑块异常或卡死怎么办？",
+      "expected_issue": "press-3",
+      "type": "development_not_holdout",
+      "hit_at_3": true,
+      "retrieved": [
+        "press-3"
+      ]
+    },
+    {
+      "id": "press-3-q2",
+      "model": "PRESS",
+      "question": "滑块不动怎么查？",
+      "expected_issue": "press-3",
+      "type": "development_not_holdout",
+      "hit_at_3": true,
+      "retrieved": [
+        "press-3"
+      ]
+    },
+    {
+      "id": "press-3-q3",
+      "model": "PRESS",
+      "question": "我们厂闷车，应该先提供什么信息？",
+      "expected_issue": "press-3",
+      "type": "development_not_holdout",
+      "hit_at_3": false,
+      "retrieved": []
+    },
+    {
+      "id": "press-4-q1",
+      "model": "PRESS",
+      "question": "过载保护报警怎么办？",
+      "expected_issue": "press-4",
+      "type": "development_not_holdout",
+      "hit_at_3": true,
+      "retrieved": [
+        "press-4"
+      ]
+    },
+    {
+      "id": "press-4-q2",
+      "model": "PRESS",
+      "question": "过载保护怎么查？",
+      "expected_issue": "press-4",
+      "type": "development_not_holdout",
+      "hit_at_3": true,
+      "retrieved": [
+        "press-4"
+      ]
+    },
+    {
+      "id": "press-4-q3",
+      "model": "PRESS",
+      "question": "我们厂冲床跳闸，应该先提供什么信息？",
+      "expected_issue": "press-4",
+      "type": "development_not_holdout",
+      "hit_at_3": true,
+      "retrieved": [
+        "press-4"
+      ]
+    },
+    {
+      "id": "press-5-q1",
+      "model": "PRESS",
+      "question": "送料不准或误送怎么办？",
+      "expected_issue": "press-5",
+      "type": "development_not_holdout",
+      "hit_at_3": true,
+      "retrieved": [
+        "press-5"
+      ]
+    },
+    {
+      "id": "press-5-q2",
+      "model": "PRESS",
+      "question": "送料不准怎么查？",
+      "expected_issue": "press-5",
+      "type": "development_not_holdout",
+      "hit_at_3": true,
+      "retrieved": [
+        "press-5"
+      ]
+    },
+    {
+      "id": "press-5-q3",
+      "model": "PRESS",
+      "question": "我们厂偏料，应该先提供什么信息？",
+      "expected_issue": "press-5",
+      "type": "development_not_holdout",
+      "hit_at_3": false,
+      "retrieved": []
+    },
+    {
+      "id": "press-6-q1",
+      "model": "PRESS",
+      "question": "冲件毛刺或尺寸异常怎么办？",
+      "expected_issue": "press-6",
+      "type": "development_not_holdout",
+      "hit_at_3": true,
+      "retrieved": [
+        "press-6"
+      ]
+    },
+    {
+      "id": "press-6-q2",
+      "model": "PRESS",
+      "question": "冲压毛刺怎么查？",
+      "expected_issue": "press-6",
+      "type": "development_not_holdout",
+      "hit_at_3": true,
+      "retrieved": [
+        "press-6"
+      ]
+    },
+    {
+      "id": "press-6-q3",
+      "model": "PRESS",
+      "question": "我们厂尺寸不合格，应该先提供什么信息？",
+      "expected_issue": "press-6",
+      "type": "development_not_holdout",
+      "hit_at_3": true,
+      "retrieved": [
+        "press-6"
+      ]
+    },
+    {
+      "id": "press-7-q1",
+      "model": "PRESS",
+      "question": "卡料或废料堵塞怎么办？",
+      "expected_issue": "press-7",
+      "type": "development_not_holdout",
+      "hit_at_3": true,
+      "retrieved": [
+        "press-7"
+      ]
+    },
+    {
+      "id": "press-7-q2",
+      "model": "PRESS",
+      "question": "冲床卡料怎么查？",
+      "expected_issue": "press-7",
+      "type": "development_not_holdout",
+      "hit_at_3": true,
+      "retrieved": [
+        "press-7"
+      ]
+    },
+    {
+      "id": "press-7-q3",
+      "model": "PRESS",
+      "question": "我们厂料带卡住，应该先提供什么信息？",
+      "expected_issue": "press-7",
+      "type": "development_not_holdout",
+      "hit_at_3": true,
+      "retrieved": [
+        "press-7"
+      ]
+    },
+    {
+      "id": "press-8-q1",
+      "model": "PRESS",
+      "question": "异响发热漏油与保养怎么办？",
+      "expected_issue": "press-8",
+      "type": "development_not_holdout",
+      "hit_at_3": true,
+      "retrieved": [
+        "press-8"
+      ]
+    },
+    {
+      "id": "press-8-q2",
+      "model": "PRESS",
+      "question": "冲床异响怎么查？",
+      "expected_issue": "press-8",
+      "type": "development_not_holdout",
+      "hit_at_3": true,
+      "retrieved": [
+        "press-8"
+      ]
+    },
+    {
+      "id": "press-8-q3",
+      "model": "PRESS",
+      "question": "我们厂轴承发热，应该先提供什么信息？",
+      "expected_issue": "press-8",
+      "type": "development_not_holdout",
+      "hit_at_3": true,
+      "retrieved": [
+        "press-8"
+      ]
+    }
+  ]
+}
