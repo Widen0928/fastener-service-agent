@@ -51,3 +51,28 @@ class ServiceTests(unittest.TestCase):
         self.assertTrue(d["citations"])
         self.assertTrue(d["proposal"])
         self.assertEqual(self.s.jobs(),[])
+
+    def test_diagnostic_tool_retains_citation(self):
+        replies=[{"choices":[{"message":{"content":None,"tool_calls":[
+            {"id":"guide1","type":"function","function":{"name":"get_diagnostic_guide","arguments":json.dumps({"issue_id":"cold-heading-1"})}}]}}]},
+            {"choices":[{"message":{"content":"先核对料批与裂纹位置。"}}]}]
+        def post(client,url,**kwargs):
+            return httpx.Response(200,json=replies.pop(0),request=httpx.Request("POST",url))
+        with patch.dict("os.environ",{"LLM_PROVIDER":"compatible","LLM_API_KEY":"mock"}),patch("httpx.Client.post",post):
+            reply=Engine(self.s).ask("头部开裂","COLD-HEADING",mode="llm")
+        self.assertTrue(reply["citations"])
+        self.assertEqual(reply["citations"][0]["issue_id"],"cold-heading-1")
+        self.assertEqual(reply["citations"][0]["retrieval_method"],"direct_diagnostic_guide")
+
+    def test_fault_agent_recovers_when_it_only_looks_up_asset(self):
+        replies=[{'choices':[{'message':{'content':None,'tool_calls':[
+            {'id':'asset','function':{'name':'lookup_device','arguments':'{}'}}]}}]},
+            {'choices':[{'message':{'content':'请提供编号'}}]},
+            {'choices':[{'message':{'content':'先核对裂纹位置和料批。'}}]}]
+        def post(client,url,**kwargs):
+            return httpx.Response(200,json=replies.pop(0),request=httpx.Request('POST',url))
+        with patch.dict('os.environ',{'LLM_PROVIDER':'compatible','LLM_API_KEY':'mock'}),patch('httpx.Client.post',post):
+            reply=Engine(self.s).ask('冷镦头部开裂','COLD-HEADING',mode='llm')
+        self.assertTrue(reply['citations'])
+        self.assertIn('料批',reply['answer'])
+        self.assertTrue(any(t.get('reason') for t in reply['trace']))

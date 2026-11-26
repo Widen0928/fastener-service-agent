@@ -24,9 +24,15 @@ if not alive():
         time.sleep(.25)
     else:raise SystemExit("Ollama启动失败，请查看runtime/ollama.log")
 names=[m["name"] for m in httpx.get("http://127.0.0.1:11434/api/tags").json().get("models",[])]
-if model not in names:
+base_model="qwen3:4b" if model in ["qwen3:4b","fastener-qwen3:4b"] else model
+if base_model not in names:
     print("首次下载模型，qwen3:4b约2.5GB。模型权重不会随源码打包。",flush=True)
-    subprocess.run([binary,"pull",model],env=os.environ,check=True)
+    subprocess.run([binary,"pull",base_model],env=os.environ,check=True)
+if base_model=="qwen3:4b":
+    # Shared base weights; only the chat template changes, not model training.
+    subprocess.run([binary,"create","fastener-qwen3:4b","-f",str(ROOT/"tools/Modelfile.qwen3")],env=os.environ,check=True)
+    model="fastener-qwen3:4b"
+    os.environ["LLM_MODEL"]=model
 print("本地免费模型已就绪。浏览器：http://127.0.0.1:8000",flush=True)
 webbrowser.open("http://127.0.0.1:8000")
 raise SystemExit(subprocess.call([sys.executable,"-m","uvicorn","server:app","--host","127.0.0.1","--port","8000"],cwd=ROOT,env=os.environ))

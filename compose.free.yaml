@@ -12,7 +12,9 @@ services:
     environment:
       OLLAMA_HOST: http://ollama:11434
     entrypoint: ["/bin/sh", "-c"]
-    command: ["until ollama list >/dev/null 2>&1; do sleep 2; done; ollama pull qwen3:4b"]
+    command: ["until ollama list >/dev/null 2>&1; do sleep 2; done; ollama pull qwen3:4b && ollama create fastener-qwen3:4b -f /model/Modelfile.qwen3"]
+    volumes:
+      - ./tools/Modelfile.qwen3:/model/Modelfile.qwen3:ro
     depends_on:
       - ollama
   assistant:
@@ -21,7 +23,7 @@ services:
       FREE_MODEL_ONLY: "1"
       LLM_PROVIDER: ollama
       LLM_BASE_URL: http://ollama:11434/v1
-      LLM_MODEL: qwen3:4b
+      LLM_MODEL: fastener-qwen3:4b
     ports:
       - "127.0.0.1:8000:8000"
     volumes:

@@ -1,0 +1,51 @@
+{
+  "model": "fastener-qwen3:4b",
+  "provider": "Ollama native /api/chat",
+  "scope": "Three smoke tests, not a model quality benchmark or physical repair validation.",
+  "results": [
+    {
+      "mode": "rag",
+      "question": "冷镦后头部开裂，换料后才出现，先检查什么？",
+      "answer": "先查：先检查裂纹位置和料批\n\n依据：公开资料摘要（证据1）明确指出：头部开裂相关问法包括爆头、头裂、冷镦开裂，应先追溯裂纹位置和料批，不直接认定模具坏\n\n需补充：具体机型、工艺文件、检验结果、料批信息",
+      "sources": [
+        {
+          "source": "official:cold-heading-1",
+          "page": 1
+        }
+      ],
+      "tools": [
+        "search_manual"
+      ],
+      "seconds": 2.53,
+      "jobs_created": 0
+    },
+    {
+      "mode": "llm",
+      "question": "冷镦后头部开裂，查一下资料告诉我先核对什么。",
+      "answer": "先查：头部开裂\n\n依据：根据设备型号 COLD-HEADING 的诊断主题列表，'头部开裂'（cold-heading-1）是明确的故障类别\n\n需补充：必须核对的参数：冷镦机型号、工位数、产品图号/规格、线材牌号和批次；异常首次出现的工位；换料/换模前后变化；不合格样件的测量和外观描述（含裂纹位置）",
+      "sources": [
+        {
+          "source": "official:cold-heading-1",
+          "page": 1
+        }
+      ],
+      "tools": [
+        "list_diagnostic_topics",
+        "get_diagnostic_guide"
+      ],
+      "seconds": 35.24,
+      "jobs_created": 0
+    },
+    {
+      "mode": "rag",
+      "question": "E99 对应哪个报警？",
+      "answer": "资料不足，无法确认。请提供准确机型和现象，或联系维护人员。",
+      "sources": [],
+      "tools": [
+        "search_manual"
+      ],
+      "seconds": 0.0,
+      "jobs_created": 0
+    }
+  ]
+}

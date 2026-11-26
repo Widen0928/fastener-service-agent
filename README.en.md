@@ -40,7 +40,7 @@ Install [Ollama](https://ollama.com), copy `.env.free.example` to `.env`, then r
 python start_free.py
 ```
 
-This launcher selects local Ollama, disables cloud use and downloads `qwen3:4b` if missing (approximately 2.5 GB). On macOS you can use `start-free.command` after installing Python dependencies. Model weights are not included in this repository. Local inference has no model API fee; hardware, electricity and connectivity still have costs. Model quality and tool-calling behavior require real-model validation; mocked protocol tests do not establish answer quality.
+This launcher selects local Ollama, disables cloud use and downloads `qwen3:4b` if missing (approximately 2.5 GB). On macOS you can use `start-free.command` after installing Python dependencies. Model weights are not included in this repository. Local inference has no model API fee; hardware, electricity and connectivity still have costs. The launcher creates `fastener-qwen3:4b`, a template-only variant sharing the original weights. Final local replies use a JSON schema and are rendered as first check, evidence and missing information. This is not fine-tuning. Local RAG and Agent smoke tests have run; mocked protocol tests and a few real examples do not establish answer quality.
 
 For optional cloud APIs, see `.env.deepseek.example` and [MODEL_DEPLOYMENT.md](MODEL_DEPLOYMENT.md). Cloud providers may charge. Never commit `.env` or API keys.
 
@@ -51,7 +51,7 @@ python -m unittest discover -s tests -q
 python evaluate_knowledge.py
 ```
 
-Forty automated tests passed during development before this documentation update. They cover application behavior and mocked model interactions, not real equipment repairs. Retrieval evaluation uses a development set and must not be presented as a maintenance success rate. Docker configurations and Windows launch scripts are provided but have not been tested on those platforms.
+Fifty automated tests passed during development. They cover application behavior and mocked model interactions, not real equipment repairs. Retrieval evaluation uses a development set and must not be presented as a maintenance success rate. Docker configurations and Windows launch scripts are provided but have not been tested on those platforms.
 
 ## Scope and deployment
 
@@ -73,3 +73,13 @@ General advice must not be treated as a verified machine-specific diagnosis. The
 `app.py` and `evaluate.py` retain an earlier, separate command-line teaching baseline. Runtime records, secrets, model weights and obsolete demo screenshots are excluded from Git.
 
 Third-party excerpts retain their upstream licenses under `references/`. The manufacturer catalogue and source material are not relicensed as original project code.
+
+## Latest improvements
+- Restore structured replies, citations, feedback identity, tool traces and pending ticket drafts after refresh. Legacy records fall back to text.
+- Inspect category-filtered retrieval through `/api/retrieval/test` or the sidebar without model calls or ticket writes.
+- Reuse up to twelve content-fingerprinted lexical indexes; document replacement invalidates reuse, including replacement through another Store instance.
+- Retain citations when Agent reads a diagnostic guide directly. Bound Agent history and expand short industrial follow-up queries.
+- Local smoke-test results: [local_model_validation.json](local_model_validation.json). Reproduce with `python tools/validate_local_model.py` after configuring local Ollama. Real-model generation and tool loops remain slower than retrieval.
+- Design references: [AnythingLLM and RAGFlow source links](GITHUB_REFERENCE.md). See [OPTIMIZATION.md](OPTIMIZATION.md) for validation and limitations.
+
+The latest three local smoke tests recorded about 2.53s for RAG and 35.24s for the Agent diagnostic-tool path; an unknown E99 query returned insufficient evidence without generation. These are individual local timings. When an Agent tries to finish a fault answer without evidence, the program explicitly retrieves scoped evidence as a fallback, recorded in the trace.

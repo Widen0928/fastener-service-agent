@@ -1,0 +1,13 @@
+{
+  "scope": "30 development queries on this Mac; process-local index cache only; not concurrent production latency.",
+  "measurements": {
+    "rebuild_each_query": {
+      "median_ms": 2.09,
+      "total_ms": 67.15
+    },
+    "cached_index": {
+      "median_ms": 0.41,
+      "total_ms": 12.42
+    }
+  }
+}

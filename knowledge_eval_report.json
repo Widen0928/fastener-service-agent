@@ -1,7 +1,7 @@
 {
   "scope": "由知识条目派生的开发练习集，非独立留出测试；只测检索不测诊断或 LLM",
   "total": 138,
-  "hit_at_3": 122,
+  "hit_at_3": 121,
   "results": [
     {
       "id": "cold-heading-1-q1",
@@ -490,7 +490,8 @@
       "type": "development_not_holdout",
       "hit_at_3": true,
       "retrieved": [
-        "flat-rolling-6"
+        "flat-rolling-6",
+        "1f649538dfbb107010251074"
       ]
     },
     {
@@ -501,7 +502,8 @@
       "type": "development_not_holdout",
       "hit_at_3": true,
       "retrieved": [
-        "flat-rolling-6"
+        "flat-rolling-6",
+        "1f649538dfbb107010251074"
       ]
     },
     {
@@ -728,6 +730,7 @@
       "type": "development_not_holdout",
       "hit_at_3": true,
       "retrieved": [
+        "cd5ebbd4bb8d68361c8119a4",
         "nut-tapping-4"
       ]
     },
@@ -750,7 +753,8 @@
       "type": "development_not_holdout",
       "hit_at_3": true,
       "retrieved": [
-        "nut-tapping-5"
+        "nut-tapping-5",
+        "cd5ebbd4bb8d68361c8119a4"
       ]
     },
     {
@@ -761,7 +765,8 @@
       "type": "development_not_holdout",
       "hit_at_3": true,
       "retrieved": [
-        "nut-tapping-5"
+        "nut-tapping-5",
+        "cd5ebbd4bb8d68361c8119a4"
       ]
     },
     {
@@ -847,7 +852,8 @@
       "type": "development_not_holdout",
       "hit_at_3": true,
       "retrieved": [
-        "nut-tapping-8"
+        "nut-tapping-8",
+        "46ab6246e6a73cbaaf95c386"
       ]
     },
     {
@@ -858,7 +864,8 @@
       "type": "development_not_holdout",
       "hit_at_3": true,
       "retrieved": [
-        "nut-tapping-8"
+        "nut-tapping-8",
+        "46ab6246e6a73cbaaf95c386"
       ]
     },
     {
@@ -1129,10 +1136,8 @@
       "question": "我们厂锥度，应该先提供什么信息？",
       "expected_issue": "cnc-lathe-6",
       "type": "development_not_holdout",
-      "hit_at_3": true,
-      "retrieved": [
-        "cnc-lathe-6"
-      ]
+      "hit_at_3": false,
+      "retrieved": []
     },
     {
       "id": "cnc-lathe-7-q1",
@@ -1334,7 +1339,8 @@
       "type": "development_not_holdout",
       "hit_at_3": true,
       "retrieved": [
-        "press-4"
+        "press-4",
+        "d6e4c4e7dfbac35167089427"
       ]
     },
     {
@@ -1345,7 +1351,9 @@
       "type": "development_not_holdout",
       "hit_at_3": true,
       "retrieved": [
-        "press-4"
+        "press-4",
+        "d6e4c4e7dfbac35167089427",
+        "ee3b2d3933e32013056a70c8"
       ]
     },
     {

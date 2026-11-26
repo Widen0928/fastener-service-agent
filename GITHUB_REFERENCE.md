@@ -22,3 +22,22 @@
 [HelpPilot](https://github.com/poysa213/HelpPilot)：MIT，本次查询 10 stars，不将其视为高星生产系统。实际阅读 helppilot/graph.py；保留 blob SHA 与原始许可。
 借鉴分流、检索、人工审批、结果检查、回应的分阶段思路，改造成：选择设备/症状 → 补问信息 → 分步检查 → 解决或人工接手 → 摘要报修。
 本项目使用显式状态机和 SQLite，不复制其退款业务、LangGraph 检查点或模型审查器。不把上游评测成绩当成本项目成绩。
+
+## 本轮高星项目参考（2026-11-27）
+
+通过 GitHub API 核对仓库和实际文件；以下仅借鉴设计，不复制其应用实现。星数为查询快照，会变化。
+
+|项目|Stars|许可|实际阅读|本项目采用|
+|---|---:|---|---|---|
+|[AnythingLLM](https://github.com/Mintplex-Labs/anything-llm)|68,666|MIT|[workspaceChats.js](https://github.com/Mintplex-Labs/anything-llm/blob/70956d7eee94fdd1229423788bc6abd13843431d/server/models/workspaceChats.js)|将回答结构连同提问一起持久化；本项目保存引用、运行ID、工具轨迹和待确认草稿，刷新后重建消息卡片|
+|[RAGFlow](https://github.com/infiniflow/ragflow)|94,762|Apache-2.0|[Chat Configuration](https://github.com/infiniflow/ragflow/blob/862dc0e1bb91f246cf62d7571fe26ed35e2ab80a/docs/guides/chat/chat_configuration.md)|可检查的引用、类别约束和空检索提示；增加不调用模型的独立检索测试入口|
+
+没有声称实现 RAGFlow 的向量混合检索、重排、解析平台，或 AnythingLLM 的多用户工作区体系。索引缓存为本项目独立实现：按片段ID与索引文本计算指纹，最多保留12个索引；资料变化或跨Store替换后生成新索引。
+
+### Qwen3 与 Ollama 适配
+
+[Ollama 原生 Chat API](https://docs.ollama.com/api/chat) 支持 `think`、工具和独立消息；[Qwen3 官方推理说明](https://github.com/QwenLM/Qwen3/blob/main/docs/source/inference/transformers.md)介绍思考开关。实测当前下载的 `qwen3:4b` 模板以开放的 `<think>` 开始，模型元数据仅声明 `[true]`，单设 `think=false` 或 `/no_think` 未得到简洁最终答复。
+
+`tools/Modelfile.qwen3` 保留本机 Ollama 模型包的工具对话模板，在最后 assistant 前缀补齐空的思考块，创建 `fastener-qwen3:4b`。**这是推理模板适配，不是训练、微调或自研大模型**，共享原始权重，不额外下载一份。模板来源为 Ollama registry `qwen3:4b`，基础模型摘要 `359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7`；基础模型许可证从 `/api/show` 保存至 `references/QWEN3_LICENSE`。模型升级后应重新验证模板与工具协议。
+
+模板适配单独仍不能保证最终答复简洁。本地 RAG 最终生成增加 Ollama `format` JSON Schema，限定 first_check / basis / needed_information 字符串；Agent工具结束后也进行一次带真实工具结果的结构化生成。格式不合法时显式失败，不把任意自由文本当作最终回答。此约束保证格式，不保证事实正确。

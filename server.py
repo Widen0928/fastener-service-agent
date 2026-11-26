@@ -28,7 +28,6 @@ def ask(q:Question):
     try:
         history=store.history(q.session_id,q.model,q.device_id) if q.session_id else []
         result=Engine(store).ask(q.question,q.model,q.device_id,q.mode,history)
-        if q.session_id: store.remember(q.session_id,q.model,q.device_id,q.question,result["answer"])
         result["history_turns"]=len(history)
         import uuid,json
         run_id=uuid.uuid4().hex
@@ -36,9 +35,26 @@ def ask(q:Question):
         with store.connect() as c:
             c.execute("INSERT INTO query_runs VALUES (?,?,?,?)",(run_id,q.question,q.model,json.dumps(result,ensure_ascii=False)))
         result["run_id"]=run_id
+        if q.session_id: store.remember(q.session_id,q.model,q.device_id,q.question,result["answer"],result)
         return result
     except ValueError as exc: raise HTTPException(400,str(exc))
     except Exception: raise HTTPException(502,"模型服务调用失败，请检查接口地址、模型、余额及网络；不会自动伪造回答")
+
+class RetrievalQuery(BaseModel):
+    question:str=Field(min_length=1,max_length=2000)
+    model:str=Field(pattern=r"^[A-Za-z0-9_-]{1,40}$")
+    top_k:int=Field(default=3,ge=1,le=8)
+
+@app.post("/api/retrieval/test")
+def retrieval_test(q:RetrievalQuery):
+    """Inspect retrieval without model calls or conversation/ticket writes."""
+    import time
+    started=time.perf_counter()
+    hits=store.retrieve(q.question,q.model,q.top_k)
+    return {"hits":hits,"count":len(hits),"elapsed_ms":round((time.perf_counter()-started)*1000,1),
+            "method":"character TF-IDF (2–3 grams)","threshold":0.12,
+            "message":"找到候选片段，请检查原文是否真正回答问题。" if hits else "未找到足够相关的资料，请换关键词或导入对应机型资料。",
+            "warning":"相似度只用于片段排序，不是答案可信度或维修成功率；此测试不调用模型。"}
 @app.get("/api/jobs")
 def jobs(): return store.jobs()
 @app.post("/api/proposals/{pid}/confirm")

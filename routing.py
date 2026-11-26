@@ -12,4 +12,4 @@ def guide(model,issue_id):
     from knowledge import BY_ID
     issue=BY_ID.get(issue_id)
     if not issue or issue["model"]!=model: return {"error":"主题不存在或不属于当前设备类别"}
-    return {k:issue[k] for k in ["id","title","questions","steps","source_url","evidence_status"]}
+    return {k:issue[k] for k in ["id","title","questions","steps","source_url","evidence_status","kind","scope"]}
