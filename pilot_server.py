@@ -242,10 +242,10 @@ def ask(data: Ask, request: Request):
                 level='none'
             if level in ['none','index_only'] and dialogue['intent']=='fault' and model_config['provider']=='deepseek':
                 context='\n'.join(x['question'][:500] for x in history[-4:])
-                messages=[{'role':'system','content':'你是徕富冲床咨询助手。本次没有可验证的厂家维修依据。自动提供待核验的通用分析，绝不声称已联网或代表厂家。不得猜报警编号含义、压力、间隙、接线、屏蔽保护或拆解步骤。最多给2个低风险核对方向，再只追问1个最关键问题。用户描述是观察，不是确定故障结论。'},{'role':'user','content':'对话背景：'+context+'\n当前问题：'+effective}]
+                messages=[{'role':'system','content':'你是徕富冲床咨询助手。本次没有可验证的厂家维修依据。自动提供待核验的通用分析，绝不声称已联网或代表厂家。不得猜报警编号含义、压力、间隙、接线、屏蔽保护或拆解步骤。最多给2个低风险核对方向，再只追问1个最关键问题。用户描述是观察，不是确定故障结论。直接自然回答，不添加通用分析或模型名称标题；涉及尚不能确认的具体结论时，在对应句子说明不确定性。'},{'role':'user','content':'对话背景：'+context+'\n当前问题：'+effective}]
                 with __import__('httpx').Client(timeout=90) as client:
                     generated=chat(client,model_config,messages)
-                result['answer']='【通用分析，未获厂家资料验证】\n\n'+generated['choices'][0]['message']['content']
+                result['answer']=generated['choices'][0]['message']['content']
                 result['trace'].append({'step':'automatic_general_advice','provider':'deepseek','model':model_config['model']})
                 level='model_general'
 
