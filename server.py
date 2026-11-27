@@ -266,3 +266,17 @@ def consult(data:Consultation):
     with store.connect() as c:c.execute('INSERT INTO query_runs VALUES (?,?,?,?)',(result['run_id'],data.question,scope,json.dumps(result,ensure_ascii=False)))
     store.remember(data.session_id,scope,'',data.question,result['answer'],result)
     return result
+
+@app.get('/api/consult/threads')
+def consultation_threads(owner:str):
+    import uuid
+    try:uuid.UUID(owner)
+    except ValueError:raise HTTPException(400,'无效浏览器编号')
+    return store.conversation_list(owner+':','CONSULTATION')
+
+@app.get('/api/consult/history')
+def consultation_history(owner:str,thread:str):
+    import uuid
+    try:uuid.UUID(owner);uuid.UUID(thread)
+    except ValueError:raise HTTPException(400,'无效对话编号')
+    return store.transcript(owner+':'+thread,'CONSULTATION')

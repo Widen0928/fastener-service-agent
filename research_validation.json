@@ -1,0 +1,77 @@
+{
+  "method": "8个项目编写问题的top5检索检查；不是独立评测或维修正确率",
+  "passed": 8,
+  "total": 8,
+  "results": [
+    {
+      "question": "过载油泵一直工作不停",
+      "expected": "press-holp-pump",
+      "hit": true,
+      "sources": [
+        "website:press-holp-pump",
+        "website:press-holp-function"
+      ]
+    },
+    {
+      "question": "油位加油后继续下降",
+      "expected": "press-oil-drop",
+      "hit": true,
+      "sources": [
+        "website:press-oil-drop"
+      ]
+    },
+    {
+      "question": "气源过滤杯有积水",
+      "expected": "press-air-quality",
+      "hit": true,
+      "sources": [
+        "website:press-air-quality",
+        "website:press-daily-air"
+      ]
+    },
+    {
+      "question": "PLC备份电池报警",
+      "expected": "press-battery-plc",
+      "hit": true,
+      "sources": [
+        "website:press-battery-plc",
+        "website:press-battery-hmi"
+      ]
+    },
+    {
+      "question": "屏幕显示UPS欠压",
+      "expected": "press-ups",
+      "hit": true,
+      "sources": [
+        "website:press-ups",
+        "website:press-battery-hmi"
+      ]
+    },
+    {
+      "question": "冷机正常热机尺寸漂移",
+      "expected": "press-thermal",
+      "hit": true,
+      "sources": [
+        "website:press-thermal"
+      ]
+    },
+    {
+      "question": "冲床该用什么粘度的润滑油",
+      "expected": "press-oil-grade",
+      "hit": true,
+      "sources": [
+        "website:press-oil-grade"
+      ]
+    },
+    {
+      "question": "送料机位置数据异常",
+      "expected": "press-feed-sync",
+      "hit": true,
+      "sources": [
+        "website:press-feed-sync"
+      ]
+    }
+  ],
+  "new_records": 30,
+  "source_groups": 10
+}

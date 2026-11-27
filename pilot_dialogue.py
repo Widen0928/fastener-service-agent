@@ -3,7 +3,7 @@ import re
 
 SCOPE='LAIFU-PILOT'
 
-def plan(question, history):
+def _plan(question, history):
     previous=(history[-1].get('result') or {}).get('dialogue',{}) if history else {}
     hint=previous.get('device_hint','')
     found=re.search(r'(?<![A-Z])(LFU(?:-N)?|LFH|LFN|LFW|LFM|LFE|LFS|LFG|LFL|LSF|GPH|GP|GT)(?:[- ]?[0-9]+[A-Z]*)?',question.upper())
@@ -17,7 +17,7 @@ def plan(question, history):
     if vague and not (previous.get('intent')=='fault' and history):
         return {'intent':'clarify','resolved_model':'PRESS','device_hint':hint,'basis':'信息不足，尚未确认设备',
                 'clarification':'我先帮你确认设备：这是徕富冲床吗？能否提供铭牌型号（例如LFU-80），或者上传铭牌/报警屏幕照片？也可以先告诉我最明显的现象。'}
-    fault=bool(re.search(r'\bE[0-9]+',question.upper())) or any(w in question for w in ['报警','故障','不动','不转','异响','卡','过载','过负载','漏油','停不住','连冲','发热','不正常'])
+    fault=bool(re.search(r'\bE[0-9]+',question.upper())) or any(w in question for w in ['没反应','没有反应','不能启动','启动不了','开不了机','黑屏','不通电','不启动','报警','故障','不动','不转','异响','卡','过载','过负载','漏油','停不住','连冲','发热','不正常'])
     catalogue=any(w in question for w in ['系列','配置','标配','选配','参数','吨位','行程','什么意思','区别','售后服务','联系方式','电话'])
     tutorial=any(w in question for w in ['教程','视频','黄油','稀油','齿轮油','说明书'])
     if not fault and not catalogue and not tutorial and hint and found and question.strip()==found.group():
@@ -41,3 +41,22 @@ def suggestions(dialogue, evidence):
     items.append({'label':'补充检查结果','question':'我已经检查了：；观察结果是：','action':'fill'})
     items.append({'label':'查看官方教程入口','question':('关于'+dialogue['device_hint']+'的' if dialogue.get('device_hint') else '')+'官方售后教程有哪些？','action':'send'})
     return items
+
+
+def plan(question,history):
+    """Persist observations as slots; unknown model is valid, never a gate."""
+    previous=(history[-1].get('result') or {}).get('dialogue',{}) if history else {}
+    reset=any(w in question for w in ['换台','另一台','新设备'])
+    facts={} if reset else dict(previous.get('facts',{}))
+    unknown=bool(re.search(r'(不知道|不清楚|不确定|找不到|没有).{0,6}型号|型号.{0,6}(不知道|不清楚|不确定)',question))
+    if unknown:facts['model_status']='unknown'
+    d=_plan(question,[] if reset else history)
+    if d.get('device_hint') and not unknown:facts['model_status']='provided'
+    if d['intent']=='fault' and any(w in question for w in ['没反应','没有反应','报警','故障','不动','不启动','不转','漏油','异响']):facts['symptom']=question[:500]
+    if any(w in question for w in ['已经','检查过','正常','换过','换了']):facts['last_observation']=question[:500]
+    d['facts']=facts
+    if unknown and d['intent']=='clarify':
+        if facts.get('symptom'):
+            d.update(intent='fault',resolved_model='PRESS');d.pop('clarification',None)
+        else:d['clarification']='不知道型号也可以先咨询。请先说最明显的现象：屏幕有没有亮、主电机有没有声音，还是电机在转但滑块不动？'
+    return d

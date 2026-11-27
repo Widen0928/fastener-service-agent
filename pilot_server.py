@@ -240,9 +240,11 @@ def ask(data: Ask, request: Request):
             catalog_kinds={'user_catalog_ocr','user_catalog_verified_index','user_catalog_verified_section'}
             if dialogue['intent']=='fault' and real and all(x.get('knowledge_kind') in catalog_kinds for x in real):
                 level='none'
+            if any(t.get('step')=='no_evidence_consultation' for t in result.get('trace',[])):
+                level='model_general'
             if level in ['none','index_only'] and dialogue['intent']=='fault' and model_config['provider']=='deepseek':
-                context='\n'.join(x['question'][:500] for x in history[-4:])
-                messages=[{'role':'system','content':'你是徕富冲床咨询助手。本次没有可验证的厂家维修依据。自动提供待核验的通用分析，绝不声称已联网或代表厂家。不得猜报警编号含义、压力、间隙、接线、屏蔽保护或拆解步骤。最多给2个低风险核对方向，再只追问1个最关键问题。用户描述是观察，不是确定故障结论。直接自然回答，不添加通用分析或模型名称标题；涉及尚不能确认的具体结论时，在对应句子说明不确定性。'},{'role':'user','content':'对话背景：'+context+'\n当前问题：'+effective}]
+                context='\n'.join(x['question'][:500] for x in history[-6:])+ '\n已记录用户观察：'+json.dumps(dialogue.get('facts',{}),ensure_ascii=False)
+                messages=[{'role':'system','content':'你是徕富冲床咨询助手。本次没有可验证的厂家维修依据。自动提供待核验的通用分析，绝不声称已联网或代表厂家。不得猜报警编号含义、压力、间隙、接线、屏蔽保护或拆解步骤。最多给2个低风险核对方向，再只追问1个最关键问题。用户描述是观察，不是确定故障结论。不能从屏幕亮或电机无声排除气压联锁，不知道结构不能判断水压系统；仅限外部观察，不要求打开电柜。若客户不知道型号，接受并继续按现象分析，不重复索要型号；根据已回答信息问下一个问题。直接自然回答，不添加通用分析或模型名称标题；涉及尚不能确认的具体结论时，在对应句子说明不确定性。'},{'role':'user','content':'对话背景：'+context+'\n当前问题：'+effective}]
                 with __import__('httpx').Client(timeout=90) as client:
                     generated=chat(client,model_config,messages)
                 result['answer']=generated['choices'][0]['message']['content']
@@ -273,7 +275,7 @@ def history(request: Request, thread: str, model: str="AUTO"):
     if not re.fullmatch(r'[a-f0-9-]{32,36}', thread):
         raise HTTPException(400, '无效对话编号')
     from pilot_dialogue import SCOPE
-    records = admin.store.history('pilot:' + owner + ':' + thread, SCOPE, '')
+    records = admin.store.transcript('pilot:' + owner + ':' + thread, SCOPE)
     return [{'question': r['question'], 'reply': public_reply(r['result'])}
             for r in records if r.get('result')]
 
@@ -309,3 +311,9 @@ async def analyze_image(request: Request,file: UploadFile=File(...)):
     except (ValueError,OSError):raise HTTPException(400,'图片无法读取或识别结果无效，请使用清晰的JPG/PNG/WebP图片')
     except Exception:raise HTTPException(502,'图片识别暂时失败，请稍后重试')
     finally:MODEL_SLOT.release()
+
+@app.get('/api/threads')
+def conversation_threads(request:Request):
+    from pilot_dialogue import SCOPE
+    owner=identity(request)
+    return admin.store.conversation_list('pilot:'+owner+':',SCOPE)

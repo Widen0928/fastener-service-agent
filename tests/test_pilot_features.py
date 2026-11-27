@@ -57,7 +57,8 @@ class PilotFeatureTests(unittest.TestCase):
             r=self.client.post('/api/ask',json={'question':'LFU-80显示E99报警','thread':'c'*32})
         self.assertEqual(r.status_code,200,r.text)
         self.assertEqual(r.json()['evidence_level'],'model_general')
-        self.assertIn('未获厂家',r.json()['answer'])
+        self.assertEqual(r.json()['answer'],'请先提供报警完整文字，不推断编号含义。')
+        self.assertNotIn('【通用分析',r.json()['answer'])
         self.assertFalse(any(s['action']=='general_advice' for s in r.json()['suggestions']))
 
     def test_photo_is_owned_and_requires_confirmation(self):

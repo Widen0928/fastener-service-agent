@@ -9,7 +9,7 @@ class CatalogueTests(unittest.TestCase):
         self.tmp=tempfile.TemporaryDirectory();self.s=Store(Path(self.tmp.name)/'db')
     def tearDown(self):self.tmp.cleanup()
     def test_all_pages_imported(self):
-        rows=self.s.chunks('LAIFU-CATALOG')
+        rows=[r for r in self.s.chunks('LAIFU-CATALOG') if r['source']==SOURCE]
         self.assertEqual({r['page'] for r in rows},set(range(1,30)))
         self.assertEqual(len(PAGES),29)
         self.assertTrue(all(p['text'] for p in PAGES))

@@ -41,3 +41,9 @@
 `tools/Modelfile.qwen3` 保留本机 Ollama 模型包的工具对话模板，在最后 assistant 前缀补齐空的思考块，创建 `fastener-qwen3:4b`。**这是推理模板适配，不是训练、微调或自研大模型**，共享原始权重，不额外下载一份。模板来源为 Ollama registry `qwen3:4b`，基础模型摘要 `359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7`；基础模型许可证从 `/api/show` 保存至 `references/QWEN3_LICENSE`。模型升级后应重新验证模板与工具协议。
 
 模板适配单独仍不能保证最终答复简洁。本地 RAG 最终生成增加 Ollama `format` JSON Schema，限定 first_check / basis / needed_information 字符串；Agent工具结束后也进行一次带真实工具结果的结构化生成。格式不合法时显式失败，不把任意自由文本当作最终回答。此约束保证格式，不保证事实正确。
+
+## 对话管理参考（2026-11-28）
+- [LangGraph thread-scoped persistence](https://github.com/langchain-ai/langgraph/blob/main/libs/checkpoint/README.md)：以线程隔离持久状态，保存记录和发送模型上下文分开处理。
+- [Dify chatbot prompt/context](https://github.com/langgenius/dify-docs/blob/main/en/cloud/use-dify/build/chatbot.mdx)：检索资料及对话变量进入生成上下文。
+- [Rasa slots](https://github.com/RasaHQ/rasa/blob/3.6.x/docs/docs/domain.mdx)：保存用户已提供的信息，影响下一步追问。
+本轮参考设计思想，用现有SQLite保存对话列表与用户观察字段；未复制上述代码，未安装整套框架，未蒸馏/微调DeepSeek，未新增第二个语言模型。型号未知是有效状态，不能成为咨询门槛。

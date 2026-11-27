@@ -1,0 +1,754 @@
+[
+  {
+    "id": "press-air-seals",
+    "title": "AIDA｜长停机后气缸漏气",
+    "text": "长时间停用后密封件状态可能影响气缸漏气；异常持续需厂家检修。",
+    "url": "https://www.aida-asia.com/data/cms/images/1589767371_aida-press-after-lock-down-check-lists.pdf#page=3",
+    "models": [
+      "PRESS",
+      "LAIFU-CATALOG"
+    ],
+    "checked": "2026-11-28",
+    "kind": "manufacturer_reference_summary",
+    "scope": "AIDA公开资料摘要；其他品牌背景参考，不能作为徕富专用维修步骤、数值或报警映射",
+    "brand": "AIDA",
+    "source_group": "aida-restart",
+    "pdf_page": 3,
+    "page_type": "PDF物理页",
+    "diagnostic_questions": [
+      "是否长时间停机后才出现漏气？",
+      "漏气声来自哪里？"
+    ],
+    "retrieval_aliases": [
+      "长停机后气缸漏气",
+      "是否长时间停机后才出现漏气？",
+      "漏气声来自哪里？"
+    ],
+    "coverage": "完整PDF已读取并按主题摘要"
+  },
+  {
+    "id": "press-air-quality",
+    "title": "AIDA｜气源含水和锈污",
+    "text": "复机前须关注压缩空气水分及锈污，污染气源会影响内部元件。",
+    "url": "https://www.aida-asia.com/data/cms/images/1589767371_aida-press-after-lock-down-check-lists.pdf#page=3",
+    "models": [
+      "PRESS",
+      "LAIFU-CATALOG"
+    ],
+    "checked": "2026-11-28",
+    "kind": "manufacturer_reference_summary",
+    "scope": "AIDA公开资料摘要；其他品牌背景参考，不能作为徕富专用维修步骤、数值或报警映射",
+    "brand": "AIDA",
+    "source_group": "aida-restart",
+    "pdf_page": 3,
+    "page_type": "PDF物理页",
+    "diagnostic_questions": [
+      "气源过滤杯是否有积水？"
+    ],
+    "retrieval_aliases": [
+      "气源含水和锈污",
+      "气源过滤杯是否有积水？"
+    ],
+    "coverage": "完整PDF已读取并按主题摘要"
+  },
+  {
+    "id": "press-gib-dry",
+    "title": "AIDA｜导轨干燥与发热",
+    "text": "复机润滑后仍有导轨温升异常，须停机联系售后。",
+    "url": "https://www.aida-asia.com/data/cms/images/1589767371_aida-press-after-lock-down-check-lists.pdf#page=3",
+    "models": [
+      "PRESS",
+      "LAIFU-CATALOG"
+    ],
+    "checked": "2026-11-28",
+    "kind": "manufacturer_reference_summary",
+    "scope": "AIDA公开资料摘要；其他品牌背景参考，不能作为徕富专用维修步骤、数值或报警映射",
+    "brand": "AIDA",
+    "source_group": "aida-restart",
+    "pdf_page": 3,
+    "page_type": "PDF物理页",
+    "diagnostic_questions": [
+      "导轨异常发热是复机后出现的吗？"
+    ],
+    "retrieval_aliases": [
+      "导轨干燥与发热",
+      "导轨异常发热是复机后出现的吗？"
+    ],
+    "coverage": "完整PDF已读取并按主题摘要"
+  },
+  {
+    "id": "press-bearing-hot",
+    "title": "AIDA｜轴承轴套温升异响",
+    "text": "停机后的轴承轴套润滑恢复需按原机手册；异常温升或异响应停机。",
+    "url": "https://www.aida-asia.com/data/cms/images/1589767371_aida-press-after-lock-down-check-lists.pdf#page=4",
+    "models": [
+      "PRESS",
+      "LAIFU-CATALOG"
+    ],
+    "checked": "2026-11-28",
+    "kind": "manufacturer_reference_summary",
+    "scope": "AIDA公开资料摘要；其他品牌背景参考，不能作为徕富专用维修步骤、数值或报警映射",
+    "brand": "AIDA",
+    "source_group": "aida-restart",
+    "pdf_page": 4,
+    "page_type": "PDF物理页",
+    "diagnostic_questions": [
+      "异响来自主传动还是滑块附近？"
+    ],
+    "retrieval_aliases": [
+      "轴承轴套温升异响",
+      "异响来自主传动还是滑块附近？"
+    ],
+    "coverage": "完整PDF已读取并按主题摘要"
+  },
+  {
+    "id": "press-holp-pump",
+    "title": "AIDA｜过载保护油泵一直工作",
+    "text": "HOLP不能建压、泵不停需查原机补油排气程序并联系售后。",
+    "url": "https://www.aida-asia.com/data/cms/images/1589767371_aida-press-after-lock-down-check-lists.pdf#page=5",
+    "models": [
+      "PRESS",
+      "LAIFU-CATALOG"
+    ],
+    "checked": "2026-11-28",
+    "kind": "manufacturer_reference_summary",
+    "scope": "AIDA公开资料摘要；其他品牌背景参考，不能作为徕富专用维修步骤、数值或报警映射",
+    "brand": "AIDA",
+    "source_group": "aida-restart",
+    "pdf_page": 5,
+    "page_type": "PDF物理页",
+    "diagnostic_questions": [
+      "过载泵是否一直工作不停？"
+    ],
+    "retrieval_aliases": [
+      "过载保护油泵一直工作",
+      "过载泵是否一直工作不停？"
+    ],
+    "coverage": "完整PDF已读取并按主题摘要"
+  },
+  {
+    "id": "press-oil-drop",
+    "title": "AIDA｜油位反复下降",
+    "text": "加油后油位继续下降或出现泄漏，应联系售后查原因。",
+    "url": "https://www.aida-asia.com/data/cms/images/1589767371_aida-press-after-lock-down-check-lists.pdf#page=5",
+    "models": [
+      "PRESS",
+      "LAIFU-CATALOG"
+    ],
+    "checked": "2026-11-28",
+    "kind": "manufacturer_reference_summary",
+    "scope": "AIDA公开资料摘要；其他品牌背景参考，不能作为徕富专用维修步骤、数值或报警映射",
+    "brand": "AIDA",
+    "source_group": "aida-restart",
+    "pdf_page": 5,
+    "page_type": "PDF物理页",
+    "diagnostic_questions": [
+      "加油后油位是否继续下降？"
+    ],
+    "retrieval_aliases": [
+      "油位反复下降",
+      "加油后油位是否继续下降？"
+    ],
+    "coverage": "完整PDF已读取并按主题摘要"
+  },
+  {
+    "id": "press-brake-stuck",
+    "title": "AIDA｜停机后飞轮制动粘滞",
+    "text": "长停机可能发生飞轮制动粘滞，启动前须确认其功能状态。",
+    "url": "https://www.aida-asia.com/data/cms/images/1589767371_aida-press-after-lock-down-check-lists.pdf#page=5",
+    "models": [
+      "PRESS",
+      "LAIFU-CATALOG"
+    ],
+    "checked": "2026-11-28",
+    "kind": "manufacturer_reference_summary",
+    "scope": "AIDA公开资料摘要；其他品牌背景参考，不能作为徕富专用维修步骤、数值或报警映射",
+    "brand": "AIDA",
+    "source_group": "aida-restart",
+    "pdf_page": 5,
+    "page_type": "PDF物理页",
+    "diagnostic_questions": [
+      "主电机不启动是否发生在长时间停机后？"
+    ],
+    "retrieval_aliases": [
+      "停机后飞轮制动粘滞",
+      "主电机不启动是否发生在长时间停机后？"
+    ],
+    "coverage": "完整PDF已读取并按主题摘要"
+  },
+  {
+    "id": "press-battery-plc",
+    "title": "AIDA｜PLC电池报警",
+    "text": "PLC备份电池告警涉及数据保持，须依对应控制器手册处理。",
+    "url": "https://www.aida-asia.com/data/cms/images/1589767371_aida-press-after-lock-down-check-lists.pdf#page=6",
+    "models": [
+      "PRESS",
+      "LAIFU-CATALOG"
+    ],
+    "checked": "2026-11-28",
+    "kind": "manufacturer_reference_summary",
+    "scope": "AIDA公开资料摘要；其他品牌背景参考，不能作为徕富专用维修步骤、数值或报警映射",
+    "brand": "AIDA",
+    "source_group": "aida-restart",
+    "pdf_page": 6,
+    "page_type": "PDF物理页",
+    "diagnostic_questions": [
+      "报警是否明确写出PLC BATTERY？"
+    ],
+    "retrieval_aliases": [
+      "PLC电池报警",
+      "报警是否明确写出PLC BATTERY？"
+    ],
+    "coverage": "完整PDF已读取并按主题摘要"
+  },
+  {
+    "id": "press-battery-hmi",
+    "title": "AIDA｜显示器备用电池",
+    "text": "HMI备用电池失效可能伴随显示或存储问题，不能等同整机断电。",
+    "url": "https://www.aida-asia.com/data/cms/images/1589767371_aida-press-after-lock-down-check-lists.pdf#page=6",
+    "models": [
+      "PRESS",
+      "LAIFU-CATALOG"
+    ],
+    "checked": "2026-11-28",
+    "kind": "manufacturer_reference_summary",
+    "scope": "AIDA公开资料摘要；其他品牌背景参考，不能作为徕富专用维修步骤、数值或报警映射",
+    "brand": "AIDA",
+    "source_group": "aida-restart",
+    "pdf_page": 6,
+    "page_type": "PDF物理页",
+    "diagnostic_questions": [
+      "是屏幕全黑，还是屏幕显示电池报警？"
+    ],
+    "retrieval_aliases": [
+      "显示器备用电池",
+      "是屏幕全黑，还是屏幕显示电池报警？"
+    ],
+    "coverage": "完整PDF已读取并按主题摘要"
+  },
+  {
+    "id": "press-brake-valve",
+    "title": "AIDA｜离合制动电磁阀故障",
+    "text": "离合制动阀功能测试须按原机手册，故障持续交厂家检修。",
+    "url": "https://www.aida-asia.com/data/cms/images/1589767371_aida-press-after-lock-down-check-lists.pdf#page=7",
+    "models": [
+      "PRESS",
+      "LAIFU-CATALOG"
+    ],
+    "checked": "2026-11-28",
+    "kind": "manufacturer_reference_summary",
+    "scope": "AIDA公开资料摘要；其他品牌背景参考，不能作为徕富专用维修步骤、数值或报警映射",
+    "brand": "AIDA",
+    "source_group": "aida-restart",
+    "pdf_page": 7,
+    "page_type": "PDF物理页",
+    "diagnostic_questions": [
+      "请记录离合制动报警原文。"
+    ],
+    "retrieval_aliases": [
+      "离合制动电磁阀故障",
+      "请记录离合制动报警原文。"
+    ],
+    "coverage": "完整PDF已读取并按主题摘要"
+  },
+  {
+    "id": "press-ups",
+    "title": "AIDA｜UPS与欠压告警",
+    "text": "UPS输出和电池状态可能关联欠压报警，需核对UPS指示和手册。",
+    "url": "https://www.aida-asia.com/data/cms/images/1589767371_aida-press-after-lock-down-check-lists.pdf#page=8",
+    "models": [
+      "PRESS",
+      "LAIFU-CATALOG"
+    ],
+    "checked": "2026-11-28",
+    "kind": "manufacturer_reference_summary",
+    "scope": "AIDA公开资料摘要；其他品牌背景参考，不能作为徕富专用维修步骤、数值或报警映射",
+    "brand": "AIDA",
+    "source_group": "aida-restart",
+    "pdf_page": 8,
+    "page_type": "PDF物理页",
+    "diagnostic_questions": [
+      "屏幕上的报警是UPS还是变频器欠压？"
+    ],
+    "retrieval_aliases": [
+      "UPS与欠压告警",
+      "屏幕上的报警是UPS还是变频器欠压？"
+    ],
+    "coverage": "完整PDF已读取并按主题摘要"
+  },
+  {
+    "id": "press-feed-sync",
+    "title": "AIDA｜送料同步与电池问题",
+    "text": "长停机后送料系统电池和位置数据可能异常，位置偏差须校核。",
+    "url": "https://www.aida-asia.com/data/cms/images/1589767371_aida-press-after-lock-down-check-lists.pdf#page=8",
+    "models": [
+      "PRESS",
+      "LAIFU-CATALOG"
+    ],
+    "checked": "2026-11-28",
+    "kind": "manufacturer_reference_summary",
+    "scope": "AIDA公开资料摘要；其他品牌背景参考，不能作为徕富专用维修步骤、数值或报警映射",
+    "brand": "AIDA",
+    "source_group": "aida-restart",
+    "pdf_page": 8,
+    "page_type": "PDF物理页",
+    "diagnostic_questions": [
+      "是冲床报警还是送料机报警？"
+    ],
+    "retrieval_aliases": [
+      "送料同步与电池问题",
+      "是冲床报警还是送料机报警？"
+    ],
+    "coverage": "完整PDF已读取并按主题摘要"
+  },
+  {
+    "id": "press-daily-air",
+    "title": "协易SEYI｜给气日检项目",
+    "text": "日检包含配管漏气、过滤器排水、压力表及调压阀状态。",
+    "url": "https://zh-cn.seyi.com/uploadfiles/901/User_manual/sns2-bs.bl_4-112-0261-08.pdf",
+    "models": [
+      "PRESS",
+      "LAIFU-CATALOG"
+    ],
+    "checked": "2026-11-28",
+    "kind": "manufacturer_reference_summary",
+    "scope": "协易SEYI公开资料摘要；其他品牌背景参考，不能作为徕富专用维修步骤、数值或报警映射",
+    "brand": "协易SEYI",
+    "source_group": "seyi-daily",
+    "pdf_page": 1,
+    "page_type": "官网PDF公开检索摘录；物理页码待核",
+    "diagnostic_questions": [
+      "气压显示正常时，过滤杯是否仍有积水？"
+    ],
+    "retrieval_aliases": [
+      "给气日检项目",
+      "气压显示正常时，过滤杯是否仍有积水？"
+    ],
+    "coverage": "官网公开可读取摘录；未导入完整手册"
+  },
+  {
+    "id": "press-daily-oil",
+    "title": "协易SEYI｜给油日检项目",
+    "text": "日检分别记录油量油质、油管泄漏、润滑泵和分配器状态。",
+    "url": "https://zh-cn.seyi.com/uploadfiles/901/User_manual/sns2-bs.bl_4-112-0261-08.pdf",
+    "models": [
+      "PRESS",
+      "LAIFU-CATALOG"
+    ],
+    "checked": "2026-11-28",
+    "kind": "manufacturer_reference_summary",
+    "scope": "协易SEYI公开资料摘要；其他品牌背景参考，不能作为徕富专用维修步骤、数值或报警映射",
+    "brand": "协易SEYI",
+    "source_group": "seyi-daily",
+    "pdf_page": 1,
+    "page_type": "官网PDF公开检索摘录；物理页码待核",
+    "diagnostic_questions": [
+      "黄油有但润滑报警：泵和分配器各有什么表现？"
+    ],
+    "retrieval_aliases": [
+      "给油日检项目",
+      "黄油有但润滑报警：泵和分配器各有什么表现？"
+    ],
+    "coverage": "官网公开可读取摘录；未导入完整手册"
+  },
+  {
+    "id": "press-daily-electric",
+    "title": "协易SEYI｜电气日检项目",
+    "text": "电气日检包括指示灯、按钮、切换开关及继电器等状态。",
+    "url": "https://zh-cn.seyi.com/uploadfiles/901/User_manual/sns2-bs.bl_4-112-0261-08.pdf",
+    "models": [
+      "PRESS",
+      "LAIFU-CATALOG"
+    ],
+    "checked": "2026-11-28",
+    "kind": "manufacturer_reference_summary",
+    "scope": "协易SEYI公开资料摘要；其他品牌背景参考，不能作为徕富专用维修步骤、数值或报警映射",
+    "brand": "协易SEYI",
+    "source_group": "seyi-daily",
+    "pdf_page": 1,
+    "page_type": "官网PDF公开检索摘录；物理页码待核",
+    "diagnostic_questions": [
+      "按启动后灯和屏幕有什么变化？"
+    ],
+    "retrieval_aliases": [
+      "电气日检项目",
+      "按启动后灯和屏幕有什么变化？"
+    ],
+    "coverage": "官网公开可读取摘录；未导入完整手册"
+  },
+  {
+    "id": "press-daily-modes",
+    "title": "协易SEYI｜寸动单次连续分别记录",
+    "text": "日检分别核对寸动、一行程、连续及凸轮动作，不能互相替代。",
+    "url": "https://zh-cn.seyi.com/uploadfiles/901/User_manual/sns2-bs.bl_4-112-0261-08.pdf",
+    "models": [
+      "PRESS",
+      "LAIFU-CATALOG"
+    ],
+    "checked": "2026-11-28",
+    "kind": "manufacturer_reference_summary",
+    "scope": "协易SEYI公开资料摘要；其他品牌背景参考，不能作为徕富专用维修步骤、数值或报警映射",
+    "brand": "协易SEYI",
+    "source_group": "seyi-daily",
+    "pdf_page": 1,
+    "page_type": "官网PDF公开检索摘录；物理页码待核",
+    "diagnostic_questions": [
+      "是所有模式都无动作，还是仅单次不动作？"
+    ],
+    "retrieval_aliases": [
+      "寸动单次连续分别记录",
+      "是所有模式都无动作，还是仅单次不动作？"
+    ],
+    "coverage": "官网公开可读取摘录；未导入完整手册"
+  },
+  {
+    "id": "press-qualified-electric",
+    "title": "协易SEYI｜电气维修人员要求",
+    "text": "电气检查调节和维护须由具资格技术人员进行。",
+    "url": "https://zh-cn.seyi.com/uploadfiles/901/User_manual/sn_4-110-1489-14.pdf#page=32",
+    "models": [
+      "PRESS",
+      "LAIFU-CATALOG"
+    ],
+    "checked": "2026-11-28",
+    "kind": "manufacturer_reference_summary",
+    "scope": "协易SEYI公开资料摘要；其他品牌背景参考，不能作为徕富专用维修步骤、数值或报警映射",
+    "brand": "协易SEYI",
+    "source_group": "seyi-safety",
+    "pdf_page": 32,
+    "page_type": "PDF物理页",
+    "diagnostic_questions": [
+      "是否有现场电工协助核对？"
+    ],
+    "retrieval_aliases": [
+      "电气维修人员要求",
+      "是否有现场电工协助核对？"
+    ],
+    "coverage": "官网公开可读取摘录；未导入完整手册"
+  },
+  {
+    "id": "press-no-bypass",
+    "title": "协易SEYI｜安全部件与改造边界",
+    "text": "不得擅改安全回路；安全部件须核对同厂牌型式型号。",
+    "url": "https://zh-cn.seyi.com/uploadfiles/901/User_manual/sn_4-110-1489-14.pdf#page=32",
+    "models": [
+      "PRESS",
+      "LAIFU-CATALOG"
+    ],
+    "checked": "2026-11-28",
+    "kind": "manufacturer_reference_summary",
+    "scope": "协易SEYI公开资料摘要；其他品牌背景参考，不能作为徕富专用维修步骤、数值或报警映射",
+    "brand": "协易SEYI",
+    "source_group": "seyi-safety",
+    "pdf_page": 32,
+    "page_type": "PDF物理页",
+    "diagnostic_questions": [
+      "是否在改动接线或更换部件后发生？"
+    ],
+    "retrieval_aliases": [
+      "安全部件与改造边界",
+      "是否在改动接线或更换部件后发生？"
+    ],
+    "coverage": "官网公开可读取摘录；未导入完整手册"
+  },
+  {
+    "id": "press-oil-grade",
+    "title": "AIDA｜油品粘度与容量从哪里查",
+    "text": "油品粘度及加注量应查对应机型手册的润滑章节，缺手册可问厂家。",
+    "url": "https://www.aida-europe.com/en/faq-items/what-type-of-oil-does-my-press-use/",
+    "models": [
+      "PRESS",
+      "LAIFU-CATALOG"
+    ],
+    "checked": "2026-11-28",
+    "kind": "manufacturer_reference_summary",
+    "scope": "AIDA公开资料摘要；其他品牌背景参考，不能作为徕富专用维修步骤、数值或报警映射",
+    "brand": "AIDA",
+    "source_group": "aida-oil-faq",
+    "pdf_page": 1,
+    "page_type": "网页（无页码）",
+    "diagnostic_questions": [
+      "要加的是齿轮油、液压油，还是润滑脂？"
+    ],
+    "retrieval_aliases": [
+      "油品粘度与容量从哪里查",
+      "要加的是齿轮油、液压油，还是润滑脂？"
+    ],
+    "coverage": "官网正文已读取"
+  },
+  {
+    "id": "press-pm-plan",
+    "title": "AIDA｜预防保养周期计划",
+    "text": "保养计划应按本机手册安排日、周、月及年度等检查。",
+    "url": "https://www.aida-global.com/stamping-press-service/preventive-maintenance/",
+    "models": [
+      "PRESS",
+      "LAIFU-CATALOG"
+    ],
+    "checked": "2026-11-28",
+    "kind": "manufacturer_reference_summary",
+    "scope": "AIDA公开资料摘要；其他品牌背景参考，不能作为徕富专用维修步骤、数值或报警映射",
+    "brand": "AIDA",
+    "source_group": "aida-pm",
+    "pdf_page": 1,
+    "page_type": "网页（无页码）",
+    "diagnostic_questions": [
+      "最近一次点检和保养是什么时候？"
+    ],
+    "retrieval_aliases": [
+      "预防保养周期计划",
+      "最近一次点检和保养是什么时候？"
+    ],
+    "coverage": "官网正文已读取"
+  },
+  {
+    "id": "press-accuracy",
+    "title": "AIDA｜精度与导向状态",
+    "text": "导向间隙和滑块运动垂直性会影响制件一致性，应按厂家精度标准检查。",
+    "url": "https://www.aida-global.com/stamping-press-service/preventive-maintenance/",
+    "models": [
+      "PRESS",
+      "LAIFU-CATALOG"
+    ],
+    "checked": "2026-11-28",
+    "kind": "manufacturer_reference_summary",
+    "scope": "AIDA公开资料摘要；其他品牌背景参考，不能作为徕富专用维修步骤、数值或报警映射",
+    "brand": "AIDA",
+    "source_group": "aida-pm",
+    "pdf_page": 1,
+    "page_type": "网页（无页码）",
+    "diagnostic_questions": [
+      "尺寸不稳定是否随运行时间变化？"
+    ],
+    "retrieval_aliases": [
+      "精度与导向状态",
+      "尺寸不稳定是否随运行时间变化？"
+    ],
+    "coverage": "官网正文已读取"
+  },
+  {
+    "id": "press-thermal",
+    "title": "AIDA｜热稳定与尺寸漂移",
+    "text": "AIDA介绍温控循环油降低热膨胀影响，说明热状态与制件质量有关。",
+    "url": "https://www.aida-global.com/high-speed-press-technology/thermal-control/",
+    "models": [
+      "PRESS",
+      "LAIFU-CATALOG"
+    ],
+    "checked": "2026-11-28",
+    "kind": "manufacturer_reference_summary",
+    "scope": "AIDA公开资料摘要；其他品牌背景参考，不能作为徕富专用维修步骤、数值或报警映射",
+    "brand": "AIDA",
+    "source_group": "aida-thermal",
+    "pdf_page": 1,
+    "page_type": "网页（无页码）",
+    "diagnostic_questions": [
+      "是冷机正常，热机后尺寸才漂移吗？"
+    ],
+    "retrieval_aliases": [
+      "热稳定与尺寸漂移",
+      "是冷机正常，热机后尺寸才漂移吗？"
+    ],
+    "coverage": "官网正文已读取"
+  },
+  {
+    "id": "press-manual-request",
+    "title": "AIDA｜遗失说明书",
+    "text": "AIDA售后保存新旧机型说明书资料，可向厂家申请对应设备手册。",
+    "url": "https://www.aida-europe.com/en/faq/",
+    "models": [
+      "PRESS",
+      "LAIFU-CATALOG"
+    ],
+    "checked": "2026-11-28",
+    "kind": "manufacturer_reference_summary",
+    "scope": "AIDA公开资料摘要；其他品牌背景参考，不能作为徕富专用维修步骤、数值或报警映射",
+    "brand": "AIDA",
+    "source_group": "aida-faq",
+    "pdf_page": 1,
+    "page_type": "网页（无页码）",
+    "diagnostic_questions": [
+      "能否提供铭牌或出厂编号申请手册？"
+    ],
+    "retrieval_aliases": [
+      "遗失说明书",
+      "能否提供铭牌或出厂编号申请手册？"
+    ],
+    "coverage": "官网正文已读取"
+  },
+  {
+    "id": "press-servo-distinction",
+    "title": "AIDA｜伺服与飞轮离合结构区别",
+    "text": "AIDA直驱伺服机以伺服驱动替代传统飞轮离合传动，故障路径有别。",
+    "url": "https://www.aida-europe.com/en/faq/",
+    "models": [
+      "PRESS",
+      "LAIFU-CATALOG"
+    ],
+    "checked": "2026-11-28",
+    "kind": "manufacturer_reference_summary",
+    "scope": "AIDA公开资料摘要；其他品牌背景参考，不能作为徕富专用维修步骤、数值或报警映射",
+    "brand": "AIDA",
+    "source_group": "aida-faq",
+    "pdf_page": 1,
+    "page_type": "网页（无页码）",
+    "diagnostic_questions": [
+      "铭牌或说明书是否明确写伺服冲床？"
+    ],
+    "retrieval_aliases": [
+      "伺服与飞轮离合结构区别",
+      "铭牌或说明书是否明确写伺服冲床？"
+    ],
+    "coverage": "官网正文已读取"
+  },
+  {
+    "id": "press-holp-function",
+    "title": "协易SEYI｜液压过载保护含义",
+    "text": "SAG介绍HOLP过载时释放保护油压并停机；不是允许继续超载。",
+    "url": "https://zh-cn.seyi.com/straight-side-crank-press_sag.html",
+    "models": [
+      "PRESS",
+      "LAIFU-CATALOG"
+    ],
+    "checked": "2026-11-28",
+    "kind": "manufacturer_reference_summary",
+    "scope": "协易SEYI公开资料摘要；其他品牌背景参考，不能作为徕富专用维修步骤、数值或报警映射",
+    "brand": "协易SEYI",
+    "source_group": "seyi-sag",
+    "pdf_page": 1,
+    "page_type": "网页（无页码）",
+    "diagnostic_questions": [
+      "这是保护报警还是泵一直工作？"
+    ],
+    "retrieval_aliases": [
+      "液压过载保护含义",
+      "这是保护报警还是泵一直工作？"
+    ],
+    "coverage": "官网正文已读取"
+  },
+  {
+    "id": "press-mode-safety",
+    "title": "金丰CHIN FONG｜操作模式与保护装置",
+    "text": "OCP-EW分寸动、安全一行程及连续，并配置过载和二度落等保护。",
+    "url": "https://www.chinfong.com/c-frame-single-crank-power-presses-ocp-ew-series1",
+    "models": [
+      "PRESS",
+      "LAIFU-CATALOG"
+    ],
+    "checked": "2026-11-28",
+    "kind": "manufacturer_reference_summary",
+    "scope": "金丰CHIN FONG公开资料摘要；其他品牌背景参考，不能作为徕富专用维修步骤、数值或报警映射",
+    "brand": "金丰CHIN FONG",
+    "source_group": "chinfong-ocp",
+    "pdf_page": 1,
+    "page_type": "网页（无页码）",
+    "diagnostic_questions": [
+      "是寸动正常但单次不能启动吗？"
+    ],
+    "retrieval_aliases": [
+      "操作模式与保护装置",
+      "是寸动正常但单次不能启动吗？"
+    ],
+    "coverage": "官网正文已读取"
+  },
+  {
+    "id": "press-grease-balance",
+    "title": "金丰CHIN FONG｜润滑与平衡是不同装置",
+    "text": "OCP-EW列表分别列润滑、滑块模具平衡和误送检测，不能混成同一故障。",
+    "url": "https://www.chinfong.com/c-frame-single-crank-power-presses-ocp-ew-series1",
+    "models": [
+      "PRESS",
+      "LAIFU-CATALOG"
+    ],
+    "checked": "2026-11-28",
+    "kind": "manufacturer_reference_summary",
+    "scope": "金丰CHIN FONG公开资料摘要；其他品牌背景参考，不能作为徕富专用维修步骤、数值或报警映射",
+    "brand": "金丰CHIN FONG",
+    "source_group": "chinfong-ocp",
+    "pdf_page": 1,
+    "page_type": "网页（无页码）",
+    "diagnostic_questions": [
+      "报警文字指向润滑、平衡，还是送料？"
+    ],
+    "retrieval_aliases": [
+      "润滑与平衡是不同装置",
+      "报警文字指向润滑、平衡，还是送料？"
+    ],
+    "coverage": "官网正文已读取"
+  },
+  {
+    "id": "press-laifu-holp",
+    "title": "徕富｜闭式冲床液压过载保护",
+    "text": "官网闭式单曲轴产品说明包含液压过载停机保护，不能据此推断所有型号相同。",
+    "url": "https://www.lai-fu.com/products?_l=zh_CN&brd=1&product_category=23",
+    "models": [
+      "PRESS",
+      "LAIFU-CATALOG"
+    ],
+    "checked": "2026-11-28",
+    "kind": "official_website_summary",
+    "scope": "徕富公开资料摘要；仅适用官网所述产品，不能确认客户实机配置",
+    "brand": "徕富",
+    "source_group": "laifu-closed",
+    "pdf_page": 1,
+    "page_type": "网页（无页码）",
+    "diagnostic_questions": [
+      "具体是闭式机架还是开式C型机架？"
+    ],
+    "retrieval_aliases": [
+      "闭式冲床液压过载保护",
+      "具体是闭式机架还是开式C型机架？"
+    ],
+    "coverage": "官网正文已读取"
+  },
+  {
+    "id": "press-laifu-lube",
+    "title": "徕富｜闭式冲床油路报警",
+    "text": "官网闭式产品列有自动润滑及油路报警；实际油品和报警阈值需本机手册。",
+    "url": "https://www.lai-fu.com/products?_l=zh_CN&brd=1&product_category=23",
+    "models": [
+      "PRESS",
+      "LAIFU-CATALOG"
+    ],
+    "checked": "2026-11-28",
+    "kind": "official_website_summary",
+    "scope": "徕富公开资料摘要；仅适用官网所述产品，不能确认客户实机配置",
+    "brand": "徕富",
+    "source_group": "laifu-closed",
+    "pdf_page": 1,
+    "page_type": "网页（无页码）",
+    "diagnostic_questions": [
+      "请提供油路报警原文或照片。"
+    ],
+    "retrieval_aliases": [
+      "闭式冲床油路报警",
+      "请提供油路报警原文或照片。"
+    ],
+    "coverage": "官网正文已读取"
+  },
+  {
+    "id": "press-laifu-clutch",
+    "title": "徕富｜闭式产品干式离合器",
+    "text": "该官网产品说明采用干式气动摩擦离合器，不能套湿式离合器换油要求。",
+    "url": "https://www.lai-fu.com/products?_l=zh_CN&brd=1&product_category=23",
+    "models": [
+      "PRESS",
+      "LAIFU-CATALOG"
+    ],
+    "checked": "2026-11-28",
+    "kind": "official_website_summary",
+    "scope": "徕富公开资料摘要；仅适用官网所述产品，不能确认客户实机配置",
+    "brand": "徕富",
+    "source_group": "laifu-closed",
+    "pdf_page": 1,
+    "page_type": "网页（无页码）",
+    "diagnostic_questions": [
+      "能否确认离合器干式或湿式？不知道可拍铭牌。"
+    ],
+    "retrieval_aliases": [
+      "闭式产品干式离合器",
+      "能否确认离合器干式或湿式？不知道可拍铭牌。"
+    ],
+    "coverage": "官网正文已读取"
+  }
+]
