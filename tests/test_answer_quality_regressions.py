@@ -73,3 +73,6 @@ class AnswerRegressionTests(unittest.TestCase):
         self.assertIn('14个',reply['answer'])
         self.assertIn('14. LSF',reply['answer'])
         post.assert_not_called()
+
+    def test_chinese_alarm_text_does_not_evade_exact_code_filter(self):
+        self.assertEqual(self.store.retrieve('显示E99报警','P100'),[])

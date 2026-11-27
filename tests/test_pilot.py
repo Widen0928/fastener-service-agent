@@ -30,7 +30,7 @@ class PilotTests(unittest.TestCase):
         return response
 
     def question(self, **changes):
-        return dict({'question': '头部开裂先查什么', 'model': 'COLD-HEADING', 'thread': 'a' * 32}, **changes)
+        return dict({'question': 'LFU 的标准配置有哪些？', 'model': 'PRESS', 'thread': 'a' * 32}, **changes)
 
     def answer(self):
         with patch('server.Engine.ask', return_value={'answer': '核对裂纹位置和料批', 'mode': 'rag', 'elapsed_ms': 12,
@@ -71,7 +71,7 @@ class PilotTests(unittest.TestCase):
     def test_histories_and_feedback_are_owned_by_cookie(self):
         self.login()
         reply = self.answer()
-        params = {'model': 'COLD-HEADING', 'thread': 'a' * 32}
+        params = {'model': 'PRESS', 'thread': 'a' * 32}
         own = self.client.get('/api/history', params=params).json()
         self.assertEqual(own[0]['reply']['run_id'], reply['run_id'])
         with TestClient(pilot.app, base_url='https://testserver') as other:

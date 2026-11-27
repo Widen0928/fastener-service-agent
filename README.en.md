@@ -51,7 +51,7 @@ python -m unittest discover -s tests -q
 python evaluate_knowledge.py
 ```
 
-Sixty-five automated tests passed during development. They cover application behavior and mocked model interactions, not real equipment repairs. Retrieval evaluation uses a development set and must not be presented as a maintenance success rate. Docker configurations and Windows launch scripts are provided but have not been tested on those platforms.
+Seventy-two automated tests passed during development. They cover application behavior and mocked model interactions, not real equipment repairs. Retrieval evaluation uses a development set and must not be presented as a maintenance success rate. Docker configurations and Windows launch scripts are provided but have not been tested on those platforms.
 
 ## Scope and deployment
 
@@ -99,4 +99,9 @@ The latest answer-quality work removes the fixed three-line reply and fixes LFU 
 ## Official service references and conversational validation
 Seventeen official WeChat album entries are indexed with direct tutorial links. Body requests returned a verification wall; videos have not been transcribed, and titles are never treated as repair instructions. Three scoped summaries from other manufacturers supplement maintenance/tool identification. See [import status](OFFICIAL_SERVICE_IMPORT.md).
 
-The pilot now uses official DeepSeek inference with full answers and contextual follow-ups. Structured catalogue data supplies deterministic counts. Sixty-five automated tests pass; real HTTPS checks are recorded in `deepseek_live_validation.json`. These checks do not establish physical repair correctness.
+The pilot now uses official DeepSeek inference with full answers and contextual follow-ups. Structured catalogue data supplies deterministic counts. Seventy-two automated tests pass; real HTTPS checks are recorded in `deepseek_live_validation.json`. These checks do not establish physical repair correctness.
+
+## Laifu-only conversational and image pilot
+The customer category dropdown is removed. Routing is tentative and asks for missing device details; unsupported equipment is excluded from the pilot. Fault questions lacking documentary evidence automatically receive explicitly unverified general DeepSeek analysis, without a separate tool-selection button.
+
+JPEG/PNG/WebP nameplate and alarm uploads are supported up to 5 MB. Images are validated, resized and re-encoded without EXIF before official DeepSeek Flash inference. Extracted text must be confirmed or edited by the customer before retrieval. Only observations are stored locally, not raw photos. A real synthetic vision test is recorded in `vision_validation.json`; it does not establish real-site accuracy. Seventy-two program tests pass. See [feature guide](LAIFU_PILOT_FEATURES.md).

@@ -1,24 +1,66 @@
 'use strict';
 const $=id=>document.getElementById(id);
-let busy=false,profiles=[],version=0;
-let thread=localStorage.getItem('pilot-thread')||crypto.randomUUID();
-localStorage.setItem('pilot-thread',thread);
+let busy=false,version=0,imageId='',imageConfirmed=false,previewUrl='';
+let thread=localStorage.getItem('laifu-pilot-thread')||crypto.randomUUID();
+localStorage.setItem('laifu-pilot-thread',thread);
 function el(tag,value,cls){const n=document.createElement(tag);n.textContent=value;if(cls)n.className=cls;return n}
-async function api(path,body){const response=await fetch(path,body===undefined?{credentials:'same-origin'}:{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const result=await response.json();if(!response.ok){if(response.status===401){$('workspace').hidden=true;$('login-panel').hidden=false;document.body.classList.remove('signed-in')}throw Error(typeof result.detail==='string'?result.detail:'请求未完成，请稍后重试')}return result}
+async function api(path,body){
+ const form=body instanceof FormData;
+ const response=await fetch(path,body===undefined?{credentials:'same-origin'}:{method:'POST',credentials:'same-origin',...(form?{}:{headers:{'Content-Type':'application/json'}}),body:form?body:JSON.stringify(body)});
+ const result=await response.json();
+ if(!response.ok){if(response.status===401){$('workspace').hidden=true;$('login-panel').hidden=false;document.body.classList.remove('signed-in')}throw Error(typeof result.detail==='string'?result.detail:'请求未完成，请稍后重试')}
+ return result;
+}
 function bottom(){$('messages').scrollTop=$('messages').scrollHeight}
 function message(role,body){const row=el('div','','message '+role),bubble=el('div','','bubble');bubble.append(el('div',body,'body'));row.append(el('div',role==='user'?'你':'助手','avatar'),bubble);$('messages').append(row);bottom();return {row,bubble}}
-function welcome(){message('assistant',$('category').value==='LAIFU-CATALOG'?'你好，可以查询徕富冲床系列、标准配置和售后服务。若要咨询故障，请切换到“冲床/冲压设备”类别。':'你好，请描述设备现象、具体机型和已经做过的检查。我会先查资料，再整理排查方向；资料不足时会明确告诉你。')}
-function renderReply(reply){const m=message('assistant',reply.answer);for(const c of reply.citations){if(c.kind==='official_article_index_only'&&c.url){const link=el('a','打开官方教程：'+c.title.replace('徕富官方文章索引：',''),'video-link');link.href=c.url;link.target='_blank';link.rel='noopener noreferrer';m.bubble.append(link)}}m.bubble.append(el('div','已查阅资料 · '+(reply.elapsed_ms/1000).toFixed(1)+' 秒','meta'));if(reply.citations.length){const details=document.createElement('details');details.append(el('summary','查看依据 · '+reply.citations.length+' 条'));for(const c of reply.citations){const box=el('div','','source');box.append(el('strong','['+c.number+'] '+c.title+' · 第 '+c.page+' 页'),el('p',c.text),el('p',c.status));if(c.url){const a=el('a','打开公开来源');a.href=c.url;a.target='_blank';a.rel='noopener noreferrer';box.append(a)}details.append(box)}m.bubble.append(details)}if(reply.run_id){const review=el('details','','review');review.append(el('summary','评价这条回答'));const note=document.createElement('textarea');note.maxLength=2000;note.placeholder='哪里不对？缺了什么？可以补充现场情况。';note.setAttribute('aria-label','回答反馈备注');const buttons=el('div','','review-buttons'),status=el('p','');for(const [rating,label] of [['helpful','有帮助'],['incorrect','有错误'],['missing','资料不够']]){const b=el('button',label,'secondary');b.type='button';b.onclick=async()=>{b.disabled=true;try{await api('/api/feedback',{run_id:reply.run_id,rating,note:note.value});status.textContent='反馈已保存，谢谢。'}catch(e){status.textContent=e.message}finally{b.disabled=false}};buttons.append(b)}review.append(note,buttons,status);m.bubble.append(review)}bottom()}
-async function loadHistory(){const marker=++version,model=$('category').value;const rows=await api('/api/history?'+new URLSearchParams({model,thread}));if(marker!==version||model!==$('category').value)return;$('messages').replaceChildren();if(!rows.length)welcome();else for(const row of rows){message('user',row.question);renderReply(row.reply)}}
-function suggestions(){const placeholders={'LAIFU-CATALOG':'例如：LFU 的标准配置有哪些？','COLD-HEADING':'例如：换料后头部开裂，先检查什么？','FLAT-ROLLING':'例如：搓出双牙，应该记录哪些信息？','NUT-TAPPING':'例如：丝锥频繁折断，先核对什么？','CNC-LATHE':'例如：工件夹不牢，先核对哪些信息？','PRESS':'例如：滑块停止位置异常，该怎么处理？'};$('question').placeholder=placeholders[$('category').value]||'描述设备现象、具体机型和已做的检查';const p=profiles.find(p=>p.model===$('category').value);$('suggestions').replaceChildren();for(const q of p?.questions||[]){const b=el('button',q,'secondary');b.type='button';b.onclick=()=>{if(busy)return;$('question').value=q;$('ask-form').requestSubmit()};$('suggestions').append(b)}}
-async function enter(){const status=await api('/api/me');$('provider-label').textContent=status.provider==='deepseek'?'DeepSeek · 邀请测试':'本地模型 · 邀请测试';profiles=await api('/api/catalog');$('category').replaceChildren(...profiles.map(p=>new Option(p.name,p.model)));const previous=localStorage.getItem('pilot-category');if(profiles.some(p=>p.model===previous))$('category').value=previous;else $('category').value='COLD-HEADING';$('login-panel').hidden=true;$('workspace').hidden=false;document.body.classList.add('signed-in');syncViewport();suggestions();await loadHistory()}
+function setBusy(value){busy=value;for(const id of ['send','new-chat','logout','choose-image','confirm-image','remove-image'])$(id).disabled=value;document.querySelectorAll('#suggestions button').forEach(b=>b.disabled=value)}
+const initial=[{label:'设备有报警',question:'设备有报警，先看什么？',action:'send'},{label:'查询徕富配置',question:'LFU的标准配置有哪些？',action:'send'},{label:'官方黄油教程',question:'黄油官方教程在哪里？',action:'send'}];
+function suggestions(items=initial){
+ $('suggestions').replaceChildren();
+ for(const item of items){const b=el('button',item.label,'secondary');b.type='button';b.onclick=()=>{if(busy)return;$('question').value=item.question;if(item.action==='fill'){$('question').focus();return}submit()};$('suggestions').append(b)}
+}
+function welcome(){message('assistant','你好，我先帮你确认设备和问题。你使用的是哪台徕富设备？可以告诉我铭牌型号、直接描述现象，或上传铭牌/报警图片。');suggestions();$('device-status').textContent='先告诉我设备和现象'}
+function renderReply(reply){
+ const m=message('assistant',reply.answer);
+ if(reply.evidence_level==='model_general')m.bubble.prepend(el('div','DeepSeek通用建议 · 未获厂家资料验证','evidence-warning'));
+ const d=reply.dialogue||{};
+ if(d.device_hint)$('device-status').textContent='客户提供的型号：'+d.device_hint;
+ else $('device-status').textContent=d.intent==='catalogue'?'徕富产品资料查询':d.intent==='fault'?'疑似冲床售后问题 · 型号待确认':'先告诉我设备和现象';
+ for(const c of reply.citations||[]){if(c.kind==='official_article_index_only'&&c.url){const a=el('a','打开官方教程：'+c.title.replace('徕富官方文章索引：',''),'video-link');a.href=c.url;a.target='_blank';a.rel='noopener noreferrer';m.bubble.append(a)}}
+ m.bubble.append(el('div',(reply.evidence_level==='model_general'?'模型通用分析':reply.evidence_level==='clarification'?'确认设备信息':'资料辅助回答')+' · '+(reply.elapsed_ms/1000).toFixed(1)+' 秒','meta'));
+ if(reply.citations?.length){const details=document.createElement('details');details.append(el('summary','查看依据 · '+reply.citations.length+' 条'));for(const c of reply.citations){const box=el('div','','source');box.append(el('strong','['+c.number+'] '+c.title+' · 第 '+c.page+' 页'),el('p',c.text),el('p',c.status));if(c.url){const a=el('a','打开公开来源');a.href=c.url;a.target='_blank';a.rel='noopener noreferrer';box.append(a)}details.append(box)}m.bubble.append(details)}
+ if(reply.run_id){const review=el('details','','review');review.append(el('summary','评价这条回答'));const note=document.createElement('textarea');note.maxLength=2000;note.placeholder='哪里不对？缺了什么？可补充现场情况。';note.setAttribute('aria-label','回答反馈备注');const buttons=el('div','','review-buttons'),status=el('p','');for(const [rating,label] of [['helpful','有帮助'],['incorrect','有错误'],['missing','资料不够']]){const b=el('button',label,'secondary');b.type='button';b.onclick=async()=>{b.disabled=true;try{await api('/api/feedback',{run_id:reply.run_id,rating,note:note.value});status.textContent='反馈已保存，谢谢。'}catch(e){status.textContent=e.message}finally{b.disabled=false}};buttons.append(b)}review.append(note,buttons,status);m.bubble.append(review)}
+ suggestions(reply.suggestions?.length?reply.suggestions:initial);bottom();
+}
+async function loadHistory(){const marker=++version;const rows=await api('/api/history?'+new URLSearchParams({thread}));if(marker!==version)return;$('messages').replaceChildren();if(!rows.length)welcome();else for(const row of rows){message('user',row.question);renderReply(row.reply)}}
+async function enter(){const status=await api('/api/me');$('provider-label').textContent=status.provider==='deepseek'?'DeepSeek · 邀请测试':'本地模型 · 邀请测试';$('login-panel').hidden=true;$('workspace').hidden=false;document.body.classList.add('signed-in');syncViewport();await loadHistory()}
 $('login-form').onsubmit=async e=>{e.preventDefault();$('login-button').disabled=true;$('login-error').textContent='';try{await api('/api/login',{code:$('access-code').value});$('access-code').value='';await enter()}catch(error){$('login-error').textContent=error.message}finally{$('login-button').disabled=false}};
-$('logout').onclick=async()=>{if(busy)return;try{await api('/api/logout',{});$('messages').replaceChildren();$('workspace').hidden=true;$('login-panel').hidden=false;document.body.classList.remove('signed-in')}catch(e){$('ask-error').textContent=e.message}};
-$('category').onchange=()=>{version++;localStorage.setItem('pilot-category',$('category').value);suggestions();$('ask-error').textContent='';loadHistory().catch(e=>$('ask-error').textContent=e.message)};
-$('new-chat').onclick=()=>{if(busy)return;version++;thread=crypto.randomUUID();localStorage.setItem('pilot-thread',thread);$('messages').replaceChildren();$('question').value='';$('ask-error').textContent='';welcome()};
-$('ask-form').onsubmit=async e=>{e.preventDefault();const question=$('question').value.trim();if(busy||!question)return;version++;busy=true;for(const id of ['send','category','new-chat','logout'])$(id).disabled=true;document.querySelectorAll('#suggestions button').forEach(b=>b.disabled=true);$('ask-error').textContent='';$('request-status').textContent='正在查资料并生成回答…';message('user',question);$('question').value='';const pending=message('assistant','正在查阅设备资料，请稍候…');pending.row.classList.add('pending');try{const reply=await api('/api/ask',{question,model:$('category').value,thread});pending.row.remove();renderReply(reply)}catch(error){pending.row.remove();message('assistant','本次咨询未完成：'+error.message);$('ask-error').textContent=error.message;$('question').value=question}finally{busy=false;for(const id of ['send','category','new-chat','logout'])$(id).disabled=false;document.querySelectorAll('#suggestions button').forEach(b=>b.disabled=false);$('request-status').textContent='可继续追问，或评价回答是否有用';if(!window.matchMedia('(pointer:coarse)').matches)$('question').focus()}};
-$('question').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();$('ask-form').requestSubmit()}};
+$('logout').onclick=async()=>{if(busy)return;try{await api('/api/logout',{});$('messages').replaceChildren();clearImage();$('workspace').hidden=true;$('login-panel').hidden=false;document.body.classList.remove('signed-in')}catch(e){$('ask-error').textContent=e.message}};
+$('new-chat').onclick=()=>{if(busy)return;version++;thread=crypto.randomUUID();localStorage.setItem('laifu-pilot-thread',thread);$('messages').replaceChildren();$('question').value='';$('ask-error').textContent='';clearImage();welcome()};
+async function submit(){
+ const question=$('question').value.trim();if(busy||!question)return;
+ if(imageId&&!imageConfirmed){$('ask-error').textContent='请先核对并确认图片识别文字，或移除图片';return}
+ version++;setBusy(true);$('ask-error').textContent='';$('request-status').textContent='正在确认问题并查阅资料…';message('user',question);$('question').value='';
+ const pending=message('assistant','正在查阅资料并分析，请稍候…');pending.row.classList.add('pending');
+ try{const reply=await api('/api/ask',{question,thread,image_id:imageId,image_confirmed:imageConfirmed,image_confirmation:imageId?$('image-observation').value:''});pending.row.remove();renderReply(reply);clearImage()}
+ catch(error){pending.row.remove();message('assistant','本次咨询未完成：'+error.message);$('ask-error').textContent=error.message;$('question').value=question}
+ finally{setBusy(false);$('request-status').textContent='继续补充信息，助手会结合前文分析';if(!window.matchMedia('(pointer:coarse)').matches)$('question').focus()}
+}
+$('ask-form').onsubmit=e=>{e.preventDefault();submit()};
+$('question').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();submit()}};
+function clearImage(){imageId='';imageConfirmed=false;$('image-panel').hidden=true;$('image-file').value='';$('image-observation').value='';$('image-status').textContent='';if(previewUrl)URL.revokeObjectURL(previewUrl);previewUrl=''}
+$('choose-image').onclick=()=>{if(!busy)$('image-file').click()};
+$('remove-image').onclick=()=>{if(!busy)clearImage()};
+$('image-observation').oninput=()=>{imageConfirmed=false;$('image-status').textContent='已修改，请重新确认'};
+$('confirm-image').onclick=()=>{if(!imageId||!$('image-observation').value.trim())return;imageConfirmed=true;$('image-status').textContent='已确认。请在下方描述问题，再发送。';$('question').focus()};
+$('image-file').onchange=async()=>{
+ const file=$('image-file').files[0];if(!file||busy)return;
+ if(file.size>5*1024*1024){$('ask-error').textContent='图片大小限5MB';$('image-file').value='';return}
+ clearImage();previewUrl=URL.createObjectURL(file);$('image-preview').src=previewUrl;$('image-panel').hidden=false;$('image-status').textContent='DeepSeek正在读取可见文字…';$('ask-error').textContent='';setBusy(true);
+ try{const form=new FormData();form.append('file',file);const data=await api('/api/images/analyze',form);imageId=data.image_id;const o=data.observation;$('image-observation').value=[['品牌',o.brand],['型号',o.model],['设备类型',o.device_type],['报警文字',o.alarm_text],['可见文字',o.visible_text],['不确定项',o.uncertainties]].filter(x=>x[1]).map(x=>x.join('：')).join('\n').slice(0,1500);$('image-status').textContent=data.message}
+ catch(error){$('image-status').textContent=error.message}
+ finally{setBusy(false)}
+};
 api('/api/me').then(enter).catch(error=>{if(!error.message.includes('口令')&&!error.message.includes('过期'))$('login-error').textContent=error.message});
-
 function syncViewport(){document.documentElement.style.setProperty('--pilot-height',Math.round(window.visualViewport?.height||window.innerHeight)+'px')}
 window.addEventListener('resize',syncViewport);window.visualViewport?.addEventListener('resize',syncViewport);syncViewport();

@@ -1,0 +1,43 @@
+"""Small explicit conversation policy for the Laifu-only customer pilot."""
+import re
+
+SCOPE='LAIFU-PILOT'
+
+def plan(question, history):
+    previous=(history[-1].get('result') or {}).get('dialogue',{}) if history else {}
+    hint=previous.get('device_hint','')
+    found=re.search(r'(?<![A-Z])(LFU(?:-N)?|LFH|LFN|LFW|LFM|LFE|LFS|LFG|LFL|LSF|GPH|GP|GT)(?:[- ]?[0-9]+[A-Z]*)?',question.upper())
+    if found:hint=found.group().replace(' ','-')
+    outside=any(w in question for w in ['冷镦','搓丝','攻丝','数控车床','空气净化器','洗衣机','锁螺丝'])
+    if outside:
+        return {'intent':'out_of_scope','resolved_model':'PRESS','device_hint':hint,'basis':'当前仅支持徕富冲床场景，不根据相似词强行套用',
+                'clarification':'这轮测试已收敛到徕富冲床售后。你提到的设备或工序不在当前范围，我不能把冲床资料套用过去。你是要询问徕富冲床，还是另一个设备？'}
+    if any(w in question for w in ['换台','另一台','新设备']):hint=found.group() if found else ''
+    vague=question.strip(' 。！？!?') in ['你好','您好','在吗','设备坏了','机器坏了','帮我看看','不知道型号','不清楚型号']
+    if vague and not (previous.get('intent')=='fault' and history):
+        return {'intent':'clarify','resolved_model':'PRESS','device_hint':hint,'basis':'信息不足，尚未确认设备',
+                'clarification':'我先帮你确认设备：这是徕富冲床吗？能否提供铭牌型号（例如LFU-80），或者上传铭牌/报警屏幕照片？也可以先告诉我最明显的现象。'}
+    fault=bool(re.search(r'\bE[0-9]+',question.upper())) or any(w in question for w in ['报警','故障','不动','不转','异响','卡','过载','过负载','漏油','停不住','连冲','发热','不正常'])
+    catalogue=any(w in question for w in ['系列','配置','标配','选配','参数','吨位','行程','什么意思','区别','售后服务','联系方式','电话'])
+    tutorial=any(w in question for w in ['教程','视频','黄油','稀油','齿轮油','说明书'])
+    if not fault and not catalogue and not tutorial and hint and found and question.strip()==found.group():
+        return {'intent':'clarify','resolved_model':'PRESS','device_hint':hint,'basis':'型号由客户提供，待核对铭牌',
+                'clarification':'收到，你提供的型号是'+hint+'。你想查询这台设备的配置/参数，还是遇到了异常？如果是异常，请先描述现象或报警原文。'}
+    intent='fault' if fault else 'catalogue' if catalogue else 'tutorial' if tutorial else previous.get('intent','clarify')
+    if intent=='clarify':
+        return {'intent':intent,'resolved_model':'PRESS','device_hint':hint,'basis':'尚无可靠设备信息',
+                'clarification':'我还不能确认设备和问题。请告诉我这是哪种设备、铭牌上的型号，以及你想查询的内容或最明显的异常。'}
+    return {'intent':intent,'resolved_model':'LAIFU-CATALOG' if intent=='catalogue' else 'PRESS','device_hint':hint,
+            'basis':'按客户文字和对话背景初步分流；不是确认实机型号或故障结论'}
+
+
+def suggestions(dialogue, evidence):
+    if dialogue['intent']=='out_of_scope':return [{'label':'查询徕富冲床系列','question':'徕富有哪些冲床系列？','action':'send'}]
+    if dialogue['intent']=='clarify':return [
+        {'label':'我来提供铭牌型号','question':'设备铭牌上的型号是：','action':'fill'},
+        {'label':'我不知道型号','question':'不知道型号，应该先看哪里？','action':'send'},
+        {'label':'查询徕富系列','question':'徕富有哪些冲床系列？','action':'send'}]
+    items=[{'label':'补充型号或报警文字','question':'型号是：；屏幕显示：','action':'fill'}]
+    items.append({'label':'补充检查结果','question':'我已经检查了：；观察结果是：','action':'fill'})
+    items.append({'label':'查看官方教程入口','question':('关于'+dialogue['device_hint']+'的' if dialogue.get('device_hint') else '')+'官方售后教程有哪些？','action':'send'})
+    return items

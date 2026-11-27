@@ -174,7 +174,7 @@ class Store:
             indexed.append((issue["title"]+" "+" ".join(issue["aliases"])+" "+issue["summary"]) if issue else d["text"])
         try: scores=lexical_scores(docs,indexed,question)
         except ValueError: return []
-        codes=re.findall(r"\bE\d{2}\b", question.upper())
+        codes=re.findall(r"(?<![A-Z0-9])E\d{2,}(?![A-Z0-9])", question.upper())
         hits=[]
         for d, score in zip(docs, scores):
             if codes and not any(code in d["text"].upper() for code in codes): continue

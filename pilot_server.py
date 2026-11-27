@@ -6,12 +6,14 @@ import secrets
 import sqlite3
 import threading
 import time
+import json
+import uuid
 from collections import defaultdict, deque
 from pathlib import Path
 from urllib.parse import urlparse
 
 from dotenv import load_dotenv
-from fastapi import FastAPI, HTTPException, Request
+from fastapi import FastAPI, HTTPException, Request, UploadFile, File
 from fastapi.responses import FileResponse, JSONResponse
 from pydantic import BaseModel, Field
 
@@ -31,6 +33,7 @@ def prepare():
         c.executescript('''
         CREATE TABLE IF NOT EXISTS pilot_sessions(token_hash TEXT PRIMARY KEY, owner TEXT, expires REAL);
         CREATE TABLE IF NOT EXISTS pilot_runs(run_id TEXT PRIMARY KEY, owner TEXT, created TEXT);
+        CREATE TABLE IF NOT EXISTS pilot_images(id TEXT PRIMARY KEY, owner TEXT, observation TEXT, created TEXT DEFAULT CURRENT_TIMESTAMP);
         ''')
         if 'created' not in {r[1] for r in c.execute('PRAGMA table_info(pilot_runs)')}:
             c.execute('ALTER TABLE pilot_runs ADD COLUMN created TEXT')
@@ -84,13 +87,14 @@ async def guard(request, call_next):
             length = -1
         if length < 0:
             return JSONResponse({'detail': '请求须携带内容长度'}, status_code=411)
-        if length > 16384:
+        limit=6*1024*1024 if request.url.path=='/api/images/analyze' else 16384
+        if length > limit:
             return JSONResponse({'detail': '请求过大'}, status_code=413)
     response = await call_next(request)
     response.headers.update({
         'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff',
         'Referrer-Policy': 'no-referrer', 'X-Frame-Options': 'DENY',
-        'Content-Security-Policy': "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'"})
+        'Content-Security-Policy': "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'"})
     return response
 
 
@@ -156,23 +160,22 @@ def me(request: Request):
 @app.get('/api/catalog')
 def catalog(request: Request):
     identity(request)
-    from knowledge import CATALOG, ISSUES
-    return [{'model': p['model'], 'name': p['name'],
-             'questions': ['徕富有哪些冲床系列？', 'LFU 的标准配置有哪些？', '徕富提供哪些售后服务？']
-             if p['model'] == 'LAIFU-CATALOG' else [i['aliases'][0] + '，先检查什么？' for i in ISSUES if i['model'] == p['model']][:4]}
-            for p in CATALOG]
+    return [{'model':'PRESS','name':'徕富冲床售后','questions':['设备有报警，先看什么？','LFU的标准配置有哪些？','黄油官方教程在哪里？']}]
+
 
 
 class Ask(BaseModel):
     question: str = Field(min_length=1, max_length=1000)
-    model: str = Field(pattern=r'^[A-Za-z0-9_-]{1,40}$')
+    model: str = Field(default='AUTO',pattern=r'^[A-Za-z0-9_-]{1,40}$')
+    image_id: str = Field(default='',max_length=80)
+    image_confirmed: bool = False
+    image_confirmation: str = Field(default='',max_length=1500)
     thread: str = Field(pattern=r'^[a-f0-9-]{32,36}$')
 
 
 def check_model(model):
-    from knowledge import CATALOG
-    if model not in {p['model'] for p in CATALOG}:
-        raise HTTPException(400, '请选择支持的设备类别')
+    if model not in ['AUTO','PRESS','LAIFU-CATALOG']:
+        raise HTTPException(400, '当前客户测试只支持徕富冲床售后')
 
 
 def public_reply(result):
@@ -186,7 +189,9 @@ def public_reply(result):
                           'status': hit.get('evidence_status', '适用性待核对'), 'url': url,
                           'kind': hit.get('knowledge_kind','uploaded_document')})
     return {'run_id': result.get('run_id'), 'answer': result['answer'],
-            'citations': citations, 'elapsed_ms': result.get('elapsed_ms', 0)}
+            'citations': citations, 'elapsed_ms': result.get('elapsed_ms', 0),
+            'dialogue':result.get('dialogue',{}),'evidence_level':result.get('evidence_level','document'),
+            'suggestions':result.get('suggestions',[])}
 
 
 @app.post('/api/ask')
@@ -203,23 +208,70 @@ def ask(data: Ask, request: Request):
     if not MODEL_SLOT.acquire(blocking=False):
         raise HTTPException(429, '另一位测试者正在咨询，请稍后重试')
     try:
-        result = admin.ask(admin.Question(question=data.question.strip(), model=data.model,
-                           mode='rag', session_id='pilot:' + owner + ':' + data.thread))
+        from pilot_dialogue import plan,suggestions,SCOPE
+        from model_client import chat
+        session='pilot:'+owner+':'+data.thread
+        history=admin.store.history(session,SCOPE,'')
+        question=data.question.strip()
+        image_note=''
+        if data.image_id:
+            with admin.store.connect() as c:
+                photo=c.execute('SELECT observation FROM pilot_images WHERE id=? AND owner=?',(data.image_id,owner)).fetchone()
+            if not photo:raise HTTPException(404,'当前会话中未找到图片识别记录')
+            if not data.image_confirmed:raise HTTPException(400,'请先核对并确认图片识别文字，再继续分析')
+            image_note=data.image_confirmation.strip() or json.loads(photo['observation'])['visible_text']
+        elif history and not any(w in question for w in ['换台','另一台','新设备']):
+            image_note=(history[-1].get('result') or {}).get('confirmed_image_context','')
+        effective=question+('；客户确认的图片文字：'+image_note if image_note else '')
+        dialogue=plan(effective,history)
+        if dialogue.get('device_hint'):effective+='；本对话客户提供的型号：'+dialogue['device_hint']
+        started=time.perf_counter()
+        if dialogue.get('clarification'):
+            result={'answer':dialogue['clarification'],'citations':[],'trace':[],'mode':'clarify','proposal':None}
+            level='clarification'
+        else:
+            result=admin.Engine(admin.store).ask(effective,dialogue['resolved_model'],mode='rag',history=history)
+            real=[x for x in result.get('citations',[]) if x.get('knowledge_kind')!='official_article_index_only']
+            level='document' if real else 'index_only' if result.get('citations') else 'none'
+            # Product catalogues describe equipment; they do not establish an
+            # alarm meaning or a repair procedure even when words match.
+            catalog_kinds={'user_catalog_ocr','user_catalog_verified_index','user_catalog_verified_section'}
+            if dialogue['intent']=='fault' and real and all(x.get('knowledge_kind') in catalog_kinds for x in real):
+                level='none'
+            if level in ['none','index_only'] and dialogue['intent']=='fault' and model_config['provider']=='deepseek':
+                context='\n'.join(x['question'][:500] for x in history[-4:])
+                messages=[{'role':'system','content':'你是徕富冲床咨询助手。本次没有可验证的厂家维修依据。自动提供待核验的通用分析，绝不声称已联网或代表厂家。不得猜报警编号含义、压力、间隙、接线、屏蔽保护或拆解步骤。最多给2个低风险核对方向，再只追问1个最关键问题。用户描述是观察，不是确定故障结论。'},{'role':'user','content':'对话背景：'+context+'\n当前问题：'+effective}]
+                with __import__('httpx').Client(timeout=90) as client:
+                    generated=chat(client,model_config,messages)
+                result['answer']='【通用分析，未获厂家资料验证】\n\n'+generated['choices'][0]['message']['content']
+                result['trace'].append({'step':'automatic_general_advice','provider':'deepseek','model':model_config['model']})
+                level='model_general'
+
+        result.update({'dialogue':dialogue,'evidence_level':level,'suggestions':suggestions(dialogue,level),
+                       'elapsed_ms':round((time.perf_counter()-started)*1000),'history_turns':len(history),'run_id':uuid.uuid4().hex,
+                       'confirmed_image_context':image_note})
+        admin.prepare_reviews()
         with admin.store.connect() as c:
+            c.execute('INSERT INTO query_runs VALUES (?,?,?,?)',(result['run_id'],question,dialogue['resolved_model'],json.dumps(result,ensure_ascii=False)))
             c.execute('INSERT INTO pilot_runs(run_id,owner,created) VALUES (?,?,CURRENT_TIMESTAMP)', (result['run_id'], owner))
+        admin.store.remember(session,SCOPE,'',question,result['answer'],result)
         return public_reply(result)
+    except HTTPException:raise
+    except ValueError as exc:raise HTTPException(400,str(exc))
+    except Exception:raise HTTPException(502,'模型咨询暂时失败，请稍后重试；不会自动切换付费服务或伪造回答')
     finally:
         MODEL_SLOT.release()
 
 
 @app.get('/api/history')
-def history(request: Request, model: str, thread: str):
+def history(request: Request, thread: str, model: str="AUTO"):
     owner = identity(request)
     check_model(model)
     import re
     if not re.fullmatch(r'[a-f0-9-]{32,36}', thread):
         raise HTTPException(400, '无效对话编号')
-    records = admin.store.history('pilot:' + owner + ':' + thread, model, '')
+    from pilot_dialogue import SCOPE
+    records = admin.store.history('pilot:' + owner + ':' + thread, SCOPE, '')
     return [{'question': r['question'], 'reply': public_reply(r['result'])}
             for r in records if r.get('result')]
 
@@ -232,3 +284,26 @@ def feedback(data: admin.Review, request: Request):
     if not row:
         raise HTTPException(404, '当前会话中未找到这条回答')
     return admin.feedback(data)
+
+
+@app.post('/api/images/analyze')
+async def analyze_image(request: Request,file: UploadFile=File(...)):
+    owner=identity(request)
+    from model_config import config,pilot_allowed
+    c=config()
+    if not pilot_allowed(c) or c['provider']!='deepseek':raise HTTPException(503,'图片功能需要已授权的DeepSeek官方接口')
+    rate('image:'+owner,3)
+    data=await file.read(5*1024*1024+1)
+    if len(data)>5*1024*1024:raise HTTPException(413,'图片大小限5MB')
+    if not MODEL_SLOT.acquire(blocking=False):raise HTTPException(429,'另一位测试者正在咨询，请稍后再上传')
+    try:
+        from vision import analyze
+        import asyncio
+        observation=await asyncio.to_thread(analyze,data,c)
+        image_id=uuid.uuid4().hex
+        with admin.store.connect() as db:
+            db.execute('INSERT INTO pilot_images(id,owner,observation) VALUES (?,?,?)',(image_id,owner,json.dumps(observation,ensure_ascii=False)))
+        return {'image_id':image_id,'observation':observation,'message':'请核对识别文字；确认后才用于设备判断和RAG检索。原图不保存在服务器。'}
+    except (ValueError,OSError):raise HTTPException(400,'图片无法读取或识别结果无效，请使用清晰的JPG/PNG/WebP图片')
+    except Exception:raise HTTPException(502,'图片识别暂时失败，请稍后重试')
+    finally:MODEL_SLOT.release()

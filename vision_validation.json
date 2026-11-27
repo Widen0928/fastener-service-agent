@@ -1,0 +1,14 @@
+{
+  "scope": "Synthetic English nameplate test, not real equipment or repair validation",
+  "provider": "official DeepSeek API",
+  "expected_model": "LFU-80",
+  "observation": {
+    "brand": "LAIFU MACHINERY",
+    "model": "LFU-80",
+    "device_type": "",
+    "alarm_text": "ALARM: OVERLOAD",
+    "visible_text": "SYNTHETIC TEST ONLY\nLAIFU MACHINERY\nMODEL: LFU-80\nALARM: OVERLOAD",
+    "uncertainties": "device_type 未在图片中标注；图片含 SYNTHETIC TEST ONLY 字样，内容可能为合成测试数据。"
+  },
+  "seconds": 1.13
+}
