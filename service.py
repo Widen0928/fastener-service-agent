@@ -160,6 +160,7 @@ class Store:
                 docs=[d for d in docs if d["source"]=="徕富LFU标准配置（人工核对）"]
             elif re.search(r"LFU[- ]?\d+(?![A-Z0-9])",question.upper()):
                 docs=[d for d in docs if d["page"]==9]
+        docs += [d for d in self.chunks("SHARED") if d["id"] not in {x["id"] for x in docs}]
         if not docs: return []
         from knowledge import BY_SOURCE
         indexed=[]

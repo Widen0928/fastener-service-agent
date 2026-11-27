@@ -105,3 +105,8 @@ The pilot now uses official DeepSeek inference with full answers and contextual 
 The customer category dropdown is removed. Routing is tentative and asks for missing device details; unsupported equipment is excluded from the pilot. Fault questions lacking documentary evidence automatically receive explicitly unverified general DeepSeek analysis, without a separate tool-selection button.
 
 JPEG/PNG/WebP nameplate and alarm uploads are supported up to 5 MB. Images are validated, resized and re-encoded without EXIF before official DeepSeek Flash inference. Extracted text must be confirmed or edited by the customer before retrieval. Only observations are stored locally, not raw photos. A real synthetic vision test is recorded in `vision_validation.json`; it does not establish real-site accuracy. Seventy-two program tests pass. See [feature guide](LAIFU_PILOT_FEATURES.md).
+
+### Consultation-only entry (2026-11-28)
+The local homepage no longer presents equipment selectors, synthetic assets or ticket actions. Customers describe the model (optional), symptoms, timing and prior checks; conversation routing selects the internal retrieval scope. Uploads default to a shared retrieval layer with source/page provenance. Existing developer APIs remain for compatibility.
+
+Warranty guidance is a generic preparation checklist, not a manufacturer warranty commitment. Set a verified `SERVICE_PHONE` locally. Repair feedback is saved first; optional SMTP SSL notification uses `FEEDBACK_*` variables in `.env.example`. The UI distinguishes saved-only, sent and delivery failure. Recipient and sender credentials still require local configuration. No automatic email retry queue or knowledge ingestion of feedback is implemented.

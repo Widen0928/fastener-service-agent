@@ -226,8 +226,10 @@ def ask(data: Ask, request: Request):
         dialogue=plan(effective,history)
         if dialogue.get('device_hint'):effective+='；本对话客户提供的型号：'+dialogue['device_hint']
         started=time.perf_counter()
-        if dialogue.get('clarification'):
-            result={'answer':dialogue['clarification'],'citations':[],'trace':[],'mode':'clarify','proposal':None}
+        from consultation import handoff
+        handoff_answer=handoff(question)
+        if handoff_answer or dialogue.get('clarification'):
+            result={'answer':handoff_answer or dialogue['clarification'],'citations':[],'trace':[],'mode':'clarify','proposal':None}
             level='clarification'
         else:
             result=admin.Engine(admin.store).ask(effective,dialogue['resolved_model'],mode='rag',history=history)

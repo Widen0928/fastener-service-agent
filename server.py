@@ -62,7 +62,7 @@ def confirm(pid:str):
     try: return store.confirm(pid)
     except ValueError as exc: raise HTTPException(404,str(exc))
 @app.post("/api/documents")
-async def upload(model:str=Form(...),file:UploadFile=File(...)):
+async def upload(model:str=Form("SHARED"),file:UploadFile=File(...)):
     name=Path(file.filename or "document").name
     data=await file.read(5*1024*1024+1)
     if len(data)>5*1024*1024: raise HTTPException(413,"文件大小限 5MB")
@@ -162,11 +162,21 @@ class Review(BaseModel):
     note:str=Field(default="",max_length=2000)
 @app.post("/api/feedback")
 def feedback(data:Review):
-    if data.rating not in ["helpful","incorrect","missing"]: raise HTTPException(400,"无效反馈类型")
+    if data.rating not in ["helpful","incorrect","missing","repair"]: raise HTTPException(400,"无效反馈类型")
     prepare_reviews()
     with store.connect() as c:
         if not c.execute("SELECT id FROM query_runs WHERE id=?",(data.run_id,)).fetchone(): raise HTTPException(404,"原回答不存在")
         c.execute("INSERT INTO feedback(run_id,rating,note) VALUES (?,?,?) ON CONFLICT(run_id) DO UPDATE SET rating=excluded.rating,note=excluded.note,created=CURRENT_TIMESTAMP",(data.run_id,data.rating,data.note))
+    if data.rating=="repair":
+        from consultation import notify_feedback
+        with store.connect() as c:
+            question=c.execute("SELECT question FROM query_runs WHERE id=?",(data.run_id,)).fetchone()["question"]
+        delivery=notify_feedback(data.run_id,question,data.note)
+        message={"sent":"维修反馈已保存，邮件已发送；不代表已安排维修。","not_configured":"维修反馈已保存到本机；邮箱尚未配置，未发送邮件。","failed":"维修反馈已保存，但邮件发送失败，请联系人工。"}[delivery]
+        with store.connect() as c:
+            c.execute("CREATE TABLE IF NOT EXISTS feedback_delivery(run_id TEXT PRIMARY KEY,status TEXT)")
+            c.execute("INSERT OR REPLACE INTO feedback_delivery VALUES (?,?)",(data.run_id,delivery))
+        return {"saved":True,"email_status":delivery,"message":message}
     return {"saved":True,"message":"反馈已保存，未经核验不会自动写入知识库"}
 @app.get("/api/feedback/export")
 def feedback_export():
@@ -231,3 +241,28 @@ def model_health():
         names=[m["id"] for m in response.json().get("data",[])]
         return {"provider":"ollama","connected":True,"model_available":c["model"] in names,"model":c["model"],"free_only":c["free_only"]}
     except Exception:return {"provider":"ollama","connected":False,"model_available":False,"model":c["model"],"detail":"Ollama未启动、模型未下载或地址不可达"}
+
+class Consultation(BaseModel):
+    question:str=Field(min_length=1,max_length=2000)
+    session_id:str=Field(min_length=1,max_length=80)
+
+@app.post('/api/consult')
+def consult(data:Consultation):
+    from pilot_dialogue import plan
+    from consultation import handoff
+    import uuid,json
+    scope='CONSULTATION'
+    history=store.history(data.session_id,scope,'')
+    dialogue=plan(data.question,history)
+    answer=handoff(data.question)
+    if answer or dialogue.get('clarification'):
+        result={'answer':answer or dialogue['clarification'],'citations':[],'trace':[],'mode':'consultation','proposal':None}
+    else:
+        effective=data.question+('；客户提供型号：'+dialogue['device_hint'] if dialogue.get('device_hint') else '')
+        try:result=Engine(store).ask(effective,dialogue['resolved_model'],mode='rag',history=history)
+        except Exception:raise HTTPException(502,'模型咨询暂时失败，请重试或提交维修反馈。')
+    result.update(dialogue=dialogue,run_id=uuid.uuid4().hex)
+    prepare_reviews()
+    with store.connect() as c:c.execute('INSERT INTO query_runs VALUES (?,?,?,?)',(result['run_id'],data.question,scope,json.dumps(result,ensure_ascii=False)))
+    store.remember(data.session_id,scope,'',data.question,result['answer'],result)
+    return result
