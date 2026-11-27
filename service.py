@@ -235,7 +235,24 @@ class Engine:
             hits=self.store.retrieve(query,model)
             evidence.update({h["id"]:h for h in hits})
             return hits
-        if mode == "demo":
+        # Page location is a verified lookup, not a flattened OCR-table answer.
+        page_models=re.findall(r"(?<![A-Z0-9])LFU[- ]?(25|45|60|80|125|160|200|250|315)(?![A-Z0-9])",question.upper())
+        page_only=(model in {"LAIFU-CATALOG","PRESS"} and len(page_models)==1
+                   and re.search(r"哪[一几]?页|第几页|页码",question)
+                   and not any(w in question for w in ["多少","是多少","怎么设置","怎么调"]))
+        if page_only:
+            from laifu import SOURCE
+            hits=[h for h in self.store.chunks("LAIFU-CATALOG") if h["source"]==SOURCE and h["page"]==9]
+            if hits:
+                hit={**hits[0],"text":"对照原图核对：LFU-"+page_models[0]+" 规格表位于 PDF 第9页（印刷页码15–16）。",
+                     "source_url":"/api/laifu/original#page=9","knowledge_kind":"user_catalog_verified_locator",
+                     "title":"徕富 LFU 规格表位置","evidence_status":"已对照原PDF核对页码；不代表表格数值已结构化校准"}
+                evidence[hit["id"]]=hit
+                answer="LFU-"+page_models[0]+" 的参数/规格表在《徕富产品目录》的 **PDF 第9页**（页面底部印刷页码 **15–16**）[1]。打开下方原始来源，就能查看规格表和外形尺寸图。\n\n注意区分表中的 V、H 两列；如果你要查具体参数，可以继续告诉我参数名称。"
+                trace.append({"step":"verified_catalogue_page_lookup","page":9,"printed_pages":[15,16]})
+            else:
+                answer="当前知识库缺少对应的目录原页，暂时不能确认页码。请重新导入徕富产品目录。"
+        elif mode == "demo":
             query=contextual_query(question,history)
             if query != question: trace.append({"step":"context_rewrite","query":query})
             if history and not re.search(r"\bE\d{2}\b",question.upper()) and any(w in question for w in ["这个","它","还是","然后","怎么办","刚才"]):

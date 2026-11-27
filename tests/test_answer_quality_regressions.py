@@ -76,3 +76,17 @@ class AnswerRegressionTests(unittest.TestCase):
 
     def test_chinese_alarm_text_does_not_evade_exact_code_filter(self):
         self.assertEqual(self.store.retrieve('显示E99报警','P100'),[])
+
+    def test_parameter_page_lookup_does_not_dump_ocr_or_call_model(self):
+        for mode in ['demo', 'rag', 'llm']:
+            with patch('httpx.Client.post') as post:
+                reply=Engine(self.store).ask('LFU-80 参数表在哪一页？','LAIFU-CATALOG',mode=mode)
+            self.assertIn('PDF 第9页',reply['answer'])
+            self.assertIn('15–16',reply['answer'])
+            self.assertNotIn('Working Height',reply['answer'])
+            self.assertEqual(reply['citations'][0]['source_url'],'/api/laifu/original#page=9')
+            post.assert_not_called()
+
+    def test_page_lookup_does_not_match_other_series_variant(self):
+        reply=Engine(self.store).ask('LFU-80N 参数表在哪一页？','LAIFU-CATALOG',mode='demo')
+        self.assertFalse(any(t.get('step')=='verified_catalogue_page_lookup' for t in reply['trace']))
