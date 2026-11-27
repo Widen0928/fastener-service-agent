@@ -51,11 +51,11 @@ python -m unittest discover -s tests -q
 python evaluate_knowledge.py
 ```
 
-Fifty automated tests passed during development. They cover application behavior and mocked model interactions, not real equipment repairs. Retrieval evaluation uses a development set and must not be presented as a maintenance success rate. Docker configurations and Windows launch scripts are provided but have not been tested on those platforms.
+Fifty-eight automated tests passed during development. They cover application behavior and mocked model interactions, not real equipment repairs. Retrieval evaluation uses a development set and must not be presented as a maintenance success rate. Docker configurations and Windows launch scripts are provided but have not been tested on those platforms.
 
 ## Scope and deployment
 
-The server binds to loopback by default: other phones and computers cannot access it directly. A running, awake Mac can support a pilot after network access is configured. Internet hosting still needs authentication, separation of customer and administrator permissions, HTTPS and request limits. These are not implemented here; this repository is a local learning prototype.
+The administrator server remains bound to loopback on port 8000. A separate invite-only customer app on port 8001 can be shared through a temporary Cloudflare HTTPS tunnel. It implements an access code, owned sessions and feedback, request limits and a single customer-model request slot. This is a small pilot, not a production multi-user account system or stable hosted service. The Mac must remain running and connected.
 
 Uploaded TXT/MD must be UTF-8. Text PDFs are supported up to 5 MB and 100 pages; generic upload OCR is not implemented. The bundled scanned catalogue was processed separately. Retrieval uses character n-gram TF-IDF, not semantic embeddings or reranking. Guided diagnostics use authored rules, not learned repair decisions.
 
@@ -83,3 +83,10 @@ Third-party excerpts retain their upstream licenses under `references/`. The man
 - Design references: [AnythingLLM and RAGFlow source links](GITHUB_REFERENCE.md). See [OPTIMIZATION.md](OPTIMIZATION.md) for validation and limitations.
 
 The latest three local smoke tests recorded about 2.53s for RAG and 35.24s for the Agent diagnostic-tool path; an unknown E99 query returned insufficient evidence without generation. These are individual local timings. When an Agent tries to finish a fault answer without evidence, the program explicitly retrieves scoped evidence as a fallback, recorded in the trace.
+
+## Invite-only customer pilot
+After starting local Ollama, run `python start_pilot.py --share` or `start-test.command`. Install official `cloudflared` separately. The temporary URL and generated code are written to untracked `runtime/test-access.txt`; use `stop-test.command` to stop sharing while preserving the administrator app and model. Neither code nor live customer records belong in Git.
+
+The customer app does not mount administrator routes or expose uploads, ticket lists, exports, raw catalogue PDF or API docs. Cookie sessions scope histories and feedback ownership; only local free inference is permitted. Limits: six questions per session per minute and one customer inference request at a time. The local administrator can export all pilot queries and feedback, including unreviewed replies.
+
+[HTTPS integration results](pilot_validation.json) cover real local RAG, reference restoration, feedback, login/logout and cross-session isolation. These are synthetic checks, not customer validation. Browser visual QA was unavailable due to tool timeouts; actual phone/carrier access still requires the testers to verify. See [pilot operating guide](PILOT_TEST_GUIDE.md).

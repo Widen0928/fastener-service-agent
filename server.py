@@ -177,6 +177,21 @@ def feedback_export():
         rows=c.execute("SELECT q.*,f.rating,f.note,f.created FROM query_runs q JOIN feedback f ON q.id=f.run_id ORDER BY f.created DESC").fetchall()
     data=[{**dict(r),"result":json.loads(r["result"])} for r in rows]
     return Response(json.dumps(data,ensure_ascii=False,indent=2),media_type="application/json",headers={"Content-Disposition":"attachment; filename=test-feedback.json"})
+
+@app.get('/api/pilot/export')
+def pilot_export():
+    """Local admin-only report, never mounted by the customer application."""
+    import json
+    from fastapi.responses import Response
+    prepare_reviews()
+    with store.connect() as c:
+        exists=c.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='pilot_runs'").fetchone()
+        rows=c.execute('''SELECT p.created,q.id,q.question,q.model,q.result,f.rating,f.note
+                          FROM pilot_runs p JOIN query_runs q ON q.id=p.run_id
+                          LEFT JOIN feedback f ON f.run_id=q.id ORDER BY p.created DESC''').fetchall() if exists else []
+    report=[{**dict(row),'result':json.loads(row['result'])} for row in rows]
+    return Response(json.dumps(report,ensure_ascii=False,indent=2),media_type='application/json',
+                    headers={'Content-Disposition':'attachment; filename=customer-pilot-report.json'})
 @app.get("/api/laifu/search")
 def laifu_search(q:str="",series:str=""):
     import re

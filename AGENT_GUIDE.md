@@ -31,7 +31,7 @@ SOURCES.md 逐条登记，data/issues.json 是可编辑原始数据。厂商文�
 
 ## 系统与代码
 server.py 是 FastAPI 接口；service.py 是检索、消息循环与工单；knowledge.py 是知识迁移与引导诊断；static/index.html 是界面。
-SQLite 保存资产、会话、诊断、草稿和工单。会话 ID 在浏览器 localStorage；最近6轮进入模型上下文，不是无限长期记忆。没有登录权限系统，只绑定本机。
+SQLite 保存资产、会话、诊断、草稿和工单。会话 ID 在浏览器 localStorage；最近6轮进入模型上下文，不是无限长期记忆。管理端仍只绑定本机；另有独立客户测试应用，采用口令与Cookie会话，不是正式账户权限体系，见PILOT_TEST_GUIDE.md。
 知识迁移使用版本号；旧家电、锁付/供钉资料在 data/archive-* 归档，保留早期教学基线，不进入当前主界面。LF-* 台账不复用旧资产身份。
 
 ## GitHub 借鉴

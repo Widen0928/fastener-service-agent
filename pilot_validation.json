@@ -1,0 +1,27 @@
+{
+  "tested_at_utc": "2026-11-27T06:41:55.152228+00:00",
+  "scope": "Synthetic HTTPS end-to-end integration test from this Mac, NOT a real customer or mobile carrier test.",
+  "checks": {
+    "public_page": true,
+    "js_asset": true,
+    "css_asset": true,
+    "unauthenticated_catalog_denied": true,
+    "admin_exports_not_exposed": true,
+    "login_succeeded": true,
+    "secure_httponly_cookie": true,
+    "real_local_rag_answer": true,
+    "no_admin_trace_or_ticket": true,
+    "restored_citations": true,
+    "feedback_saved": true,
+    "second_browser_history_isolated": true,
+    "cannot_review_other_browser_reply": true,
+    "cross_site_submission_denied": true,
+    "logout_revoked": true
+  },
+  "question": "冷镦后头部开裂，换料后才出现，先核对什么？",
+  "answer": "先查：先核对裂纹位置和料批\n\n依据：公开资料摘要（证据1）明确指出：头部开裂相关问法包括爆头、头裂、冷镦开裂，应先追溯裂纹位置和料批，不直接认定模具坏\n\n需补充：具体机型、工艺文件、检验结果、料批信息",
+  "source_count": 1,
+  "external_request_seconds": 6.36,
+  "mobile_carrier_connectivity": "not verified",
+  "browser_visual_qa": "CUA unavailable (timeouts); not visually verified in this run"
+}
