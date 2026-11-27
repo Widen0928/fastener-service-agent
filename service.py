@@ -349,7 +349,11 @@ class Engine:
                     msg=response["choices"][0]["message"]
                     calls=msg.get("tool_calls") or []
                     if not calls:
-                        if not trace: raise ValueError("模型未调用工具，请重试或切换兼容工具调用的模型")
+                        if not trace:
+                            fallback=self.ask(question,model,device_id,mode="rag",history=history)
+                            fallback["trace"].insert(0,{"step":"tool_mode_fallback","reason":"模型本轮未调用工具，改用程序检索后生成回答","requested_mode":"llm","actual_mode":"rag"})
+                            fallback["elapsed_ms"]=round((time.perf_counter()-started)*1000)
+                            return fallback
                         answer=msg.get("content") or "未生成回答，请查看检索证据。"
                         from routing import route
                         if not evidence and route(question)["category"]=="fault":

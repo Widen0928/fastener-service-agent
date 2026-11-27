@@ -90,3 +90,14 @@ class AnswerRegressionTests(unittest.TestCase):
     def test_page_lookup_does_not_match_other_series_variant(self):
         reply=Engine(self.store).ask('LFU-80N 参数表在哪一页？','LAIFU-CATALOG',mode='demo')
         self.assertFalse(any(t.get('step')=='verified_catalogue_page_lookup' for t in reply['trace']))
+
+    def test_tool_model_without_calls_falls_back_to_grounded_rag(self):
+        replies=[{'choices':[{'message':{'content':'未经检索的答案'}}]},
+                 {'choices':[{'message':{'content':'依据检索资料，先补充报警阶段[1]。'}}]}]
+        with patch.dict('os.environ',{'LLM_PROVIDER':'compatible','LLM_API_KEY':'mock'}), patch('service.chat',side_effect=replies) as chat:
+            reply=Engine(self.store).ask('LFU-80换模后过负载报警','LAIFU-CATALOG',mode='llm')
+        self.assertEqual(reply['mode'],'rag')
+        self.assertTrue(reply['citations'])
+        self.assertEqual(reply['trace'][0]['step'],'tool_mode_fallback')
+        self.assertNotIn('未经检索的答案',reply['answer'])
+        self.assertEqual(chat.call_count,2)
