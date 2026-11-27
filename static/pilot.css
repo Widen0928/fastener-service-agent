@@ -35,3 +35,5 @@ body.signed-in{height:100vh;height:var(--pilot-height,100dvh);display:flex;flex-
 .signed-in main{margin-top:5px}
 .signed-in #question{min-height:44px;height:44px}
 }
+
+.video-link{display:block;color:#185b96;background:#eaf2fb;border:1px solid #bfd3e8;border-radius:8px;text-decoration:none;padding:10px 12px;margin-top:10px;font-size:14px;font-weight:600}

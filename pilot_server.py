@@ -148,7 +148,9 @@ def logout(request: Request):
 @app.get('/api/me')
 def me(request: Request):
     identity(request)
-    return {'authenticated': True}
+    from model_config import config
+    c=config()
+    return {'authenticated': True,'provider':c['provider'],'model':c['model']}
 
 
 @app.get('/api/catalog')
@@ -156,7 +158,7 @@ def catalog(request: Request):
     identity(request)
     from knowledge import CATALOG, ISSUES
     return [{'model': p['model'], 'name': p['name'],
-             'questions': ['俫富有哪些冲床系列？', 'LFU 的标准配置有哪些？', '俫富提供哪些售后服务？']
+             'questions': ['徕富有哪些冲床系列？', 'LFU 的标准配置有哪些？', '徕富提供哪些售后服务？']
              if p['model'] == 'LAIFU-CATALOG' else [i['aliases'][0] + '，先检查什么？' for i in ISSUES if i['model'] == p['model']][:4]}
             for p in CATALOG]
 
@@ -181,7 +183,8 @@ def public_reply(result):
         url = url if url.startswith('https://') and not urlparse(url).username else ''
         citations.append({'number': i, 'title': hit.get('title', hit['source']),
                           'page': hit['page'], 'text': hit['text'][:1800],
-                          'status': hit.get('evidence_status', '适用性待核对'), 'url': url})
+                          'status': hit.get('evidence_status', '适用性待核对'), 'url': url,
+                          'kind': hit.get('knowledge_kind','uploaded_document')})
     return {'run_id': result.get('run_id'), 'answer': result['answer'],
             'citations': citations, 'elapsed_ms': result.get('elapsed_ms', 0)}
 
@@ -190,10 +193,10 @@ def public_reply(result):
 def ask(data: Ask, request: Request):
     owner = identity(request)
     check_model(data.model)
-    from model_config import config
+    from model_config import config,pilot_allowed
     model_config = config()
-    if model_config['provider'] != 'ollama' or not model_config['local'] or not model_config['free_only']:
-        raise HTTPException(503, '客户测试只允许免费本地模型，请联系负责人检查配置')
+    if not pilot_allowed(model_config):
+        raise HTTPException(503, '模型未就绪或客户测试尚未授权此服务，请联系负责人检查配置')
     if not data.question.strip():
         raise HTTPException(400, '请先描述问题')
     rate('ask:' + owner, 6)

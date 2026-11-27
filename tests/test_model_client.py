@@ -31,11 +31,11 @@ class NativeModelTests(unittest.TestCase):
     def test_local_final_schema_and_invalid_output(self):
         client = Mock()
         client.post.return_value.json.return_value = {'message': {'content': json.dumps({
-            'first_check': '核对料批', 'basis': '公开资料[1]', 'needed_information': '机型'})}}
+            'answer': '先核对料批和裂纹位置，再提供机型。依据公开资料[1]。'})}}
         config = {'provider': 'ollama', 'base': 'http://localhost:11434/v1', 'model': 'fastener-qwen3:4b'}
         result = chat(client, config, [{'role': 'user', 'content': '怎么查？'}])
         self.assertIn('format', client.post.call_args.kwargs['json'])
-        self.assertEqual(result['choices'][0]['message']['content'], '先查：核对料批\n\n依据：公开资料[1]\n\n需补充：机型')
+        self.assertEqual(result['choices'][0]['message']['content'], '先核对料批和裂纹位置，再提供机型。依据公开资料[1]。')
         client.post.return_value.json.return_value = {'message': {'content': 'invalid narration'}}
         with self.assertRaises(ValueError):
             chat(client, config, [{'role': 'user', 'content': '怎么查？'}])
@@ -44,7 +44,7 @@ class NativeModelTests(unittest.TestCase):
         client = Mock()
         client.post.return_value.json.side_effect = [
             {'message': {'content': 'planning text'}},
-            {'message': {'content': json.dumps({'first_check': '料批', 'basis': '[1]', 'needed_information': '型号'})}}]
+            {'message': {'content': json.dumps({'answer': '请核对料批并提供型号[1]。'})}}]
         config = {'provider': 'ollama', 'base': 'http://localhost:11434/v1', 'model': 'fastener-qwen3:4b'}
         messages = [{'role': 'user', 'content': '头部开裂'}, {'role': 'tool', 'tool_call_id': 't', 'content': '核对料批'}]
         result = chat(client, config, messages, [])

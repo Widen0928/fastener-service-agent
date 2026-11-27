@@ -24,17 +24,17 @@ def main():
     parser.add_argument('--access-file', type=Path, default=RUNTIME / 'test-access.txt')
     args = parser.parse_args()
     load_dotenv(ROOT / '.env')
-    from model_config import config
+    from model_config import config,pilot_allowed
     model = config()
-    if not model['free_only'] or model['provider'] != 'ollama' or not model['local']:
-        raise SystemExit('请先运行 start-free.command，配置免费本地模型。')
+    if not pilot_allowed(model):
+        raise SystemExit('请先运行 start-free.command，或配置DeepSeek并设置 PILOT_ALLOW_PAID_MODEL=1。')
     try:
-        response = httpx.get(model['base'] + '/models', timeout=4)
+        response = httpx.get(model['base'] + '/models', headers={'Authorization':'Bearer '+model['key']}, timeout=15)
         response.raise_for_status()
         if model['model'] not in [m['id'] for m in response.json().get('data', [])]:
             raise ValueError('model missing')
     except Exception:
-        raise SystemExit('本地模型尚未就绪，请先运行 start-free.command。')
+        raise SystemExit('模型连接或认证失败，请检查本机配置；未启动外网测试。')
     binary = os.getenv('CLOUDFLARED_BIN') or shutil.which('cloudflared')
     if args.share and (not binary or not Path(binary).is_file()):
         raise SystemExit('请从 Cloudflare 官方来源安装 cloudflared，或设置 CLOUDFLARED_BIN。')

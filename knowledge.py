@@ -3,7 +3,7 @@ import json
 import uuid
 from pathlib import Path
 ROOT=Path(__file__).resolve().parent
-CATALOG=json.loads((ROOT/"data/catalog.json").read_text())+[{"model":"LAIFU-CATALOG","name":"俫富冲床 · 全本产品目录","scope":"用户提供的扫描产品目录，非维修手册","url":"/api/laifu/original"}]
+CATALOG=json.loads((ROOT/"data/catalog.json").read_text())+[{"model":"LAIFU-CATALOG","name":"徕富冲床 · 全本产品目录","scope":"用户提供的扫描产品目录，非维修手册","url":"/api/laifu/original"}]
 ISSUES=json.loads((ROOT/"data/issues.json").read_text())
 BY_ID={i["id"]:i for i in ISSUES}
 BY_SOURCE={"official:"+i["id"]:i for i in ISSUES}

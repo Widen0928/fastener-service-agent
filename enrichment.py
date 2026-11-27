@@ -21,5 +21,5 @@ def decorate(hit):
     x=BY_SOURCE.get(hit["source"])
     if not x:return hit
     if hit["source"].startswith("website:"):
-        return {**hit,"title":x["title"],"source_url":x["url"],"knowledge_kind":x["kind"],"evidence_status":"官网说明摘要，不包含未公开的维修参数","scope":x["scope"],"accessed":x["checked"]}
+        return {**hit,"title":x["title"],"source_url":x["url"],"knowledge_kind":x["kind"],"evidence_status":("其他厂商资料，必须核对品牌与适用工艺" if x["kind"]!="official_website_summary" else "官网说明摘要，不包含未公开的维修参数"),"scope":x["scope"],"accessed":x["checked"]}
     return {**hit,"title":x["term"],"source_url":("/api/laifu/original#page="+str(x["pdf_page"])) if x["pdf_page"] else "","knowledge_kind":"editorial_definition","evidence_status":x["status"],"scope":"术语解释，非现场检修指令"}

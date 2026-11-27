@@ -91,5 +91,41 @@
     "checked": "2026-11-26",
     "kind": "official_website_summary",
     "scope": "官网产品/服务说明，不是检修手册；仅限所述结构和产品"
+  },
+  {
+    "id": "cold-heading-lubrication-circuits",
+    "title": "冷镦：机器润滑与成形润滑要分开核对",
+    "text": "GREENS维护文章区分机器润滑回路与成形润滑。整理检查记录时分别记录润滑剂液位、供给情况和污染迹象；喷嘴堵塞可能造成局部润滑不足。具体油品和周期仍查本机手册，不套用网页通用数值。",
+    "url": "https://www.grsjixie.com/zh/news/how-to-maintain-cold-heading-machine-to-extend-service-life/",
+    "models": [
+      "COLD-HEADING"
+    ],
+    "checked": "2026-11-27",
+    "kind": "other_manufacturer_maintenance_summary",
+    "scope": "GREENS冷镦维护文章摘要，不是徕富冲床手册或具体机型检修规程"
+  },
+  {
+    "id": "cold-heading-inspection-record",
+    "title": "冷镦：开机点检与异常记录",
+    "text": "GREENS维护文章将模具状态、线材送料对中、润滑供给、声音振动列为检查方向。出现异常时应记录发生工位、换刀换料时间及样件变化，以便区分材料、模具、送料和润滑线索；这不是确定故障原因。",
+    "url": "https://www.grsjixie.com/zh/news/how-to-maintain-cold-heading-machine-to-extend-service-life/",
+    "models": [
+      "COLD-HEADING"
+    ],
+    "checked": "2026-11-27",
+    "kind": "other_manufacturer_maintenance_summary",
+    "scope": "GREENS冷镦维护文章摘要；非徕富专属资料，不包含调机数值"
+  },
+  {
+    "id": "tungaloy-tap-identification",
+    "title": "攻丝：先识别丝锥类型与完整型号",
+    "text": "Tungaloy丝锥产品目录物理第4、6页区分手用、挤压、刃倾角、螺旋和直槽丝锥，并用型号标识直径、螺距、标准、冷却孔等信息。报修不能只提供“M10”；应提供完整丝锥型号和当前工艺。产品目录不能代替攻丝机维修手册，也不能直接据此认定断锥原因。",
+    "url": "https://tungaloy.com/wpdata/wp-content/uploads/TR567_TungTaps_CN.pdf",
+    "models": [
+      "NUT-TAPPING"
+    ],
+    "checked": "2026-11-27",
+    "kind": "tool_manufacturer_catalogue_summary",
+    "scope": "刀具厂商产品目录第4、6页；核对刀具身份，不是徕富机型维修指导"
   }
 ]

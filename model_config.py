@@ -19,3 +19,11 @@ def options(c):
     # DeepSeek 默认可能启用思考模式；基础工具示例关闭思考，避免丢失推理消息的回填要求。
     if c["provider"]=="ollama": return {"reasoning_effort":"none"}
     return {"thinking":{"type":"disabled"}} if c["provider"]=="deepseek" else {}
+
+def pilot_allowed(c):
+    """Paid inference requires an explicit local configuration, never a browser flag."""
+    if c['provider']=='ollama' and c['local'] and c['free_only']:
+        return True
+    return (not c['free_only'] and c['provider']=='deepseek'
+            and c['base']=='https://api.deepseek.com' and c['ready']
+            and os.getenv('PILOT_ALLOW_PAID_MODEL','0')=='1')

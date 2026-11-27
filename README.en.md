@@ -51,7 +51,7 @@ python -m unittest discover -s tests -q
 python evaluate_knowledge.py
 ```
 
-Fifty-eight automated tests passed during development. They cover application behavior and mocked model interactions, not real equipment repairs. Retrieval evaluation uses a development set and must not be presented as a maintenance success rate. Docker configurations and Windows launch scripts are provided but have not been tested on those platforms.
+Sixty-five automated tests passed during development. They cover application behavior and mocked model interactions, not real equipment repairs. Retrieval evaluation uses a development set and must not be presented as a maintenance success rate. Docker configurations and Windows launch scripts are provided but have not been tested on those platforms.
 
 ## Scope and deployment
 
@@ -90,3 +90,13 @@ After starting local Ollama, run `python start_pilot.py --share` or `start-test.
 The customer app does not mount administrator routes or expose uploads, ticket lists, exports, raw catalogue PDF or API docs. Cookie sessions scope histories and feedback ownership; only local free inference is permitted. Limits: six questions per session per minute and one customer inference request at a time. The local administrator can export all pilot queries and feedback, including unreviewed replies.
 
 [HTTPS integration results](pilot_validation.json) cover real local RAG, reference restoration, feedback, login/logout and cross-session isolation. These are synthetic checks, not customer validation. Browser visual QA was unavailable due to tool timeouts; actual phone/carrier access still requires the testers to verify. See [pilot operating guide](PILOT_TEST_GUIDE.md).
+
+## Optional official DeepSeek API
+Use `configure-deepseek.command` to enter the key privately in a local terminal. It verifies `/models`, saves ignored local settings and explicitly enables official paid DeepSeek use for the customer pilot. Requests send questions and retrieved excerpts to DeepSeek; the owner pays. The user entered the key locally; real official API calls and the HTTPS pilot switch are now verified. The key is excluded from the repository. See [setup instructions](DEEPSEEK_SETUP.md).
+
+The latest answer-quality work removes the fixed three-line reply and fixes LFU configuration retrieval with a page-checked section. Four local-model experiments still exposed factual errors; `answer_quality_validation.json` is a failed-quality observation, not an accuracy claim. Repeat with DeepSeek before claiming improved answer quality. [Knowledge expansion workflow](KNOWLEDGE_EXPANSION.md) separates source extraction, expert verification and ingestion. Automated web search is not implemented.
+
+## Official service references and conversational validation
+Seventeen official WeChat album entries are indexed with direct tutorial links. Body requests returned a verification wall; videos have not been transcribed, and titles are never treated as repair instructions. Three scoped summaries from other manufacturers supplement maintenance/tool identification. See [import status](OFFICIAL_SERVICE_IMPORT.md).
+
+The pilot now uses official DeepSeek inference with full answers and contextual follow-ups. Structured catalogue data supplies deterministic counts. Sixty-five automated tests pass; real HTTPS checks are recorded in `deepseek_live_validation.json`. These checks do not establish physical repair correctness.

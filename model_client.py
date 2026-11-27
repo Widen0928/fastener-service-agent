@@ -8,7 +8,7 @@ from model_config import options
 def chat(client, config, messages, tools=None):
     if config['provider'] != 'ollama':
         payload = {'model': config['model'], 'messages': messages,
-                   'temperature': 0, 'max_tokens': 1200, **options(config)}
+                   'temperature': 0, 'max_tokens': 2400, **options(config)}
         if tools is not None:
             payload['tools'] = tools
         response = client.post(config['base'] + '/chat/completions',
@@ -36,17 +36,15 @@ def chat(client, config, messages, tools=None):
             message['content'] = ''
     payload = {'model': config['model'], 'messages': native,
                'stream': False, 'think': False,
-               'options': {'temperature': 0, 'num_predict': 600 if tools is not None else 900, 'num_ctx': 8192}}
+               'options': {'temperature': 0, 'num_predict': 600 if tools is not None else 2400, 'num_ctx': 8192}}
     if tools is not None:
         payload['tools'] = tools
     else:
         # A small local model may keep narrating despite thinking controls.
         # Constrain the final response, rather than exposing that narration.
         payload['format'] = {'type': 'object', 'properties': {
-            key: {'type': 'string', 'maxLength': 300}
-            for key in ['first_check', 'basis', 'needed_information']},
-            'required': ['first_check', 'basis', 'needed_information'],
-            'additionalProperties': False}
+            'answer': {'type': 'string', 'maxLength': 7000}},
+            'required': ['answer'], 'additionalProperties': False}
     base = config['base'].removesuffix('/v1')
     response = client.post(base + '/api/chat', json=payload)
     response.raise_for_status()
@@ -71,11 +69,9 @@ def chat(client, config, messages, tools=None):
     if tools is None:
         try:
             final = json.loads(content)
-            fields = ['first_check', 'basis', 'needed_information']
-            if not isinstance(final, dict) or any(not isinstance(final.get(k), str) for k in fields):
+            if not isinstance(final, dict) or not isinstance(final.get('answer'), str) or not final['answer'].strip():
                 raise ValueError('invalid final-answer schema')
-            content = '\n\n'.join(label + final[k] for label, k in zip(
-                ['先查：', '依据：', '需补充：'], fields))
+            content = final['answer'].strip()
         except (ValueError, TypeError):
             raise ValueError('本地模型未生成有效的结构化回答，请重试或查看检索原文')
     normalized = {'role': 'assistant', 'content': content}

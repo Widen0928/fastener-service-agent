@@ -146,7 +146,7 @@ def question_bank():
 
 @app.get("/api/laifu/original")
 def laifu_original():
-    return FileResponse(Path(__file__).parent/"data/laifu/俫富产品目录.pdf",media_type="application/pdf")
+    return FileResponse(Path(__file__).parent/"data/laifu/徕富产品目录.pdf",media_type="application/pdf")
 @app.get("/api/laifu/pages")
 def laifu_pages():
     from laifu import PAGES,SERIES,WARNING

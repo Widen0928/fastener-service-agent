@@ -27,3 +27,12 @@ class ModelTests(unittest.TestCase):
             self.assertTrue(any(h.get('knowledge_kind')=='official_website_summary' for h in hits))
             terms=s.retrieve('每分钟冲次是什么意思','PRESS',top_k=5)
             self.assertTrue(any(h.get('title')=='行程次数' for h in terms))
+
+    def test_paid_pilot_requires_explicit_official_configuration(self):
+        from model_config import pilot_allowed
+        c={'provider':'deepseek','base':'https://api.deepseek.com','ready':True,'free_only':False,'local':False}
+        with patch.dict('os.environ',{'PILOT_ALLOW_PAID_MODEL':'0'}):self.assertFalse(pilot_allowed(c))
+        with patch.dict('os.environ',{'PILOT_ALLOW_PAID_MODEL':'1'}):
+            self.assertTrue(pilot_allowed(c))
+            self.assertFalse(pilot_allowed({**c,'base':'https://other.example'}))
+            self.assertFalse(pilot_allowed({**c,'ready':False}))
