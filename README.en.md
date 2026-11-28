@@ -116,3 +116,5 @@ Added conversation history, explicit unknown-model state and 30 provenance-tagge
 See LAIFU_LIBRARY_UPDATE.md for four newly indexed Laifu product pages, two visually verified catalogue sections, unresolved edition differences and unavailable book downloads. No new complete book was obtained in this update; no paid model/customer conversation tests were run.
 
 Ordinary chat calls the configured model directly. Equipment queries retrieve first, then fall back to model knowledge when evidence is absent, title-only, or catalogue-only for a fault. Fallback does not perform live web search or automatically ingest generated answers.
+
+Conversation generation receives persisted equipment identity and the pending request, including model-only and new/used purchase follow-ups. Missing quotations are not replaced with invented prices.

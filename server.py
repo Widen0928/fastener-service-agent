@@ -255,9 +255,9 @@ def consult(data:Consultation):
     history=store.history(data.session_id,scope,'')
     dialogue=plan(data.question,history)
     answer=handoff(data.question)
-    if dialogue['intent']=='general' and not answer:
+    if dialogue['intent'] in ['general','purchase'] and not answer:
         from consultation import general_chat
-        try:result=general_chat(data.question,history)
+        try:result=general_chat(data.question,history,dialogue)
         except Exception:raise HTTPException(502,'模型咨询暂时失败，请稍后重试。')
     elif answer or dialogue.get('clarification'):
         result={'answer':answer or dialogue['clarification'],'citations':[],'trace':[],'mode':'consultation','proposal':None}

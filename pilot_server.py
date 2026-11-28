@@ -228,9 +228,9 @@ def ask(data: Ask, request: Request):
         started=time.perf_counter()
         from consultation import handoff
         handoff_answer=handoff(question)
-        if dialogue['intent']=='general' and not handoff_answer:
+        if dialogue['intent'] in ['general','purchase'] and not handoff_answer:
             from consultation import general_chat
-            result=general_chat(question,history)
+            result=general_chat(effective,history,dialogue)
             level='conversation'
         elif handoff_answer or dialogue.get('clarification'):
             result={'answer':handoff_answer or dialogue['clarification'],'citations':[],'trace':[],'mode':'clarify','proposal':None}

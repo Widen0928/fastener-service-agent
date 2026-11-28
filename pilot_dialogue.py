@@ -24,9 +24,15 @@ def _plan(question, history):
     fault=bool(re.search(r'\bE[0-9]+',question.upper())) or any(w in question for w in ['没反应','没有反应','不能启动','启动不了','开不了机','黑屏','不通电','不启动','报警','故障','不动','不转','异响','卡','过载','过负载','漏油','停不住','连冲','发热','不正常'])
     catalogue=any(w in question for w in ['系列','配置','标配','选配','参数','吨位','行程','什么意思','区别','售后服务','联系方式','电话'])
     tutorial=any(w in question for w in ['教程','视频','黄油','稀油','齿轮油','说明书'])
+    pending=previous.get('facts',{}).get('active_request','') if previous.get('intent')=='purchase' else ''
+    if not pending and previous.get('intent') in ['general','clarify'] and history and any(w in history[-1]['question'] for w in ['多少钱','报价','价格','想买','购买','预算']):
+        pending=history[-1]['question']
+    if not fault and (any(w in question for w in ['多少钱','报价','价格','想买','购买','预算']) or (found and question.strip()==found.group() and pending)):
+        return {'intent':'purchase','resolved_model':'PRESS','device_hint':hint,'basis':'购买/价格咨询，沿用型号及未完成问题，不重新开始识别设备'}
     if not fault and not catalogue and not tutorial and hint and found and question.strip()==found.group():
-        return {'intent':'clarify','resolved_model':'PRESS','device_hint':hint,'basis':'型号由客户提供，待核对铭牌',
-                'clarification':'收到，你提供的型号是'+hint+'。你想查询这台设备的配置/参数，还是遇到了异常？如果是异常，请先描述现象或报警原文。'}
+        resume=previous.get('intent','general')
+        if resume in ['clarify','out_of_scope']:resume='general'
+        return {'intent':resume,'resolved_model':'LAIFU-CATALOG' if resume=='catalogue' else 'PRESS','device_hint':hint,'basis':'用户补充型号，沿用之前的问题交给模型，不重新启动模板'}
     intent='fault' if fault else 'catalogue' if catalogue else 'tutorial' if tutorial else previous.get('intent','clarify')
     if intent=='clarify':
         return {'intent':'general','resolved_model':'PRESS','device_hint':hint,'basis':'未命中设备规则，交给模型理解当前问题，不返回固定模板'}
@@ -35,6 +41,7 @@ def _plan(question, history):
 
 
 def suggestions(dialogue, evidence):
+    if dialogue['intent']=='purchase':return [{'label':'买新机','question':'我想买新机。','action':'send'},{'label':'了解二手机','question':'我想了解二手机。','action':'send'}]
     if dialogue['intent']=='general':return [{'label':'咨询设备问题','question':'设备出现的问题是：','action':'fill'}]
     if dialogue['intent']=='out_of_scope':return [{'label':'查询徕富冲床系列','question':'徕富有哪些冲床系列？','action':'send'}]
     if dialogue['intent']=='clarify':return [
@@ -55,7 +62,15 @@ def plan(question,history):
     unknown=bool(re.search(r'(不知道|不清楚|不确定|找不到|没有).{0,6}型号|型号.{0,6}(不知道|不清楚|不确定)',question))
     if unknown:facts['model_status']='unknown'
     d=_plan(question,[] if reset else history)
-    if d.get('device_hint') and not unknown:facts['model_status']='provided'
+    if d.get('device_hint') and not unknown:
+        facts['model_status']='provided';facts['device_model']=d['device_hint']
+    if d['intent']=='purchase' and any(w in question for w in ['多少钱','报价','价格','想买','购买','预算']):
+        facts['active_request']=question[:700];facts['topic']='purchase'
+    elif d['intent']=='purchase' and not facts.get('active_request'):
+        facts['active_request']=next((h['question'][:700] for h in reversed(history) if any(w in h['question'] for w in ['多少钱','报价','价格','想买','购买','预算'])), '')
+        facts['topic']='purchase'
+    elif d['intent']=='fault':facts['topic']='fault'
+    elif d['intent']=='catalogue':facts['topic']='catalogue'
     if d['intent']=='fault' and any(w in question for w in ['没反应','没有反应','报警','故障','不动','不启动','不转','漏油','异响']):facts['symptom']=question[:500]
     if any(w in question for w in ['已经','检查过','正常','换过','换了']):facts['last_observation']=question[:500]
     d['facts']=facts

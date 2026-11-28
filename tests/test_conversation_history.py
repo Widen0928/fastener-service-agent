@@ -48,3 +48,40 @@ class ConversationTests(unittest.TestCase):
             with patch.dict(os.environ,{'LLM_PROVIDER':'compatible','LLM_API_KEY':'mock'}),patch.object(store,'retrieve',return_value=[]),patch('service.chat',side_effect=generated) as call:
                 reply=Engine(store).ask('屏幕亮着','PRESS',mode='rag',history=history)
             call.assert_called_once();self.assertIn('主电机',reply['answer']);self.assertEqual(reply['citations'],[])
+    def test_purchase_question_and_model_only_reply_keep_original_request(self):
+        known={'intent':'catalogue','device_hint':'LFU-80','facts':{'device_model':'LFU-80'}}
+        history=[{'question':'介绍一下LFU-80','answer':'目录介绍','result':{'dialogue':known}}]
+        q='我想买80的话，大概需要多少钱'
+        d=plan(q,history)
+        self.assertEqual(d['intent'],'purchase');self.assertEqual(d['device_hint'],'LFU-80')
+        self.assertEqual(d['facts']['active_request'],q)
+        history.append({'question':q,'answer':'请补充型号','result':{'dialogue':d}})
+        supplemented=plan('LFU-80',history)
+        self.assertNotIn('clarification',supplemented)
+        self.assertEqual(supplemented['intent'],'purchase')
+        self.assertEqual(supplemented['facts']['active_request'],q)
+        history.append({'question':'LFU-80','answer':'要新机还是二手？','result':{'dialogue':supplemented}})
+        self.assertEqual(plan('新机',history)['intent'],'purchase')
+    def test_general_model_receives_persisted_state_beyond_history_window(self):
+        import os,json
+        from unittest.mock import patch
+        from consultation import general_chat
+        state={'intent':'purchase','device_hint':'LFU-80','facts':{'active_request':'买80需要多少钱','device_model':'LFU-80'}}
+        def generated(client,config,messages,tools=None):
+            content=json.dumps(messages,ensure_ascii=False)
+            self.assertIn('LFU-80',content);self.assertIn('买80需要多少钱',content)
+            self.assertIn('不能编造价格',content)
+            return {'choices':[{'message':{'content':'你问的是LFU-80，新机还是二手？'}}]}
+        with patch.dict(os.environ,{'LLM_PROVIDER':'compatible','LLM_API_KEY':'mock'}),patch('model_client.chat',side_effect=generated):
+            reply=general_chat('LFU-80',[],state)
+        self.assertIn('LFU-80',reply['answer'])
+    def test_model_only_reply_resumes_fault_not_clarification_template(self):
+        previous={'intent':'fault','device_hint':'','facts':{'symptom':'换模后过载报警'}}
+        history=[{'question':'换模后过载报警','answer':'请提供型号','result':{'dialogue':previous}}]
+        d=plan('LFU-80',history)
+        self.assertEqual(d['intent'],'fault');self.assertNotIn('clarification',d)
+    def test_old_purchase_does_not_override_current_fault(self):
+        history=[{'question':'我想买80多少钱','answer':'要新机吗','result':{'dialogue':{'intent':'purchase','device_hint':'LFU-80','facts':{'active_request':'我想买80多少钱','topic':'purchase'}}}}]
+        fault=plan('这台冲床现在过载报警',history)
+        history.append({'question':'这台冲床现在过载报警','answer':'补充型号','result':{'dialogue':fault}})
+        self.assertEqual(plan('LFU-80',history)['intent'],'fault')
