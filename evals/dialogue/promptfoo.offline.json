@@ -600,6 +600,74 @@
           "live": false
         }
       }
+    },
+    {
+      "description": "purchase-resume-after-chat",
+      "vars": {
+        "case_id": "purchase-resume-after-chat",
+        "scenario": {
+          "id": "purchase-resume-after-chat",
+          "turns": [
+            {
+              "user": "LFU-80新机多少钱"
+            },
+            {
+              "user": "1+1等于几",
+              "expect": {
+                "intent": "general"
+              }
+            },
+            {
+              "user": "回到刚才买机器的问题",
+              "expect": {
+                "intent": "purchase",
+                "model": "LFU-80",
+                "facts": {
+                  "purchase_condition": "new"
+                },
+                "input_contains": [
+                  "active_request"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "description": "fault-resolved-and-reopened",
+      "vars": {
+        "case_id": "fault-resolved-and-reopened",
+        "scenario": {
+          "id": "fault-resolved-and-reopened",
+          "turns": [
+            {
+              "user": "LFU-80漏油",
+              "expect": {
+                "facts": {
+                  "request_status": "open"
+                }
+              }
+            },
+            {
+              "user": "问题解决了",
+              "expect": {
+                "facts": {
+                  "request_status": "resolved"
+                }
+              }
+            },
+            {
+              "user": "又出现漏油",
+              "expect": {
+                "facts": {
+                  "request_status": "open"
+                }
+              }
+            }
+          ]
+        }
+      }
     }
   ],
   "evaluateOptions": {

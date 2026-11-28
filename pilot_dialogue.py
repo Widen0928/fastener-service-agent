@@ -68,6 +68,16 @@ def plan(question,history):
         facts['model_status']='unknown'
         facts.pop('device_model',None)
     d=_plan(question,[] if reset else history)
+    # Explicit resumption restores the saved business topic after small talk.
+    if d['intent']=='general' and any(w in question for w in ['回到刚才','继续刚才','接着刚才','继续购机','继续买机器']):
+        topic=facts.get('topic')
+        if topic in ['purchase','fault','catalogue','tutorial']:
+            d.update(intent=topic,resolved_model='LAIFU-CATALOG' if topic=='catalogue' else 'PRESS')
+    if any(w in question for w in ['已经解决','问题解决了','故障排除了','修好了']):
+        facts['request_status']='resolved'
+    elif d['intent']=='fault' and any(w in question for w in ['还没解决','仍未解决','还是不行','又出现','报警','漏油','不启动']):
+        facts['request_status']='open'
+
     if d.get('device_hint') and not unknown:
         facts['model_status']='provided';facts['device_model']=d['device_hint']
     if d['intent']=='purchase' and any(w in question for w in ['多少钱','报价','价格','想买','购买','预算']):
@@ -78,7 +88,7 @@ def plan(question,history):
     elif d['intent']=='fault':facts['topic']='fault'
     elif d['intent']=='catalogue':facts['topic']='catalogue'
     if d['intent']=='fault' and any(w in question for w in ['没反应','没有反应','报警','故障','不动','不启动','不转','漏油','异响']):facts['symptom']=question[:500]
-    if any(w in question for w in ['已经','检查过','正常','换过','换了']):facts['last_observation']=question[:500]
+    if any(w in question for w in ['已经','检查过','正常','换过','换了','不是','没有','说错','更正']):facts['last_observation']=question[:500]
     if d['intent']=='purchase':
         if '新机' in question:facts['purchase_condition']='new'
         elif '二手' in question:facts['purchase_condition']='used'

@@ -112,3 +112,19 @@ class ConversationTests(unittest.TestCase):
         self.assertEqual(d['device_hint'],'')
         self.assertEqual(d['facts']['model_status'],'unknown')
         self.assertNotIn('device_model',d['facts'])
+
+    def test_purchase_resumes_after_small_talk(self):
+        history=[]
+        for question in ['LFU-80新机多少钱','1+1等于几','回到刚才买机器的问题']:
+            d=plan(question,history)
+            history.append({'question':question,'result':{'dialogue':d}})
+        self.assertEqual(d['intent'],'purchase')
+        self.assertEqual(d['facts']['purchase_condition'],'new')
+        self.assertEqual(d['device_hint'],'LFU-80')
+
+    def test_resolution_can_be_reopened(self):
+        history=[]
+        for question,status in [('LFU-80漏油','open'),('问题解决了','resolved'),('又出现漏油','open')]:
+            d=plan(question,history)
+            self.assertEqual(d['facts']['request_status'],status)
+            history.append({'question':question,'result':{'dialogue':d}})
