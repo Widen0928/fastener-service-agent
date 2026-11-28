@@ -78,3 +78,8 @@ function setupTrial(status){
  trialTimer=setInterval(()=>{const left=Math.max(0,Math.ceil((deadline-Date.now())/1000));$('trial-status').textContent='免口令体验剩余 '+left+' 秒；输入口令可继续。';if(!left){clearInterval(trialTimer);$('login-panel').hidden=false;$('login-error').textContent='3分钟体验已结束，请输入口令继续';}},1000);
 }
 $('unlock-trial').onclick=()=>{$('login-panel').hidden=false;$('access-code').focus()};
+
+$('close-login').onclick=()=>{
+ $('login-panel').hidden=true;
+ if($('workspace').hidden){$('loading-panel').hidden=false;$('loading-panel').textContent='请输入口令后继续，或刷新页面重试。';}
+};
