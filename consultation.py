@@ -26,3 +26,21 @@ def notify_feedback(identifier,question,note):
             smtp.login(sender,os.environ['FEEDBACK_SMTP_PASSWORD']);smtp.send_message(msg)
         return 'sent'
     except Exception:return 'failed'
+
+
+def general_chat(question,history):
+    """Use the configured model for ordinary questions; no false RAG citations."""
+    import httpx
+    from model_config import config
+    from model_client import chat
+    c=config()
+    if not c['ready']:raise ValueError('模型接口尚未配置')
+    messages=[{'role':'system','content':'你是一个自然交流的中文助手，也能协助设备售后。直接回答当前问题：普通算术、常识或聊天无需询问设备型号。结合历史理解指代，但用户换话题时按新问题回答。不声称实时联网，不捏造厂家资料、联系方式、维修参数。设备具体故障需要适用资料和现场核对；普通问题不要硬套维修话术。'}]
+    for item in history[-6:]:
+        messages.extend([{'role':'user','content':item['question'][:1000]},{'role':'assistant','content':item['answer'][:1500]}])
+    messages.append({'role':'user','content':question})
+    with httpx.Client(timeout=90) as client:reply=chat(client,c,messages)
+    answer=reply['choices'][0]['message'].get('content')
+    if not answer:raise ValueError('模型未返回回答，请重试')
+    return {'answer':answer,'citations':[],'proposal':None,'mode':'conversation',
+            'trace':[{'step':'direct_model_conversation','provider':c['provider'],'model':c['model']} ]}

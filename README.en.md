@@ -114,3 +114,5 @@ Warranty guidance is a generic preparation checklist, not a manufacturer warrant
 Added conversation history, explicit unknown-model state and 30 provenance-tagged press reference summaries from 10 sources. See RESEARCH_2026_11_28.md for access limitations. This is application-level context management, not model distillation. Cross-brand material is background only, not Laifu-specific repair authority.
 
 See LAIFU_LIBRARY_UPDATE.md for four newly indexed Laifu product pages, two visually verified catalogue sections, unresolved edition differences and unavailable book downloads. No new complete book was obtained in this update; no paid model/customer conversation tests were run.
+
+Ordinary chat calls the configured model directly. Equipment queries retrieve first, then fall back to model knowledge when evidence is absent, title-only, or catalogue-only for a fault. Fallback does not perform live web search or automatically ingest generated answers.

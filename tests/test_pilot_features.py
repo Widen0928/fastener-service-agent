@@ -16,7 +16,7 @@ class DialogueTests(unittest.TestCase):
         self.assertEqual(p['intent'],'fault')
         self.assertEqual(p['device_hint'],'LFU-80')
         self.assertIn('不是确认',p['basis'])
-        self.assertEqual(plan('你好',[])['intent'],'clarify')
+        self.assertEqual(plan('你好',[])['intent'],'general')
         self.assertEqual(plan('LFU 的标准配置有哪些？',[])['resolved_model'],'LAIFU-CATALOG')
         self.assertFalse(any('DeepSeek' in s['label'] for s in suggestions(p,'none')))
 
@@ -39,7 +39,7 @@ class PilotFeatureTests(unittest.TestCase):
 
     def test_no_directory_needed_and_followup_is_unified(self):
         self.login()
-        first=self.client.post('/api/ask',json={'question':'你好','thread':'b'*32}).json()
+        first=self.client.post('/api/ask',json={'question':'设备坏了','thread':'b'*32}).json()
         self.assertEqual(first['evidence_level'],'clarification')
         self.assertTrue(first['suggestions'])
         self.assertEqual(len(self.client.get('/api/catalog').json()),1)

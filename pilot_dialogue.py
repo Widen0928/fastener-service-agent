@@ -8,6 +8,10 @@ def _plan(question, history):
     hint=previous.get('device_hint','')
     found=re.search(r'(?<![A-Z])(LFU(?:-N)?|LFH|LFN|LFW|LFM|LFE|LFS|LFG|LFL|LSF|GPH|GP|GT)(?:[- ]?[0-9]+[A-Z]*)?',question.upper())
     if found:hint=found.group().replace(' ','-')
+    # Ordinary chat is a real model request, not a failed device identification.
+    everyday=(bool(re.search(r"\d\s*[+＋×*/÷=]\s*\d",question)) or question.strip(' 。！？!?') in ['你好','您好','在吗','你是谁'] or any(w in question for w in ['换个话题','聊点别的','翻译一下','讲个笑话']))
+    if everyday and not any(w in question for w in ['冲床','型号','报警','设备','故障']):
+        return {'intent':'general','resolved_model':'PRESS','device_hint':hint,'basis':'普通聊天，直接交给模型，不使用设备资料作依据'}
     outside=any(w in question for w in ['冷镦','搓丝','攻丝','数控车床','空气净化器','洗衣机','锁螺丝'])
     if outside:
         return {'intent':'out_of_scope','resolved_model':'PRESS','device_hint':hint,'basis':'当前仅支持徕富冲床场景，不根据相似词强行套用',
@@ -25,13 +29,13 @@ def _plan(question, history):
                 'clarification':'收到，你提供的型号是'+hint+'。你想查询这台设备的配置/参数，还是遇到了异常？如果是异常，请先描述现象或报警原文。'}
     intent='fault' if fault else 'catalogue' if catalogue else 'tutorial' if tutorial else previous.get('intent','clarify')
     if intent=='clarify':
-        return {'intent':intent,'resolved_model':'PRESS','device_hint':hint,'basis':'尚无可靠设备信息',
-                'clarification':'我还不能确认设备和问题。请告诉我这是哪种设备、铭牌上的型号，以及你想查询的内容或最明显的异常。'}
+        return {'intent':'general','resolved_model':'PRESS','device_hint':hint,'basis':'未命中设备规则，交给模型理解当前问题，不返回固定模板'}
     return {'intent':intent,'resolved_model':'LAIFU-CATALOG' if intent=='catalogue' else 'PRESS','device_hint':hint,
             'basis':'按客户文字和对话背景初步分流；不是确认实机型号或故障结论'}
 
 
 def suggestions(dialogue, evidence):
+    if dialogue['intent']=='general':return [{'label':'咨询设备问题','question':'设备出现的问题是：','action':'fill'}]
     if dialogue['intent']=='out_of_scope':return [{'label':'查询徕富冲床系列','question':'徕富有哪些冲床系列？','action':'send'}]
     if dialogue['intent']=='clarify':return [
         {'label':'我来提供铭牌型号','question':'设备铭牌上的型号是：','action':'fill'},

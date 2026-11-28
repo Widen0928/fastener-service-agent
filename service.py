@@ -317,15 +317,19 @@ class Engine:
                 trace.append({"step":"context_rewrite","query":retrieval_question})
             hits=search(retrieval_question)
             trace.append({"tool":"search_manual","hits":len(hits)})
-            if not hits:
+            from routing import route as classify_request
+            catalogue_kinds={'user_catalog_ocr','user_catalog_verified_index','user_catalog_verified_section','user_catalog_verified_locator'}
+            insufficient=(not hits or all(h.get('knowledge_kind')=='official_article_index_only' for h in hits)
+                          or (classify_request(question)['category']=='fault' and all(h.get('knowledge_kind') in catalogue_kinds for h in hits)))
+            if insufficient:
                 observations=[h["question"][:500] for h in history[-6:]]
                 facts=(history[-1].get("result") or {}).get("dialogue",{}).get("facts",{}) if history else {}
-                messages=[{"role":"system","content":"你是设备售后咨询助手。本轮没有匹配到可验证的厂家资料。直接自然回答，不能编造厂家规定、压力数值、接线或拆卸操作。用户不知道型号也可以咨询，不反复索要型号。根据用户已经提供的现象，解释最多两个待确认方向并问一个能区分现象的问题。对开机没反应先区分屏幕是否亮、主电机是否转或滑块不动。屏幕亮或主电机无声不能排除气源、急停或安全联锁，不知道结构时不能推断是否有水压系统。不把气压/水压猜测当结论。只让客户从外部观察，不要求开电柜、接触带电部件或反复启动。已有观察要保留，只在必要的具体结论旁说明无法确认。"},
-                          {"role":"user","content":json.dumps({"历史用户信息":observations,"已记录观察":facts,"当前问题":question},ensure_ascii=False)}]
+                messages=[{"role":"system","content":"你是自然交流的助手，也能协助设备售后。本轮没有能支持当前问题的完整知识库依据。普通算术、常识、闲聊直接回答，不要求设备型号；只有设备故障才按下述原则继续交互。可使用模型已有知识补充，不能声称联网搜索。只有标题或链接的资料不可当成已读正文；可返回原文入口并解释一般概念。直接自然回答，不能编造厂家规定、压力数值、接线或拆卸操作。用户不知道型号也可以咨询，不反复索要型号。根据用户已经提供的现象，解释最多两个待确认方向并问一个能区分现象的问题。对开机没反应先区分屏幕是否亮、主电机是否转或滑块不动。屏幕亮或主电机无声不能排除气源、急停或安全联锁，不知道结构时不能推断是否有水压系统。不把气压/水压猜测当结论。只让客户从外部观察，不要求开电柜、接触带电部件或反复启动。已有观察要保留，只在必要的具体结论旁说明无法确认。"},
+                          {"role":"user","content":json.dumps({"历史用户信息":observations,"已记录观察":facts,"当前问题":question,"检索来源（仅标题索引不是正文）":[{"title":h.get("title",h["source"]),"kind":h.get("knowledge_kind"),"url":h.get("source_url","")} for h in hits]},ensure_ascii=False)}]
                 with httpx.Client(timeout=90) as client:
                     response=chat(client,c,messages)
                 answer=response["choices"][0]["message"].get("content") or "暂未生成回答。请描述屏幕或指示灯的状态，也可以提交维修反馈。"
-                trace.append({"step":"no_evidence_consultation","basis":"无匹配证据；仅提供待核对方向和交互追问"})
+                trace.append({"step":"no_evidence_consultation","basis":"资料为空、仅标题索引或仅产品目录不足支持故障；由模型补充，不声称联网"})
             elif any(h["source"]=="徕富系列目录（人工核对）" for h in hits) and any(w in question for w in ["有哪些","几种","多少","列出"]):
                 from laifu import SERIES
                 answer="当前这份徕富产品目录中，可核对的冲床系列共有"+str(len(SERIES))+"个[1]：\n\n"+"\n".join(str(i)+". "+x["series"]+"："+x["name"] for i,x in enumerate(SERIES,1))+"\n\n以上是目录系列，不是实机配置或维修参数。你想继续查哪一系列的配置或规格？"
