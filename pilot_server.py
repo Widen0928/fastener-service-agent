@@ -17,6 +17,8 @@ from urllib.parse import urlparse
 from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException, Request, UploadFile, File
 from fastapi.responses import FileResponse, JSONResponse
+from fastapi.exceptions import RequestValidationError
+from fastapi.exception_handlers import request_validation_exception_handler
 from pydantic import BaseModel, Field
 
 ROOT = Path(__file__).resolve().parent
@@ -24,6 +26,18 @@ load_dotenv(ROOT / '.env')
 import server as admin
 
 app = FastAPI(title='设备售后客户测试', docs_url=None, redoc_url=None, openapi_url=None)
+RESTORE_FAILURE = '旧对话恢复链接无效、已使用或已过期'
+
+
+@app.exception_handler(RequestValidationError)
+async def private_restore_validation(request, exc):
+    # Validation responses normally echo rejected input. Never return a private
+    # recovery credential, even when its format is invalid or the body is bad.
+    if request.url.path == '/api/history/restore':
+        return JSONResponse({'detail': RESTORE_FAILURE}, status_code=400)
+    return await request_validation_exception_handler(request, exc)
+
+
 COOKIE = 'equipment_pilot'
 MODEL_SLOT = threading.BoundedSemaphore(1)
 RATE_LOCK = threading.Lock()
@@ -395,6 +409,23 @@ def ask(data: Ask, request: Request):
     except Exception:raise HTTPException(502,'模型咨询暂时失败，请稍后重试；不会自动切换付费服务或伪造回答')
     finally:
         release_model_slot(model_lease)
+
+
+class HistoryRestore(BaseModel):
+    token: str = Field(min_length=32, max_length=128, pattern=r'^[A-Za-z0-9_-]+$')
+
+
+@app.post('/api/history/restore')
+def restore_history(data: HistoryRestore, request: Request):
+    owner = identity(request)
+    rate('history-restore:' + owner, 3)
+    rate('history-restore-global', 10)
+    from history_migration import claim_archive
+    try:
+        restored = claim_archive(admin.store, data.token, owner)
+    except ValueError:
+        raise HTTPException(400, RESTORE_FAILURE) from None
+    return {'threads': restored['threads'], 'turns': restored['turns']}
 
 
 @app.get('/api/history')

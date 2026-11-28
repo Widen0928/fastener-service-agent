@@ -1,4 +1,12 @@
 'use strict';
+// The recovery credential lives only in this page's memory. URL fragments are
+// not sent to the server; remove it before bootstrapping or making any requests.
+const recoveryFragment = new URLSearchParams(window.location.hash.slice(1));
+let pendingRestoreToken = recoveryFragment.get('restore');
+if(recoveryFragment.has('restore')){
+ window.history.replaceState(null,'',window.location.pathname+window.location.search);
+ recoveryFragment.delete('restore');
+}
 const $=id=>document.getElementById(id);
 let trialTimer;
 let uploadLimitBytes=3*1024*1024;
@@ -10,7 +18,7 @@ async function api(path,body){
  const form=body instanceof FormData;
  const response=await fetch(path,body===undefined?{credentials:'same-origin'}:{method:'POST',credentials:'same-origin',...(form?{}:{headers:{'Content-Type':'application/json'}}),body:form?body:JSON.stringify(body)});
  const result=await response.json();
- if(!response.ok){if(response.status===401){$('workspace').hidden=true;$('login-panel').hidden=false;document.body.classList.remove('signed-in')}throw Error(typeof result.detail==='string'?result.detail:'请求未完成，请稍后重试')}
+ if(!response.ok){if(response.status===401){$('workspace').hidden=true;$('login-panel').hidden=false;document.body.classList.remove('signed-in')}const error=Error(typeof result.detail==='string'?result.detail:'请求未完成，请稍后重试');error.status=response.status;throw error}
  return result;
 }
 function bottom(){$('messages').scrollTop=$('messages').scrollHeight}
@@ -37,7 +45,34 @@ function renderReply(reply){
 async function refreshThreads(){const rows=await api('/api/threads');$('thread-list').replaceChildren(...rows.map(r=>{const b=el('button',r.title+' · '+r.turns+'轮','secondary');b.setAttribute('aria-current',r.id===thread?'true':'false');b.onclick=async()=>{if(busy)return;thread=r.id;localStorage.setItem('laifu-pilot-thread',thread);clearImage();$('question').value='';$('workspace').classList.remove('history-open');try{await loadHistory();await refreshThreads()}catch(e){$('ask-error').textContent=e.message}};return b}))}
 $('toggle-history').onclick=()=>$('workspace').classList.toggle('history-open');
 async function loadHistory(){const marker=++version;const rows=await api('/api/history?'+new URLSearchParams({thread}));if(marker!==version)return;$('messages').replaceChildren();if(!rows.length)welcome();else for(const row of rows){message('user',row.question);renderReply(row.reply)}}
-async function enter(status){if(!status)status=await api('/api/me');$('loading-panel').hidden=true;setupTrial(status);uploadLimitBytes=status.upload_limit_bytes||5*1024*1024;$('upload-limit-label').textContent=(uploadLimitBytes/1024/1024)+'MB内，发送至DeepSeek识别';$('provider-label').textContent='售后咨询';$('login-panel').hidden=true;$('workspace').hidden=false;document.body.classList.add('signed-in');syncViewport();await loadHistory();await refreshThreads()}
+async function restorePendingHistory(){
+ if(pendingRestoreToken===null)return null;
+ try{
+  const restored=await api('/api/history/restore',{token:pendingRestoreToken});
+  pendingRestoreToken=null;
+  return restored;
+ }catch(error){
+  // A login/trial-expiry interruption must not lose the credential: the existing
+  // login form calls enter() again after authentication succeeds.
+  if(error.status===401)throw error;
+  if(error.status===400)pendingRestoreToken=null;
+  $('ask-error').textContent=error.status===400?'旧对话恢复链接无效、已使用或已过期，请联系负责人获取新的私有恢复链接。':'旧对话暂未恢复，请稍后通过原私有恢复链接重试。';
+  return null;
+ }
+}
+async function enter(status){
+ if(!status)status=await api('/api/me');
+ $('loading-panel').hidden=true;setupTrial(status);uploadLimitBytes=status.upload_limit_bytes||5*1024*1024;
+ $('upload-limit-label').textContent=(uploadLimitBytes/1024/1024)+'MB内，发送至DeepSeek识别';
+ $('provider-label').textContent='售后咨询';$('login-panel').hidden=true;$('workspace').hidden=false;
+ document.body.classList.add('signed-in');syncViewport();
+ const restored=await restorePendingHistory();
+ await loadHistory();await refreshThreads();
+ if(restored){
+  $('request-status').textContent='已恢复 '+restored.threads+' 段旧对话，共 '+restored.turns+' 轮；请从历史对话中选择查看。';
+  $('workspace').classList.add('history-open');
+ }
+}
 $('login-form').onsubmit=async e=>{e.preventDefault();$('login-button').disabled=true;$('login-error').textContent='';try{await api('/api/login',{code:$('access-code').value});$('access-code').value='';await enter()}catch(error){$('login-error').textContent=error.message}finally{$('login-button').disabled=false}};
 $('logout').onclick=async()=>{if(busy)return;try{await api('/api/logout',{});$('messages').replaceChildren();clearImage();$('workspace').hidden=true;$('login-panel').hidden=false;document.body.classList.remove('signed-in');await enter()}catch(e){$('ask-error').textContent=e.message}};
 $('new-chat').onclick=()=>{if(busy)return;version++;thread=crypto.randomUUID();localStorage.setItem('laifu-pilot-thread',thread);$('messages').replaceChildren();$('question').value='';$('ask-error').textContent='';clearImage();welcome();refreshThreads().catch(()=>{})};
