@@ -86,6 +86,12 @@ npm test
 
 Checks cover dialogue continuity, device switches, history and feedback ownership, idempotent migration, and gateway cookie and Origin handling. PostgreSQL integration checks and live smoke-test records are also available. Mocked model inputs, development-set retrieval scores and page reachability do not establish real repair accuracy.
 
+Engineering decisions, test directions and public evidence are documented in:
+
+- [Engineering implementation](docs/engineering/IMPLEMENTATION.en.md): knowledge provenance, retrieval, state, persistence, isolation and software tools.
+- [Test design and reproduction](docs/testing/TEST_PLAN.en.md): scenarios, assertions, source files and commands.
+- [Test logs and evidence](docs/testing/EVIDENCE.en.md): console logs, failed baselines, model experiments and deployment observations.
+
 ## Hosted operation
 
 The owner has opened the customer page on a phone over 5G. Hosting does not require the author's Mac to remain online. Render, Vercel and Neon currently use free plans; no credit card was added during deployment.

@@ -1,0 +1,40 @@
+{
+  "record_type": "Operator-recorded acceptance observations, not an automated replay transcript.",
+  "backend_source_commit": "37878a2",
+  "customer_url": "https://fastener-mobile-gateway.onrender.com",
+  "architecture": "Render fixed gateway -> Vercel Python customer app -> Neon PostgreSQL",
+  "phone_page_acceptance": {
+    "status": "passed_page_access",
+    "confirmed_by": "project owner",
+    "network": "5G",
+    "date": "2026-11-29",
+    "scope": "customer page visible; not repair answer correctness"
+  },
+  "repair_handoff_validation": {
+    "date": "2026-11-29",
+    "offline_tests_passed": 147,
+    "postgres_tests_skipped": 4,
+    "multi_turn_scenarios_passed": 32,
+    "gateway_tests_passed": 15,
+    "browser_dialog_tests_passed": 5,
+    "live_gateway_wiring_and_owner_isolation": "passed",
+    "visual_390x844_dialog_close_focus": "passed",
+    "original_request_summary_followup": "passed",
+    "paid_model_calls": 0
+  },
+  "historical_network_attempts": [
+    {
+      "entry": "Vercel default hostnames",
+      "outcome": "Failed on tested mobile networks; desktop proxy access did not establish phone reachability."
+    },
+    {
+      "entry": "Sites fallback hostname",
+      "outcome": "Failed phone acceptance with platform HTTP 403 before application handling."
+    },
+    {
+      "entry": "Render gateway",
+      "outcome": "Project owner confirmed customer page access over 5G; deterministic API and browser dialog checks passed."
+    }
+  ],
+  "limits": "Selected tested networks and synthetic application checks only; no nationwide reachability, uptime SLA, or repair accuracy claim."
+}

@@ -1,0 +1,240 @@
+{
+  "schema_version": 1,
+  "captured_at": "2026-11-29T03:46:32.219383+08:00",
+  "source_commit": "37878a2453c4adfad53171309c34b4f503b124c5",
+  "runtime": {
+    "python": "3.14.7",
+    "node": "v24.14.0"
+  },
+  "scope": "Isolated deterministic tests and mocked model input checks; not physical repair accuracy.",
+  "live_model_calls": 0,
+  "unit_suite": {
+    "discovered": 151,
+    "passed": 147,
+    "skipped": 4,
+    "failed": 0
+  },
+  "dual_api_scenarios": [
+    {
+      "surface": "admin",
+      "case": "purchase-ellipsis-and-model-supplement",
+      "passed": true,
+      "assertion_summary": "19 checks passed (offline; not an overall repair-accuracy score)"
+    },
+    {
+      "surface": "admin",
+      "case": "unknown-model-startup-followup",
+      "passed": true,
+      "assertion_summary": "15 checks passed (offline; not an overall repair-accuracy score)"
+    },
+    {
+      "surface": "admin",
+      "case": "fault-arithmetic-topic-switch",
+      "passed": true,
+      "assertion_summary": "11 checks passed (offline; not an overall repair-accuracy score)"
+    },
+    {
+      "surface": "admin",
+      "case": "model-correction",
+      "passed": true,
+      "assertion_summary": "11 checks passed (offline; not an overall repair-accuracy score)"
+    },
+    {
+      "surface": "admin",
+      "case": "explicit-device-change-clears-state",
+      "passed": true,
+      "assertion_summary": "7 checks passed (offline; not an overall repair-accuracy score)"
+    },
+    {
+      "surface": "admin",
+      "case": "standalone-model-resumes-fault",
+      "passed": true,
+      "assertion_summary": "8 checks passed (offline; not an overall repair-accuracy score)"
+    },
+    {
+      "surface": "admin",
+      "case": "negative-observation-preserved",
+      "passed": true,
+      "assertion_summary": "6 checks passed (offline; not an overall repair-accuracy score)"
+    },
+    {
+      "surface": "admin",
+      "case": "unknown-model-retained-long-context",
+      "passed": true,
+      "assertion_summary": "20 checks passed (offline; not an overall repair-accuracy score)"
+    },
+    {
+      "surface": "admin",
+      "case": "known-model-retained-long-context",
+      "passed": true,
+      "assertion_summary": "20 checks passed (offline; not an overall repair-accuracy score)"
+    },
+    {
+      "surface": "admin",
+      "case": "thread-isolation",
+      "passed": true,
+      "assertion_summary": "5 checks passed (offline; not an overall repair-accuracy score)"
+    },
+    {
+      "surface": "admin",
+      "case": "catalogue-list-no-model-needed",
+      "passed": true,
+      "assertion_summary": "3 checks passed (offline; not an overall repair-accuracy score)"
+    },
+    {
+      "surface": "admin",
+      "case": "empty-retrieval-invokes-model",
+      "passed": true,
+      "assertion_summary": "3 checks passed (offline; not an overall repair-accuracy score)"
+    },
+    {
+      "surface": "admin",
+      "case": "warranty-invoice-followup",
+      "passed": true,
+      "assertion_summary": "5 checks passed (offline; not an overall repair-accuracy score)"
+    },
+    {
+      "surface": "admin",
+      "case": "fault-after-old-purchase",
+      "passed": true,
+      "assertion_summary": "7 checks passed (offline; not an overall repair-accuracy score)"
+    },
+    {
+      "surface": "admin",
+      "case": "purchase-resume-after-chat",
+      "passed": true,
+      "assertion_summary": "8 checks passed (offline; not an overall repair-accuracy score)"
+    },
+    {
+      "surface": "admin",
+      "case": "fault-resolved-and-reopened",
+      "passed": true,
+      "assertion_summary": "6 checks passed (offline; not an overall repair-accuracy score)"
+    },
+    {
+      "surface": "pilot",
+      "case": "purchase-ellipsis-and-model-supplement",
+      "passed": true,
+      "assertion_summary": "19 checks passed (offline; not an overall repair-accuracy score)"
+    },
+    {
+      "surface": "pilot",
+      "case": "unknown-model-startup-followup",
+      "passed": true,
+      "assertion_summary": "15 checks passed (offline; not an overall repair-accuracy score)"
+    },
+    {
+      "surface": "pilot",
+      "case": "fault-arithmetic-topic-switch",
+      "passed": true,
+      "assertion_summary": "11 checks passed (offline; not an overall repair-accuracy score)"
+    },
+    {
+      "surface": "pilot",
+      "case": "model-correction",
+      "passed": true,
+      "assertion_summary": "11 checks passed (offline; not an overall repair-accuracy score)"
+    },
+    {
+      "surface": "pilot",
+      "case": "explicit-device-change-clears-state",
+      "passed": true,
+      "assertion_summary": "7 checks passed (offline; not an overall repair-accuracy score)"
+    },
+    {
+      "surface": "pilot",
+      "case": "standalone-model-resumes-fault",
+      "passed": true,
+      "assertion_summary": "8 checks passed (offline; not an overall repair-accuracy score)"
+    },
+    {
+      "surface": "pilot",
+      "case": "negative-observation-preserved",
+      "passed": true,
+      "assertion_summary": "6 checks passed (offline; not an overall repair-accuracy score)"
+    },
+    {
+      "surface": "pilot",
+      "case": "unknown-model-retained-long-context",
+      "passed": true,
+      "assertion_summary": "20 checks passed (offline; not an overall repair-accuracy score)"
+    },
+    {
+      "surface": "pilot",
+      "case": "known-model-retained-long-context",
+      "passed": true,
+      "assertion_summary": "20 checks passed (offline; not an overall repair-accuracy score)"
+    },
+    {
+      "surface": "pilot",
+      "case": "thread-isolation",
+      "passed": true,
+      "assertion_summary": "5 checks passed (offline; not an overall repair-accuracy score)"
+    },
+    {
+      "surface": "pilot",
+      "case": "catalogue-list-no-model-needed",
+      "passed": true,
+      "assertion_summary": "3 checks passed (offline; not an overall repair-accuracy score)"
+    },
+    {
+      "surface": "pilot",
+      "case": "empty-retrieval-invokes-model",
+      "passed": true,
+      "assertion_summary": "3 checks passed (offline; not an overall repair-accuracy score)"
+    },
+    {
+      "surface": "pilot",
+      "case": "warranty-invoice-followup",
+      "passed": true,
+      "assertion_summary": "5 checks passed (offline; not an overall repair-accuracy score)"
+    },
+    {
+      "surface": "pilot",
+      "case": "fault-after-old-purchase",
+      "passed": true,
+      "assertion_summary": "7 checks passed (offline; not an overall repair-accuracy score)"
+    },
+    {
+      "surface": "pilot",
+      "case": "purchase-resume-after-chat",
+      "passed": true,
+      "assertion_summary": "8 checks passed (offline; not an overall repair-accuracy score)"
+    },
+    {
+      "surface": "pilot",
+      "case": "fault-resolved-and-reopened",
+      "passed": true,
+      "assertion_summary": "6 checks passed (offline; not an overall repair-accuracy score)"
+    }
+  ],
+  "gateway_tests": 15,
+  "handoff_ui_component_tests": 5,
+  "counting_note": "The five UI component checks execute through one Python wrapper already included in the unit suite; counts must not be added together.",
+  "logs": [
+    {
+      "id": "offline-suite",
+      "file": "offline-suite.log",
+      "command": ".venv/bin/python tools/validate_dialogue_offline.py",
+      "exit_code": 0,
+      "raw_sha256": "ac2545aa489edfb9fb906bb0b54fe0deac17a9d62c9f14974fcdd5aa65e501da",
+      "published_sha256": "39dcdd1ea6cc5fcd1bda4fbd348a317972b525d719af1c9d77ba74876b80cc54"
+    },
+    {
+      "id": "gateway-suite",
+      "file": "gateway-suite.log",
+      "command": "npm test",
+      "exit_code": 0,
+      "raw_sha256": "bc4598c9fafafa5e4e18170abd894a9a48f6130d81353b86e82d5e3366a942d0",
+      "published_sha256": "71fff0b2411ed503c52c82261e003b58427ec4dee161561a5f11c4dd643ea876"
+    },
+    {
+      "id": "handoff-ui-component",
+      "file": "handoff-ui.log",
+      "command": "node tests/pilot_handoff_ui.cjs",
+      "exit_code": 0,
+      "raw_sha256": "63616c6d26af31428d3333261fe6f897a6c12f9e845a4c3c81c53c157b1107de",
+      "published_sha256": "9fa5de3be388ea3e31765298db6630b7b507d0adb6c7d5491111dd66c3f71876"
+    }
+  ]
+}

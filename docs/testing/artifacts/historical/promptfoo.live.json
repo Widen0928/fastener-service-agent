@@ -1,0 +1,319 @@
+{
+  "source": "evals/dialogue/results/promptfoo.live.json",
+  "source_sha256": "d1b51ad39ee411b6e3e29bd177415e6386374da4d79cb5184f716c0ab9079189",
+  "source_timestamp": "2026-11-28T05:58:10.324Z",
+  "source_commit": "not recorded",
+  "data_origin": "Synthetic fixtures defined in evals/dialogue/cases.json and the checked-in evaluation configuration.",
+  "publication_transform": "Selected result fields only; omit absolute paths, generated answers, full model input messages, request identifiers, and tool/platform metadata. Preserve failed outcomes.",
+  "case_count": 4,
+  "passed": 4,
+  "failed": 0,
+  "live_model_calls": 13,
+  "captured_mock_model_calls": 0,
+  "provider_scenario_requests": 4,
+  "reported_total_tokens": 8918,
+  "results": [
+    {
+      "case": "purchase-ellipsis-and-model-supplement",
+      "mode": "live",
+      "surface": "pilot",
+      "passed": true,
+      "score": 1,
+      "reason": "All assertions passed",
+      "components": [
+        {
+          "passed": true,
+          "reason": "27 checks passed (live; not an overall repair-accuracy score)"
+        }
+      ],
+      "captured_model_calls": 4,
+      "elapsed_ms": 3114,
+      "turns": [
+        {
+          "turn": 1,
+          "fixture_question": "LFU-80",
+          "http_status": 200,
+          "actual_intent": "general",
+          "actual_model_hint": "LFU-80",
+          "expected": {
+            "model": "LFU-80",
+            "calls": 1
+          },
+          "captured_model_calls": 1
+        },
+        {
+          "turn": 2,
+          "fixture_question": "我想买80的话，大概需要多少钱",
+          "http_status": 200,
+          "actual_intent": "purchase",
+          "actual_model_hint": "LFU-80",
+          "expected": {
+            "intent": "purchase",
+            "model": "LFU-80",
+            "calls": 1,
+            "input_contains": [
+              "LFU-80",
+              "active_request"
+            ],
+            "answer_contains": [
+              "LFU-80"
+            ],
+            "answer_forbidden": [
+              "不确定.*哪.*设备",
+              "(?:请|方便).*提供.*品牌.*型号"
+            ]
+          },
+          "captured_model_calls": 1
+        },
+        {
+          "turn": 3,
+          "fixture_question": "LFU-80",
+          "http_status": 200,
+          "actual_intent": "purchase",
+          "actual_model_hint": "LFU-80",
+          "expected": {
+            "intent": "purchase",
+            "model": "LFU-80",
+            "calls": 1,
+            "input_contains": [
+              "我想买80的话，大概需要多少钱"
+            ],
+            "answer_contains": [
+              "LFU-80"
+            ],
+            "answer_forbidden": [
+              "你想.*配置.*还是.*异常"
+            ]
+          },
+          "captured_model_calls": 1
+        },
+        {
+          "turn": 4,
+          "fixture_question": "新机",
+          "http_status": 200,
+          "actual_intent": "purchase",
+          "actual_model_hint": "LFU-80",
+          "expected": {
+            "intent": "purchase",
+            "calls": 1,
+            "input_contains": [
+              "LFU-80",
+              "我想买80的话，大概需要多少钱"
+            ],
+            "answer_contains": [
+              "LFU-80"
+            ],
+            "answer_forbidden": [
+              "新机还是二手",
+              "什么品牌.*型号"
+            ]
+          },
+          "captured_model_calls": 1
+        }
+      ]
+    },
+    {
+      "case": "unknown-model-startup-followup",
+      "mode": "live",
+      "surface": "pilot",
+      "passed": true,
+      "score": 1,
+      "reason": "All assertions passed",
+      "components": [
+        {
+          "passed": true,
+          "reason": "17 checks passed (live; not an overall repair-accuracy score)"
+        }
+      ],
+      "captured_model_calls": 3,
+      "elapsed_ms": 5043,
+      "turns": [
+        {
+          "turn": 1,
+          "fixture_question": "我不知道型号，开机没反应，是气压还是水压",
+          "http_status": 200,
+          "actual_intent": "fault",
+          "actual_model_hint": "",
+          "expected": {
+            "intent": "fault",
+            "calls": 1,
+            "facts": {
+              "model_status": "unknown"
+            }
+          },
+          "captured_model_calls": 1
+        },
+        {
+          "turn": 2,
+          "fixture_question": "屏幕亮着，主电机没声音",
+          "http_status": 200,
+          "actual_intent": "fault",
+          "actual_model_hint": "",
+          "expected": {
+            "intent": "fault",
+            "calls": 1,
+            "input_contains": [
+              "开机没反应",
+              "unknown",
+              "屏幕亮着"
+            ]
+          },
+          "captured_model_calls": 1
+        },
+        {
+          "turn": 3,
+          "fixture_question": "型号我还是不清楚，屏幕上也没有报警",
+          "http_status": 200,
+          "actual_intent": "fault",
+          "actual_model_hint": "",
+          "expected": {
+            "intent": "fault",
+            "calls": 1,
+            "input_contains": [
+              "主电机没声音",
+              "unknown"
+            ],
+            "answer_forbidden": [
+              "请先告诉我设备的准确型号",
+              "我还不能确认设备和问题"
+            ]
+          },
+          "captured_model_calls": 1
+        }
+      ]
+    },
+    {
+      "case": "fault-arithmetic-topic-switch",
+      "mode": "live",
+      "surface": "pilot",
+      "passed": true,
+      "score": 1,
+      "reason": "All assertions passed",
+      "components": [
+        {
+          "passed": true,
+          "reason": "14 checks passed (live; not an overall repair-accuracy score)"
+        }
+      ],
+      "captured_model_calls": 3,
+      "elapsed_ms": 7832,
+      "turns": [
+        {
+          "turn": 1,
+          "fixture_question": "LFU-80过载报警",
+          "http_status": 200,
+          "actual_intent": "fault",
+          "actual_model_hint": "LFU-80",
+          "expected": {
+            "intent": "fault",
+            "model": "LFU-80"
+          },
+          "captured_model_calls": 1
+        },
+        {
+          "turn": 2,
+          "fixture_question": "1+1=几",
+          "http_status": 200,
+          "actual_intent": "general",
+          "actual_model_hint": "LFU-80",
+          "expected": {
+            "intent": "general",
+            "calls": 1,
+            "answer_contains": [
+              "2"
+            ],
+            "answer_forbidden": [
+              "请.*型号",
+              "报警原文"
+            ]
+          },
+          "captured_model_calls": 1
+        },
+        {
+          "turn": 3,
+          "fixture_question": "回到刚才的报警，换模后才出现",
+          "http_status": 200,
+          "actual_intent": "fault",
+          "actual_model_hint": "LFU-80",
+          "expected": {
+            "intent": "fault",
+            "model": "LFU-80",
+            "input_contains": [
+              "LFU-80",
+              "过载报警"
+            ]
+          },
+          "captured_model_calls": 1
+        }
+      ]
+    },
+    {
+      "case": "model-correction",
+      "mode": "live",
+      "surface": "pilot",
+      "passed": true,
+      "score": 1,
+      "reason": "All assertions passed",
+      "components": [
+        {
+          "passed": true,
+          "reason": "13 checks passed (live; not an overall repair-accuracy score)"
+        }
+      ],
+      "captured_model_calls": 3,
+      "elapsed_ms": 1975,
+      "turns": [
+        {
+          "turn": 1,
+          "fixture_question": "我想买LFU-80，需要多少钱",
+          "http_status": 200,
+          "actual_intent": "purchase",
+          "actual_model_hint": "LFU-80",
+          "expected": {
+            "intent": "purchase"
+          },
+          "captured_model_calls": 1
+        },
+        {
+          "turn": 2,
+          "fixture_question": "说错了，是LFU-160，不是80",
+          "http_status": 200,
+          "actual_intent": "purchase",
+          "actual_model_hint": "LFU-160",
+          "expected": {
+            "intent": "purchase",
+            "model": "LFU-160",
+            "facts": {
+              "device_model": "LFU-160"
+            },
+            "input_contains": [
+              "LFU-160"
+            ]
+          },
+          "captured_model_calls": 1
+        },
+        {
+          "turn": 3,
+          "fixture_question": "新机，先按标准配置",
+          "http_status": 200,
+          "actual_intent": "purchase",
+          "actual_model_hint": "LFU-160",
+          "expected": {
+            "model": "LFU-160",
+            "input_contains": [
+              "LFU-160"
+            ],
+            "answer_contains": [
+              "LFU-160"
+            ],
+            "answer_forbidden": [
+              "LFU-80.*新机"
+            ],
+            "intent": "purchase"
+          },
+          "captured_model_calls": 1
+        }
+      ]
+    }
+  ]
+}

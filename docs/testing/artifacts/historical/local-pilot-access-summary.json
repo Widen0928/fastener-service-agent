@@ -1,0 +1,15 @@
+{
+  "source": "runtime/pilot.log (private original retained)",
+  "source_sha256": "3183ab76d7a54ab1be3723b28b604433bcdfc355f2a67e208f9e4c9a46c1ab2e",
+  "record_type": "Historical local pilot process log aggregation",
+  "total_lines": 460,
+  "http_status_counts": {
+    "200": 304,
+    "401": 15,
+    "403": 1,
+    "404": 9,
+    "429": 3
+  },
+  "privacy": "No client IPs, URLs, owner/thread/run identifiers, request bodies, cookies, or timestamps per visitor are published.",
+  "limits": "Status counts reflect this saved process log only; they are not cloud observability error rate, availability, active users, or model accuracy."
+}

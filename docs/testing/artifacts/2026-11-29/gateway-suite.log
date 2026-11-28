@@ -1,0 +1,33 @@
+Captured: 2026-11-29T03:46:32.219383+08:00
+Source commit: 37878a2453c4adfad53171309c34b4f503b124c5
+Command: npm test
+Exit code: 0
+Local filesystem prefixes normalized; output otherwise retained.
+
+
+> fastener-mobile-gateway@1.0.0 test
+> node --test gateway.test.mjs server.test.mjs
+
+✔ existing UI and assets use a fixed upstream and no-store (10.917417ms)
+✔ only the visitor cookie reaches the backend; platform credentials are excluded (1.164708ms)
+✔ different visitors never share a gateway identity (0.619667ms)
+✔ only the app cookie is returned and it remains host-only with security flags (0.30875ms)
+✔ logout cookie with Expires comma is preserved (0.210958ms)
+✔ cross-origin writes fail before fetch, including null and malformed origins (0.324166ms)
+✔ admin paths, arbitrary targets, encoded slashes and wrong methods stay unavailable (0.281958ms)
+✔ declared and actual oversized bodies are stopped before forwarding (0.689875ms)
+✔ multipart bytes, boundary and exact body length are preserved (0.17375ms)
+✔ redirects are not followed and do not expose location or cookies (0.11675ms)
+✔ network exceptions never echo their messages (0.099166ms)
+✔ history query stays attached to the requesting visitor; malformed cookies are omitted (0.231875ms)
+✔ HTTP adapter uses provider origin and preserves the streamed POST bytes (16.875958ms)
+✔ HTTP adapter returns a generic failure without leaking handler errors (4.107208ms)
+✔ an absolute request target cannot replace the configured public origin (1.812375ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 75.754666

@@ -1,0 +1,139 @@
+{
+  "schema_version": 1,
+  "publication_date": "2026-11-29",
+  "current_code_reference": "37878a2453c4adfad53171309c34b4f503b124c5",
+  "historical_sources": [
+    {
+      "source": "evaluation_report.json",
+      "sha256": "aaa9e31adb0ae71eae31cb9b4a62bacb984fe78de6ec49c76e51a16590714cec",
+      "bytes": 4031,
+      "record_type": "historical_synthetic_or_development_evidence",
+      "scope": "合成故障码与无答案冒烟评测；非独立真实业务测试，不评估 LLM 回答质量",
+      "embedded_run_timestamp": null,
+      "run_commit": "not recorded"
+    },
+    {
+      "source": "knowledge_eval_report.json",
+      "sha256": "3ace79e79ea98bf0c2626407d8b32070ce31522ca718621a070107b3bb61b63e",
+      "bytes": 39957,
+      "record_type": "historical_synthetic_or_development_evidence",
+      "scope": "由知识条目派生的开发练习集，非独立留出测试；只测检索不测诊断或 LLM",
+      "embedded_run_timestamp": null,
+      "run_commit": "not recorded"
+    },
+    {
+      "source": "research_validation.json",
+      "sha256": "cc4c6bd0f0972e6af45fc56cf6142268132052feb0aa473c0df566490a4b1c9c",
+      "bytes": 1761,
+      "record_type": "historical_synthetic_or_development_evidence",
+      "scope": "8个项目编写问题的top5检索检查；不是独立评测或维修正确率",
+      "embedded_run_timestamp": null,
+      "run_commit": "not recorded"
+    },
+    {
+      "source": "retrieval_performance.json",
+      "sha256": "3a60816ffbf40244cb6fb13dcc45dc3b093d3c9e7787bea18107acd4b3e091d1",
+      "bytes": 305,
+      "record_type": "historical_synthetic_or_development_evidence",
+      "scope": "30 development queries on this Mac; process-local index cache only; not concurrent production latency.",
+      "embedded_run_timestamp": null,
+      "run_commit": "not recorded"
+    },
+    {
+      "source": "local_model_validation.json",
+      "sha256": "dd1c39b46960f1cdd7ca3b33830966e3a1e502657b306d84bd886f0bdb66517a",
+      "bytes": 1916,
+      "record_type": "historical_synthetic_or_development_evidence",
+      "scope": "Three smoke tests, not a model quality benchmark or physical repair validation.",
+      "embedded_run_timestamp": null,
+      "run_commit": "not recorded"
+    },
+    {
+      "source": "answer_quality_validation.json",
+      "sha256": "4d3050cb0f8ce82c599646fa2f16ce8df29c6978dc8d84386748a04e701d30ce",
+      "bytes": 4783,
+      "record_type": "historical_synthetic_or_development_evidence",
+      "scope": "Four synthetic regression cases based on observed problem patterns; human review still required, not a repair accuracy score.",
+      "embedded_run_timestamp": null,
+      "run_commit": "not recorded"
+    },
+    {
+      "source": "deepseek_validation.json",
+      "sha256": "cc48f7697b033ee1292ff68ba38800ed037eab91c74df7586c297dc726147d3d",
+      "bytes": 4063,
+      "record_type": "historical_synthetic_or_development_evidence",
+      "scope": "Three synthetic regression examples; not repair accuracy validation.",
+      "embedded_run_timestamp": null,
+      "run_commit": "not recorded"
+    },
+    {
+      "source": "deepseek_interaction_validation.json",
+      "sha256": "a8210b07803ce48df4b7f6424e3296c182eb7e9b771e96b908e168baba65d30f",
+      "bytes": 6677,
+      "record_type": "historical_synthetic_or_development_evidence",
+      "scope": "Synthetic multi-turn and source regression checks, not physical repair validation",
+      "embedded_run_timestamp": null,
+      "run_commit": "not recorded"
+    },
+    {
+      "source": "deepseek_live_validation.json",
+      "sha256": "bf4606bb3b6a9c7954b0db873a014f25d78ebf87e70a1285a420f9fa465d3f89",
+      "bytes": 3583,
+      "record_type": "historical_synthetic_or_development_evidence",
+      "scope": "Synthetic HTTPS pilot integration tests; actual official DeepSeek calls; not customer repair validation",
+      "embedded_run_timestamp": null,
+      "run_commit": "not recorded"
+    },
+    {
+      "source": "vision_validation.json",
+      "sha256": "c9d5c120ec0b2abe44b258e8be2b10c66ecf161efaf6e2264f42455161a4dd4b",
+      "bytes": 544,
+      "record_type": "historical_synthetic_or_development_evidence",
+      "scope": "Synthetic English nameplate test, not real equipment or repair validation",
+      "embedded_run_timestamp": null,
+      "run_commit": "not recorded"
+    },
+    {
+      "source": "pilot_validation.json",
+      "sha256": "fc1df69a4a7165c2dba6cb6c2e76db6697f66d0898e518674d53c317f5300bd1",
+      "bytes": 1290,
+      "record_type": "historical_synthetic_or_development_evidence",
+      "scope": "Synthetic HTTPS end-to-end integration test from this Mac, NOT a real customer or mobile carrier test.",
+      "embedded_run_timestamp": "2026-11-27T06:41:55.152228+00:00",
+      "run_commit": "not recorded"
+    },
+    {
+      "source": "evals/dialogue/results/baseline.offline.json",
+      "source_sha256": "5047c143f053c7b74c93009b342ec3572dc58ae13a5b6acf52527c8506c13518",
+      "published_copy": "docs/testing/artifacts/historical/baseline.offline.json",
+      "published_sha256": "a1dbd9fc1f5be2494d9a5057448586b120d9ec304122dc5c3200c2d3890d0427",
+      "record_type": "normalized_historical_dialogue_results",
+      "run_commit": "not recorded"
+    },
+    {
+      "source": "evals/dialogue/results/promptfoo.offline.json",
+      "source_sha256": "debfce28dcf22c2cdc48bfde23b3d9fdc7adfde04058080a8512ce6a2936e1f4",
+      "published_copy": "docs/testing/artifacts/historical/promptfoo.offline.json",
+      "published_sha256": "df6f582af36e7e1a8d4b5a402cf02f21d54c11c15cc60aa8afd2fced8203802b",
+      "record_type": "normalized_historical_dialogue_results",
+      "run_commit": "not recorded"
+    },
+    {
+      "source": "evals/dialogue/results/promptfoo.live.json",
+      "source_sha256": "d1b51ad39ee411b6e3e29bd177415e6386374da4d79cb5184f716c0ab9079189",
+      "published_copy": "docs/testing/artifacts/historical/promptfoo.live.json",
+      "published_sha256": "20bcc3f75e9d49a4c5e17b9450f7c9ba44c8867ca0c375dbd79c17925f5156d2",
+      "record_type": "normalized_historical_dialogue_results",
+      "run_commit": "not recorded"
+    }
+  ],
+  "exclusions": [
+    ".env and all deployment secrets",
+    "runtime/test-access.txt",
+    "runtime/history-migration/recovery-*.json",
+    "raw customer or pilot request logs",
+    "raw databases and conversation archives",
+    "resumes and personal documents"
+  ],
+  "redaction_policy": "Whitelisted evidence fields and normalized console logs; raw files remain unchanged locally. No new live-model evaluation was run for this publication."
+}

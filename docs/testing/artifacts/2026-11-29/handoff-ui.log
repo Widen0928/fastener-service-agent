@@ -1,0 +1,14 @@
+Component replay; included in Python suite, not an additional independent test count.
+✔ historical replies retain a manual contact button without reopening popups (8.996375ms)
+✔ a fresh unsupported reply automatically opens exactly one popup in the same chat (1.192ms)
+✔ close buttons and native close restore the original input, and copying is explicit (0.774875ms)
+✔ clipboard denial leaves a readable manual-copy summary and sends nothing (0.44175ms)
+✔ handoff content is rendered as text, and ordinary replies never open a popup (0.501125ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 13.645625
