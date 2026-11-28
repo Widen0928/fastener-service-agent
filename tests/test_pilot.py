@@ -134,3 +134,20 @@ class PilotTests(unittest.TestCase):
                 self.assertNotEqual(self.client.cookies.get(pilot.COOKIE),other.cookies.get(pilot.COOKIE))
                 self.assertEqual(self.client.get('/api/threads').json(),[])
                 self.assertEqual(other.get('/api/threads').json(),[])
+
+    def test_trial_deadline_and_password_upgrade_preserve_owner(self):
+        with patch.dict(os.environ,{'PILOT_TRIAL_ACCESS':'1','PILOT_PUBLIC_ACCESS':'0'}):
+            response=self.client.get('/api/me')
+            self.assertEqual(response.json()['trial_remaining'],180)
+            token=self.client.cookies.get(pilot.COOKIE)
+            with self.store.connect() as c:
+                owner=c.execute('SELECT owner FROM pilot_sessions WHERE token_hash=?',(pilot.digest(token),)).fetchone()['owner']
+                c.execute('UPDATE pilot_trials SET deadline=0 WHERE token_hash=?',(pilot.digest(token),))
+            self.assertEqual(self.client.get('/api/me').status_code,401)
+            self.assertEqual(self.client.get('/api/threads').status_code,401)
+            self.assertEqual(self.client.post('/api/login',json={'code':'wrong'}).status_code,401)
+            self.assertEqual(self.login().status_code,200)
+            self.assertIsNone(self.client.get('/api/me').json()['trial_remaining'])
+            with self.store.connect() as c:
+                new=c.execute('SELECT owner FROM pilot_sessions WHERE token_hash=?',(pilot.digest(self.client.cookies.get(pilot.COOKIE)),)).fetchone()['owner']
+            self.assertEqual(new,owner)

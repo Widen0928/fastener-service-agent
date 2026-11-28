@@ -32,6 +32,7 @@ def prepare():
     with admin.store.connect() as c:
         c.executescript('''
         CREATE TABLE IF NOT EXISTS pilot_sessions(token_hash TEXT PRIMARY KEY, owner TEXT, expires REAL);
+        CREATE TABLE IF NOT EXISTS pilot_trials(token_hash TEXT PRIMARY KEY, deadline REAL);
         CREATE TABLE IF NOT EXISTS pilot_runs(run_id TEXT PRIMARY KEY, owner TEXT, created TEXT);
         CREATE TABLE IF NOT EXISTS pilot_images(id TEXT PRIMARY KEY, owner TEXT, observation TEXT, created TEXT DEFAULT CURRENT_TIMESTAMP);
         ''')
@@ -53,6 +54,10 @@ def identity(request):
                         (digest(token), time.time())).fetchone()
     if not row:
         raise HTTPException(401, '测试登录已过期，请重新输入口令')
+    with admin.store.connect() as c:
+        trial=c.execute('SELECT deadline FROM pilot_trials WHERE token_hash=?',(digest(token),)).fetchone()
+    if trial and time.time()>=trial['deadline']:
+        raise HTTPException(401,'3分钟体验已结束，请输入口令继续')
     return row['owner']
 
 
@@ -90,6 +95,17 @@ async def guard(request, call_next):
         limit=6*1024*1024 if request.url.path=='/api/images/analyze' else 16384
         if length > limit:
             return JSONResponse({'detail': '请求过大'}, status_code=413)
+    if os.getenv('PILOT_TRIAL_ACCESS','0')=='1' and request.url.path=='/api/me' and not request.cookies.get(COOKIE):
+        rate('trial-global',20)
+        token,owner=secrets.token_urlsafe(32),secrets.token_hex(16)
+        deadline=time.time()+180
+        prepare()
+        with admin.store.connect() as c:
+            c.execute('INSERT INTO pilot_sessions VALUES (?,?,?)',(digest(token),owner,time.time()+8*3600))
+            c.execute('INSERT INTO pilot_trials VALUES (?,?)',(digest(token),deadline))
+        response=JSONResponse({'authenticated':True,'trial_remaining':180})
+        response.set_cookie(COOKIE,token,httponly=True,secure=request.url.hostname not in ['127.0.0.1','localhost','::1'],samesite='strict',max_age=8*3600,path='/')
+        return response
     if os.getenv('PILOT_PUBLIC_ACCESS','0')=='1' and request.url.path=='/api/me':
         try:
             identity(request)
@@ -135,6 +151,9 @@ def login(data: Login, request: Request):
     token, owner = secrets.token_urlsafe(32), secrets.token_hex(16)
     prepare()
     with admin.store.connect() as c:
+        old=c.execute('SELECT owner FROM pilot_sessions WHERE token_hash=? AND expires>?',(digest(request.cookies.get(COOKIE,'')),time.time())).fetchone()
+        if old:owner=old['owner']
+    with admin.store.connect() as c:
         c.execute('DELETE FROM pilot_sessions WHERE expires<=?', (time.time(),))
         if c.execute('SELECT COUNT(*) FROM pilot_sessions').fetchone()[0] >= 200:
             raise HTTPException(429, '测试会话已满，请联系测试负责人')
@@ -160,7 +179,9 @@ def me(request: Request):
     identity(request)
     from model_config import config
     c=config()
-    return {'authenticated': True,'provider':c['provider'],'model':c['model']}
+    with admin.store.connect() as db:
+        trial=db.execute('SELECT deadline FROM pilot_trials WHERE token_hash=?',(digest(request.cookies.get(COOKIE,'')),)).fetchone()
+    return {'authenticated': True,'provider':c['provider'],'model':c['model'],'trial_remaining':max(0,trial['deadline']-time.time()) if trial else None}
 
 
 @app.get('/api/catalog')

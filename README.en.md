@@ -2,6 +2,18 @@
 
 [简体中文](README.md) | English
 
+## Live demo and current status November 28 2026
+
+[Open the customer demo](https://doe-stars-again-panels.trycloudflare.com). New visitors receive a three-minute trial without a code. A countdown is displayed, and visitors may enter the access code early. After expiry, a code supplied by the author is required to continue. The code is not published in this repository. Model calls are billed to the author's DeepSeek account.
+
+This is a temporary Cloudflare tunnel to a Mac, not permanent cloud hosting. The Mac must remain online and awake; restarting the tunnel changes the URL. An unavailable link does not prevent running the source locally.
+
+The current customer interface focuses on Laifu presses: TF-IDF retrieval, source citations, DeepSeek generation, persistent dialogue state, device-switch isolation, purchase follow-ups, resolution/reopening feedback and human-contact guidance. User observations are not manufacturer-confirmed facts. There is no live web search; 17 official service articles remain title/link indexes only. Earlier update notes below may describe historical behavior; this section takes precedence.
+
+Offline validation: 100 unit tests and 32 multi-turn scenarios across both interfaces pass. These checks validate routing, state and mocked model inputs, not repair accuracy. Run `.venv/bin/python tools/validate_dialogue_offline.py` to repeat validation in an isolated copy with external networking blocked.
+
+Set `PILOT_TRIAL_ACCESS=1` and `PILOT_PUBLIC_ACCESS=0` for the timed trial; set both to zero to require a code immediately. Keep `TEST_ACCESS_CODE` in the local `.env` only. The server persists deadlines, so refreshing does not reset the timer. Unlocking retains the visitor's history. Clearing cookies or switching browsers can start another trial, so this is not a strict spending cap. The configured contact number is an explicitly non-dialable demonstration placeholder.
+
 An educational RAG and tool-calling project for cold heading, flat-die thread rolling, nut tapping, CNC lathes and presses. Built with Python, FastAPI, SQLite and scikit-learn. The application is independently implemented; upstream patterns and licenses are documented in [GITHUB_REFERENCE.md](GITHUB_REFERENCE.md).
 
 ## Features
