@@ -44,14 +44,11 @@ class PostgresContractTests(unittest.TestCase):
     def setUpClass(cls):
         import psycopg
         from psycopg import sql
-        from psycopg.conninfo import make_conninfo
         cls.schema = 'fastener_test_' + uuid.uuid4().hex
         cls.base_url = os.environ['TEST_POSTGRES_URL']
         with psycopg.connect(cls.base_url, autocommit=True) as c:
             c.execute(sql.SQL('CREATE SCHEMA {}').format(sql.Identifier(cls.schema)))
-        cls.url = make_conninfo(cls.base_url, options='-c search_path=' + cls.schema)
-        # make_conninfo emits key/value syntax; derive a URL by passing options as
-        # an encoded query parameter, as Store intentionally accepts URLs only.
+        # libpq URLs require percent-encoded spaces, not query-form plus signs.
         from urllib.parse import urlsplit, urlunsplit, parse_qsl, urlencode, quote
         url = urlsplit(cls.base_url)
         query = dict(parse_qsl(url.query));query['options'] = '-c search_path=' + cls.schema
@@ -98,7 +95,8 @@ class PostgresContractTests(unittest.TestCase):
             c.execute('INSERT OR REPLACE INTO diagnostics VALUES (?,?)', ('test', 'first'))
             c.execute('INSERT OR REPLACE INTO diagnostics VALUES (?,?)', ('test', 'second'))
             self.assertEqual(c.execute('SELECT state FROM diagnostics WHERE id=?', ('test',)).fetchone()['state'], 'second')
-            c.execute("SELECT '?' AS question, ? AS value, '50%' AS percent", ('bound?',))
+            row = c.execute("SELECT '?' AS question, ? AS value, '50%' AS percent", ('bound?',)).fetchone()
+            self.assertEqual(dict(row), {'question': '?', 'value': 'bound?', 'percent': '50%'})
             self.assertIn('name', dict(c.execute('PRAGMA table_info(timestamp_test)').fetchone()))
             self.assertTrue(c.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='timestamp_test'").fetchone())
         with self.assertRaises(ValueError):

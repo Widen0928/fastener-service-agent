@@ -2,17 +2,17 @@
 
 [简体中文](README.md) | English
 
-## Live demo and current status November 28 2026
+## Live demo and current status November 29 2026
 
-[Open the customer demo](https://carroll-border-fell-fourth.trycloudflare.com). New visitors receive a three-minute trial without a code. A countdown is displayed, and visitors may enter the access code early. After expiry, a code supplied by the author is required to continue. The code is not published in this repository. Model calls are billed to the author's DeepSeek account.
+[Open the customer demo](https://fastener-service-agent.vercel.app). New visitors receive a three-minute trial without a code. A countdown is displayed, and visitors may enter the code early. After expiry, a code supplied privately by the author is required to continue. The code is not published in this repository. Real answers and image recognition use the author's DeepSeek account and may incur API charges.
 
-This is a temporary Cloudflare tunnel to a Mac, not permanent cloud hosting. The Mac must remain online and awake; restarting the tunnel changes the URL. An unavailable link does not prevent running the source locally.
+The demo is hosted on **Vercel Hobby with Neon Free PostgreSQL**; the author's Mac does not need to remain online. New cloud conversations, feedback, visitor sessions and trial deadlines are persisted in PostgreSQL. Existing Mac SQLite data and local runtime records remain intact and are not automatically uploaded or migrated. Free resources remain subject to provider quotas and terms; they are not a promise of unlimited or permanent availability. Releases currently use the Vercel CLI; automatic deployments on GitHub pushes are not yet configured.
 
-The current customer interface focuses on Laifu presses: TF-IDF retrieval, source citations, DeepSeek generation, persistent dialogue state, device-switch isolation, purchase follow-ups, resolution/reopening feedback and human-contact guidance. User observations are not manufacturer-confirmed facts. There is no live web search; 17 official service articles remain title/link indexes only. Earlier update notes below may describe historical behavior; this section takes precedence.
+The current customer interface focuses on Laifu presses: TF-IDF retrieval, source citations, DeepSeek generation, persistent dialogue state, device-switch isolation, purchase follow-ups, resolution/reopening feedback and human-contact guidance. User observations are not manufacturer-confirmed facts. There is no live web search; 17 official service articles remain title/link indexes only. Earlier update notes below may describe local or temporary-tunnel operation; this section takes precedence.
 
-Offline validation: 100 unit tests and 32 multi-turn scenarios across both interfaces pass. These checks validate routing, state and mocked model inputs, not repair accuracy. Run `.venv/bin/python tools/validate_dialogue_offline.py` to repeat validation in an isolated copy with external networking blocked.
+Validation: the offline suite ran 117 tests, with four PostgreSQL integration tests skipped because no database connection was supplied; the remaining tests passed. A separate run against real PostgreSQL passed all four integration tests, and 32 multi-turn offline scenarios across both interfaces passed. A further 49 checks against the live deployment passed, covering pages and security headers, administrator-route isolation, trial expiry and code unlocking, visitor isolation, and PostgreSQL persistence of history and feedback, with zero model calls. These checks validate behavior, persistence and mocked model inputs, not real inference quality or repair accuracy. No real-model inference quality acceptance was performed for this deployment. Run `.venv/bin/python tools/validate_dialogue_offline.py` to repeat isolated validation with external networking blocked.
 
-Set `PILOT_TRIAL_ACCESS=1` and `PILOT_PUBLIC_ACCESS=0` for the timed trial; set both to zero to require a code immediately. Keep `TEST_ACCESS_CODE` in the local `.env` only. The server persists deadlines, so refreshing does not reset the timer. Unlocking retains the visitor's history. Clearing cookies or switching browsers can start another trial, so this is not a strict spending cap. The configured contact number is an explicitly non-dialable demonstration placeholder.
+Cloud defaults allow 100 consultation requests and 20 image-recognition requests per UTC calendar day, with per-visitor limits and a database-coordinated model-request slot. Cloud images are limited to 3 MB. These are request-count limits, not hard token or monetary caps. Set `PILOT_TRIAL_ACCESS=1` and `PILOT_PUBLIC_ACCESS=0` for the trial. Refreshing does not reset its deadline; unlocking preserves the current visitor's history. Clearing cookies or changing browsers can start a new trial. The public app does not expose administrator routes, document imports, original PDFs or administrative exports. The contact number is an explicitly non-dialable placeholder. See [VERCEL_DEPLOYMENT.md](VERCEL_DEPLOYMENT.md) for deployment configuration and limits.
 
 An educational RAG and tool-calling project for cold heading, flat-die thread rolling, nut tapping, CNC lathes and presses. Built with Python, FastAPI, SQLite and scikit-learn. The application is independently implemented; upstream patterns and licenses are documented in [GITHUB_REFERENCE.md](GITHUB_REFERENCE.md).
 
@@ -33,7 +33,7 @@ The supplied Laifu catalogue has 29 scanned pages, 51,149 OCR characters and 14 
 
 ## Quick start
 
-Python 3.11+ is recommended; the development environment uses Python 3.14 on macOS.
+Use Python 3.12 for Vercel, as pinned in `.python-version` and `pyproject.toml`. The existing macOS development environment uses Python 3.14 with `requirements.txt`; other local Python versions must satisfy the selected dependency versions and should be verified separately.
 
 ```bash
 python3 -m venv .venv
