@@ -39,3 +39,12 @@ class ConsultationTests(unittest.TestCase):
                 result=Engine(store).ask('黄油是什么','PRESS',mode='rag')
             call.assert_called_once();self.assertIn('润滑脂',result['answer'])
             self.assertEqual(result['citations'][0]['knowledge_kind'],'official_article_index_only')
+
+    def test_insufficient_fault_offers_configured_human_contact(self):
+        from consultation import offer_handoff
+        with patch.dict(os.environ,{'SERVICE_PHONE':'test-contact'}):
+            result=offer_handoff({'answer':'需要核对','trace':[]},{'intent':'fault'},True)
+        self.assertIn('test-contact',result['answer'])
+        self.assertIn('未自动接通',result['answer'])
+        result=offer_handoff({'answer':'你好'},{'intent':'general'},True)
+        self.assertEqual(result['answer'],'你好')

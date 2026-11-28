@@ -44,6 +44,10 @@ def _plan(question, history):
 
 
 def suggestions(dialogue, evidence):
+    if dialogue.get('facts',{}).get('request_status')=='resolved':
+        return [{'label':'问题再次出现','question':'刚才的问题又出现了。','action':'send'},{'label':'咨询其他问题','question':'我还有一个问题：','action':'fill'}]
+    if dialogue['intent']=='purchase' and dialogue.get('facts',{}).get('purchase_condition'):
+        return [{'label':'补充购机需求','question':'购机需求补充：','action':'fill'},{'label':'联系商家报价','question':'请转人工，联系商家报价。','action':'send'}]
     if dialogue['intent']=='purchase':return [{'label':'买新机','question':'我想买新机。','action':'send'},{'label':'了解二手机','question':'我想了解二手机。','action':'send'}]
     if dialogue['intent']=='general':return [{'label':'咨询设备问题','question':'设备出现的问题是：','action':'fill'}]
     if dialogue['intent']=='out_of_scope':return [{'label':'查询徕富冲床系列','question':'徕富有哪些冲床系列？','action':'send'}]
@@ -75,8 +79,10 @@ def plan(question,history):
             d.update(intent=topic,resolved_model='LAIFU-CATALOG' if topic=='catalogue' else 'PRESS')
     if any(w in question for w in ['已经解决','问题解决了','故障排除了','修好了']):
         facts['request_status']='resolved'
-    elif d['intent']=='fault' and any(w in question for w in ['还没解决','仍未解决','还是不行','又出现','报警','漏油','不启动']):
+        d.update(intent='general',resolved_model='PRESS')
+    elif (d['intent']=='fault' or facts.get('topic')=='fault') and any(w in question for w in ['还没解决','仍未解决','还是不行','又出现','报警','漏油','不启动']):
         facts['request_status']='open'
+        d.update(intent='fault',resolved_model='PRESS')
 
     if d.get('device_hint') and not unknown:
         facts['model_status']='provided';facts['device_model']=d['device_hint']

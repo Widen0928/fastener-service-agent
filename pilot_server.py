@@ -256,6 +256,8 @@ def ask(data: Ask, request: Request):
                 result['trace'].append({'step':'automatic_general_advice','provider':'deepseek','model':model_config['model']})
                 level='model_general'
 
+        from consultation import offer_handoff
+        offer_handoff(result,dialogue,level in ['none','index_only','model_general'])
         result.update({'dialogue':dialogue,'evidence_level':level,'suggestions':suggestions(dialogue,level),
                        'elapsed_ms':round((time.perf_counter()-started)*1000),'history_turns':len(history),'run_id':uuid.uuid4().hex,
                        'confirmed_image_context':image_note})

@@ -2,7 +2,7 @@
 import os
 
 def handoff(question):
-    if not any(w in question for w in ['保修','质保','报修','人工客服','转人工']):return None
+    if not any(w in question for w in ['保修','质保','报修','人工客服','转人工','找人工','联系商家','售后电话','商家电话']):return None
     phone=os.getenv('SERVICE_PHONE','').strip()
     contact=('请拨打人工售后电话：'+phone+'。') if phone else '请联系购机合同上的销售或厂家售后联系人；当前尚未配置经核实的人工客服电话。'
     return ('可以帮你整理人工售后需要的信息。建议准备：\n\n'
@@ -47,3 +47,15 @@ def general_chat(question,history,dialogue=None):
     if not answer:raise ValueError('模型未返回回答，请重试')
     return {'answer':answer,'citations':[],'proposal':None,'mode':'conversation',
             'trace':[{'step':'direct_model_conversation','provider':c['provider'],'model':c['model']} ]}
+
+
+def offer_handoff(result, dialogue, insufficient=False):
+    """Offer a configured human contact without claiming a transfer occurred."""
+    if dialogue.get('intent') != 'fault':
+        return result
+    unsupported = insufficient or any(t.get('step') == 'no_evidence_consultation' for t in result.get('trace', []))
+    if unsupported:
+        phone = os.getenv('SERVICE_PHONE', '').strip()
+        contact = ('可拨打商家人工售后电话：' + phone + '。') if phone else '请联系购机合同上的商家或厂家售后联系人。'
+        result['answer'] += '\n\n当前资料不足以确认具体故障。' + contact + '建议提供型号、报警原文和已检查内容；当前未自动接通人工或安排维修。'
+    return result

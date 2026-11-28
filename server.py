@@ -265,6 +265,8 @@ def consult(data:Consultation):
         effective=data.question+('；客户提供型号：'+dialogue['device_hint'] if dialogue.get('device_hint') else '')
         try:result=Engine(store).ask(effective,dialogue['resolved_model'],mode='rag',history=history)
         except Exception:raise HTTPException(502,'模型咨询暂时失败，请重试或提交维修反馈。')
+    from consultation import offer_handoff
+    offer_handoff(result,dialogue)
     result.update(dialogue=dialogue,run_id=uuid.uuid4().hex)
     prepare_reviews()
     with store.connect() as c:c.execute('INSERT INTO query_runs VALUES (?,?,?,?)',(result['run_id'],data.question,scope,json.dumps(result,ensure_ascii=False)))

@@ -128,3 +128,16 @@ class ConversationTests(unittest.TestCase):
             d=plan(question,history)
             self.assertEqual(d['facts']['request_status'],status)
             history.append({'question':question,'result':{'dialogue':d}})
+
+    def test_resolved_acknowledgement_avoids_diagnostic_retrieval(self):
+        old=plan('LFU-80漏油',[])
+        d=plan('问题解决了',[{'question':'LFU-80漏油','result':{'dialogue':old}}])
+        self.assertEqual(d['intent'],'general')
+        self.assertEqual(d['facts']['request_status'],'resolved')
+
+    def test_purchase_shortcuts_do_not_repeat_known_condition(self):
+        from pilot_dialogue import suggestions
+        d=plan('LFU-80想买新机多少钱',[])
+        labels=[s['label'] for s in suggestions(d,'none')]
+        self.assertNotIn('买新机',labels)
+        self.assertIn('联系商家报价',labels)
