@@ -1,0 +1,1200 @@
+{
+  "roots": [
+    "/Users/houjiakuan/Documents/Codex/2026-11-26/wo-x"
+  ],
+  "files": [
+    {
+      "path": "sources/0/work/complete_project.py",
+      "bytes": 21121,
+      "sha256": "17751cc39f89ebb0584c926ea93a1a0d1901211a5f85d28769e1c3687248d485"
+    },
+    {
+      "path": "sources/0/work/industrial_docs.py",
+      "bytes": 7641,
+      "sha256": "83c510be1445e2d6ee97b7bbec03c28299a92c5dea08107d06d75d8cbbb55875"
+    },
+    {
+      "path": "sources/0/work/helppilot-graph.txt",
+      "bytes": 24222,
+      "sha256": "ad17b527c85b1f530983b57be4f17bd6f7ba8748e010199bf4e34b0031b7b2c0"
+    },
+    {
+      "path": "sources/0/work/upstream-readme.json",
+      "bytes": 9681,
+      "sha256": "8f2e86947127e186f55c6de92ed86e35d22eba82123e4598273cd3d94906e480"
+    },
+    {
+      "path": "sources/0/work/workflow_ui.py",
+      "bytes": 5685,
+      "sha256": "04b6be437941a27749d645dfa3e51bfb8ea2d6a484ce6688581484208293a368"
+    },
+    {
+      "path": "sources/0/work/finish_project.py",
+      "bytes": 13951,
+      "sha256": "4ddc605f1546332e9ada6d5c7036668cb919566da0f4032dd39e1281b51c7ff5"
+    },
+    {
+      "path": "sources/0/work/improve_testing.py",
+      "bytes": 6417,
+      "sha256": "0fa4433ec417e9090d6603dc58c3c29b51fc14b78c19c2095005f0558cefd077"
+    },
+    {
+      "path": "sources/0/work/helppilot.json",
+      "bytes": 5749,
+      "sha256": "002c0f486e28092f4ab434370c77f48270931beae4459cda633caa855ec3e5da"
+    },
+    {
+      "path": "sources/0/work/promptfoo-tree.txt",
+      "bytes": 295105,
+      "sha256": "e1a069e7a6720ee776a3a4b5f831f42dffccb631055869a00815a9e5ab2bc9ba"
+    },
+    {
+      "path": "sources/0/work/knowledge_build.py",
+      "bytes": 9364,
+      "sha256": "0f258ad6b1aa7d1cc1a918e6951395fd39fb3b148c076990774e1ee3497da7ad"
+    },
+    {
+      "path": "sources/0/work/helppilot-license.txt",
+      "bytes": 1068,
+      "sha256": "5e6f4ef9ea0505fed86eb952542d07ddeedc83f1c17cba81abf516da84ae6cd6"
+    },
+    {
+      "path": "sources/0/work/triage.json",
+      "bytes": 6741,
+      "sha256": "6c4b7cfadcdfe9546411bfcb8ad69ca382d303f920b462276f22a09f0e0e0008"
+    },
+    {
+      "path": "sources/0/work/promptfoo-python.md",
+      "bytes": 32039,
+      "sha256": "7d8b4f252e6107cdfcf1810de315480d5504442226761fd1e0fd128fb91d7c6b"
+    },
+    {
+      "path": "sources/0/work/model_profiles.py",
+      "bytes": 5592,
+      "sha256": "1d2de35ea183180a80f95453e9865d9a1ae0606994b5af7ca2f4e494dc4a0ae0"
+    },
+    {
+      "path": "sources/0/work/industrial_build.py",
+      "bytes": 12913,
+      "sha256": "41bf9e10cb1fa2d7f356d2c2e569c7ce543164cd2ed7909436f365dda22c0208"
+    },
+    {
+      "path": "sources/0/work/tool-node.txt",
+      "bytes": 81952,
+      "sha256": "ca17c08a1eb8e808e0a596349f1d55fa75e4abf1c66c35c8890301c13b54f1d5"
+    },
+    {
+      "path": "sources/0/work/helppilot-license.json",
+      "bytes": 2468,
+      "sha256": "8cc0069a7e0ef913e6b67ced03ba0e8c55fe01a21931c3aef2e17c8b416728de"
+    },
+    {
+      "path": "sources/0/work/workflow_build.py",
+      "bytes": 6475,
+      "sha256": "73cc0f49fc4bad2af4a6a7d099b248f4c773f7e69c6a6588c2386ddd10d0eba1"
+    },
+    {
+      "path": "sources/0/work/helppilot-readme.json",
+      "bytes": 12177,
+      "sha256": "34c0680ea8d4d861f9d87ac65e155b8d5841dda1aa10c161efb03c97bc66e74c"
+    },
+    {
+      "path": "sources/0/work/tool-node.json",
+      "bytes": 114003,
+      "sha256": "b3c149bae700efdcd83d58f17496739fbb8a6b333ebc98cb80529b633c28e278"
+    },
+    {
+      "path": "sources/0/work/chat_ui.py",
+      "bytes": 9731,
+      "sha256": "a8350395ccb4cf370d29f6c21cbd88e26700df51436f149e2ebc976f8938d1f0"
+    },
+    {
+      "path": "sources/0/work/vision-nameplate-test.png",
+      "bytes": 21874,
+      "sha256": "2d65b22e5207470432a4297429d0fd422951566cdcc4fb4cd0355ea877f25276"
+    },
+    {
+      "path": "sources/0/work/upgrade.py",
+      "bytes": 7020,
+      "sha256": "7c8b484c08f60a2f20fef9806f353d99258f81bf8eac0e9ca760884c4c738961"
+    },
+    {
+      "path": "sources/0/work/reference.json",
+      "bytes": 7190,
+      "sha256": "2488096bcd9e2e664de553aa98e35be66227f5df90ae37deaa331df3dcb2deb4"
+    },
+    {
+      "path": "sources/0/work/add_official.py",
+      "bytes": 8804,
+      "sha256": "1a6b457b7c120787a17f712fab06bb5e0676dce6fab042d5b16ad31decfa85d2"
+    },
+    {
+      "path": "sources/0/work/helppilot-graph.json",
+      "bytes": 34267,
+      "sha256": "466fb8436ed68a2e4388dca1913a12ffc37e9e9401e35c068ed9a5b843409bf8"
+    },
+    {
+      "path": "sources/0/work/fetch-maintenance.py",
+      "bytes": 1329,
+      "sha256": "e130bd8d8b8e53e3947ff93b7cc29f83655ab3f42f6bfd2719e91d6b0de4323c"
+    },
+    {
+      "path": "sources/0/work/langgraph.json",
+      "bytes": 7374,
+      "sha256": "ab2258f126cf0a960e571e54524db1f6846d57c1615191f504a1c3ca03e81d80"
+    },
+    {
+      "path": "sources/0/work/final_docs.py",
+      "bytes": 10266,
+      "sha256": "087dcd39dd9b285c6923b6cfe1df215eac84ee6162bd0979b650190b512c67a6"
+    },
+    {
+      "path": "sources/0/work/agent_decisions.py",
+      "bytes": 5060,
+      "sha256": "544e58c6485e49d81336702466594113c5ef615d0b542362544d93000064ae75"
+    },
+    {
+      "path": "sources/0/work/production_build.py",
+      "bytes": 12734,
+      "sha256": "2592da1207095a8547a2bf015b17863cfba73e503eac485ce1d122e0800479a5"
+    },
+    {
+      "path": "sources/0/work/build_project.py",
+      "bytes": 9504,
+      "sha256": "a63e32a20c946af361d4ca817e1c2d1dfc74a0501357230b7146776c9b72e100"
+    },
+    {
+      "path": "sources/0/work/license.json",
+      "bytes": 2504,
+      "sha256": "0721ee08f38a0ca64300d17e9292408bfa25fb6455763c850f6af6972aa49ca3"
+    },
+    {
+      "path": "sources/0/work/import_laifu.py",
+      "bytes": 7078,
+      "sha256": "01d9c4114269c2b08dd1e276ae549083ce0c7918e39a97554a383112686f952f"
+    },
+    {
+      "path": "sources/0/work/langgraph-readme.md",
+      "bytes": 6395,
+      "sha256": "3a13e257af1216962d53d72414a7f44ac1fc5cea34d994bdff60ea2a3b045933"
+    },
+    {
+      "path": "sources/0/work/ollama-release.json",
+      "bytes": 34307,
+      "sha256": "090b84db3226003471fb67e759306608a9890fc6d48480c562374c116a8a1772"
+    },
+    {
+      "path": "sources/0/work/check-ui.js",
+      "bytes": 14841,
+      "sha256": "741d62521400e481f7c1d4b072cce879381ab577414293d266bd7390509ac7d3"
+    },
+    {
+      "path": "sources/0/work/license.txt",
+      "bytes": 1072,
+      "sha256": "d9bb52f2e3540d60ff50d8f0f5b6ba649b7fd346948c4c3d086c8afb120763c7"
+    },
+    {
+      "path": "sources/0/work/build_dialogue_evals.py",
+      "bytes": 5027,
+      "sha256": "224f5b4702a9c5742ebed0fcc94d02fcbb8ab5e4a06d6337c3625ca7842946c9"
+    },
+    {
+      "path": "sources/0/work/free_local.py",
+      "bytes": 3365,
+      "sha256": "a4c368629d6b7c6556689f26acd677c1b3d97381f0e63b5fd485c813b8ad3373"
+    },
+    {
+      "path": "sources/0/work/press-scripts/fetch.py",
+      "bytes": 1288,
+      "sha256": "4ade7156060b39704e7b4bd8e6299bc758385ea68fb504e6208e04ae534f5744"
+    },
+    {
+      "path": "sources/0/work/press-scripts/build_cards.py",
+      "bytes": 7555,
+      "sha256": "191c8fd0d299d1f5369ac7a378c9c3cdb768bdff5f83f9b4b8c31cd973b22563"
+    },
+    {
+      "path": "sources/0/work/laifu/catalog.txt",
+      "bytes": 29,
+      "sha256": "ee89dced643ff39471492ff594e91d79b125828b6d956430fb40cd20ec0d96f0"
+    },
+    {
+      "path": "sources/0/work/laifu/ocr",
+      "bytes": 108960,
+      "sha256": "4c6f6e537847531ea55580f328e69b02d2a69cfd0ea409e747e5c0bc78e3b13d"
+    },
+    {
+      "path": "sources/0/work/laifu/ocr.swift",
+      "bytes": 1574,
+      "sha256": "0bc3277dc495d3752f3814549297a00e956ffc438d3b0fbc7eb6b3b357eea4de"
+    },
+    {
+      "path": "sources/0/work/laifu/pages/page-29.png",
+      "bytes": 2413956,
+      "sha256": "45a773e7535b98ee07b88429b2cbb1c9d4221fe4d8f9eac4db9a4227854cf591"
+    },
+    {
+      "path": "sources/0/work/laifu/pages/page-15.png",
+      "bytes": 1177552,
+      "sha256": "1e4de1604135c7badf5908d8c44dac9d8b0d1996c764eda3aff0021eaa7b5926"
+    },
+    {
+      "path": "sources/0/work/laifu/pages/page-01.png",
+      "bytes": 1562875,
+      "sha256": "214b5ad062abf88365fdf2a1f707c76bf234ff51cb591d47bdd81dfa8437cdb7"
+    },
+    {
+      "path": "sources/0/work/laifu/pages/page-14.png",
+      "bytes": 1522505,
+      "sha256": "21c504655f826b7ead8b43f7a20be69a7cda8be7e7cf3e49e24b98f9b153502d"
+    },
+    {
+      "path": "sources/0/work/laifu/pages/page-28.png",
+      "bytes": 1469889,
+      "sha256": "9a7683c3a83731a0aebe50b053c9bfb116b6e1ce79b6c65451848a73e468d037"
+    },
+    {
+      "path": "sources/0/work/laifu/pages/page-02.png",
+      "bytes": 818057,
+      "sha256": "624df855bb70120d12136dde3cf7fc520f73a20d352651c6bcc4c2907d48e6cb"
+    },
+    {
+      "path": "sources/0/work/laifu/pages/page-16.png",
+      "bytes": 1713308,
+      "sha256": "d3a904c338532d9739314e7539a7d7ceef0630300f36a996eda8613e9fe9b685"
+    },
+    {
+      "path": "sources/0/work/laifu/pages/page-17.png",
+      "bytes": 1064081,
+      "sha256": "d88da3677d528565a8187c4d0fdfa94097350530f091aef1387699215b2f58c4"
+    },
+    {
+      "path": "sources/0/work/laifu/pages/page-03.png",
+      "bytes": 3866943,
+      "sha256": "292277cdf52f074e3a07cfc84165c03f3529134a07d2b0ced53d69069cedb0ea"
+    },
+    {
+      "path": "sources/0/work/laifu/pages/page-07.png",
+      "bytes": 1588546,
+      "sha256": "2d07cb16cded1baf83091df611447a03bd5335a7cd831915db2be9e496f425a4"
+    },
+    {
+      "path": "sources/0/work/laifu/pages/page-13.png",
+      "bytes": 1627933,
+      "sha256": "0103d17d8ee1c9f3de6e0198a765e67c0fcaaf22385006aac06df6eeae255c32"
+    },
+    {
+      "path": "sources/0/work/laifu/pages/page-12.png",
+      "bytes": 1474658,
+      "sha256": "03c713493b7cab1ec4881de74afb97ea88a2b73babf8defb618d1da5f2777207"
+    },
+    {
+      "path": "sources/0/work/laifu/pages/page-06.png",
+      "bytes": 2182183,
+      "sha256": "6f0a4e00bd395445317dcd4aea6983d6789b1d7820e761398f69f6cfc814e3f0"
+    },
+    {
+      "path": "sources/0/work/laifu/pages/page-10.png",
+      "bytes": 1499208,
+      "sha256": "4ed6cb81e887f427a23a1d213b65d097238a4fe2f4d97611d5aa8ab83d3cd925"
+    },
+    {
+      "path": "sources/0/work/laifu/pages/page-04.png",
+      "bytes": 4541001,
+      "sha256": "008f025e3775ecf7aed2561919db1b7498ea951b1d5e6fa3d023d3451acb9281"
+    },
+    {
+      "path": "sources/0/work/laifu/pages/page-05.png",
+      "bytes": 5952796,
+      "sha256": "e7035d290b6688ce8484469b4400aed1669850b05d9c58b5e79fb06347f8c1df"
+    },
+    {
+      "path": "sources/0/work/laifu/pages/page-11.png",
+      "bytes": 1469830,
+      "sha256": "51dc06fe64bc80877b9ef56bbf8dd7ff63ed921e98087b965bbb7e281604fbea"
+    },
+    {
+      "path": "sources/0/work/laifu/pages/page-08.png",
+      "bytes": 1617421,
+      "sha256": "f999408bae383bb12cd9efe390f44ef5ea05c9f49dc9fc6db36b2538411fe9e3"
+    },
+    {
+      "path": "sources/0/work/laifu/pages/page-20.png",
+      "bytes": 2101629,
+      "sha256": "924226e2689c03453d5b3fe43065b2a6e0aa50f972df17f031574795041809af"
+    },
+    {
+      "path": "sources/0/work/laifu/pages/page-21.png",
+      "bytes": 1811611,
+      "sha256": "4b638ff37e3a6c36b7441104cc38d0f2ee0018005150005eb0e966203d994433"
+    },
+    {
+      "path": "sources/0/work/laifu/pages/page-09.png",
+      "bytes": 1382950,
+      "sha256": "3c367bc8b1d1ee4d02fcb0657b6468a7822e0c42620c37bba7e57d643930a301"
+    },
+    {
+      "path": "sources/0/work/laifu/pages/page-23.png",
+      "bytes": 1951911,
+      "sha256": "2ad3a444a28290fde6a5d04d56d4f16975c1300b507b125f70c365678d896547"
+    },
+    {
+      "path": "sources/0/work/laifu/pages/page-22.png",
+      "bytes": 1457605,
+      "sha256": "2b30e2fc258a0c936ca05f1de4c5717eaedcf8b3b0a7e093d3c9e4498c60ae43"
+    },
+    {
+      "path": "sources/0/work/laifu/pages/page-26.png",
+      "bytes": 1963920,
+      "sha256": "f003389ccb3c0b289117880444162a5e24a02bcc8c64eec15aae38a4892de9cf"
+    },
+    {
+      "path": "sources/0/work/laifu/pages/page-27.png",
+      "bytes": 1937793,
+      "sha256": "403b0575b27c2bd477a7bce4f74608cca201ce7d65d8b27dfeb31962639feea1"
+    },
+    {
+      "path": "sources/0/work/laifu/pages/page-25.png",
+      "bytes": 1682755,
+      "sha256": "05f60b492b151c9cc21e461feeb5d949ead1ddebaf91811016414bbd89b2113d"
+    },
+    {
+      "path": "sources/0/work/laifu/pages/page-19.png",
+      "bytes": 1818453,
+      "sha256": "ad1088f7e9bafc1138a85fd1ca844290d6e874a143996314a1479f52202b87ae"
+    },
+    {
+      "path": "sources/0/work/laifu/pages/page-18.png",
+      "bytes": 1519510,
+      "sha256": "fe347ab24bc5df99f0308888837fdf0207d60b47df9aebb5417403f93cc195df"
+    },
+    {
+      "path": "sources/0/work/laifu/pages/page-24.png",
+      "bytes": 1643450,
+      "sha256": "a94af0d4fe35c253f7d13e52872551eb240abf9fbfee1a913621dfecfe66297a"
+    },
+    {
+      "path": "sources/0/work/official-maintenance/cold-heading.txt",
+      "bytes": 17116,
+      "sha256": "ffb2df310c5e82bd8db6444a0c2b42013f575afea9f899229f7b0a0fe6975487"
+    },
+    {
+      "path": "sources/0/work/official-maintenance/thread-rolling.txt",
+      "bytes": 9315,
+      "sha256": "6dfcf9f214cede2cb55dac625fde3e07aa2980a3afb52f6d4956f21c7396ca8d"
+    },
+    {
+      "path": "sources/0/work/official-maintenance/tapping.txt",
+      "bytes": 292184,
+      "sha256": "448e39986e59d1fdc7277696379e74d93a14c7fa6b707510ebf6ac970304c88e"
+    },
+    {
+      "path": "sources/0/work/official-maintenance/tapping.pdf",
+      "bytes": 2583611,
+      "sha256": "79d95a28aa7b50c8a8c784de55d7144a945828dd23d78a338a68df67bc01c4eb"
+    },
+    {
+      "path": "sources/0/work/press-research/aida-restart.json",
+      "bytes": 13820,
+      "sha256": "907976d69c820fb797e02b5ddad350db299cb8b3823584a06394dddb88060666"
+    },
+    {
+      "path": "sources/0/work/press-research/aida-restart.pdf",
+      "bytes": 589682,
+      "sha256": "4cf583edc941e66e7feff66e47ff50159e2be81042e7a312106e5176fc6b0209"
+    },
+    {
+      "path": "sources/0/work/press-research/aida-page5.png",
+      "bytes": 535047,
+      "sha256": "6db6928817bc2870fe441a2a5771b75d29265a2b276ed4c3c2456f72328ac0b2"
+    },
+    {
+      "path": "sources/0/work/laifu-wechat/fetch.py",
+      "bytes": 2306,
+      "sha256": "744d2c19dac237a0cb7176de35a1f02da884a9858648fb5b8b02ce6de346424b"
+    },
+    {
+      "path": "sources/0/work/laifu-wechat/2247484702.html",
+      "bytes": 18332,
+      "sha256": "269f9fc667e5f34332f47b49ddc800c49ad4a88dbafb4a631d4e1ae516808456"
+    },
+    {
+      "path": "sources/0/work/laifu-wechat/2247484703.html",
+      "bytes": 18333,
+      "sha256": "6f3083d79094a8e2057958277d3a57b1d9e789cc3422b8c340283e302ec3cc06"
+    },
+    {
+      "path": "sources/0/work/laifu-wechat/album.html",
+      "bytes": 366365,
+      "sha256": "0e02369b9a99fba1977c341837b9efb9b2ddaed597ca7bc3b56ccc1e8e434225"
+    },
+    {
+      "path": "sources/0/work/laifu-wechat/2247484636.html",
+      "bytes": 18333,
+      "sha256": "6c1ed4e2c670ab41bfdec9e3db53bcbf58f59885134f833c8ba67086cd2d9b9a"
+    },
+    {
+      "path": "sources/0/work/laifu-wechat/2247484704.html",
+      "bytes": 18332,
+      "sha256": "c9efd664b32d1bae0a3b7ac70cbd912a29770f6134eaf4aec5a80b72bd24a562"
+    },
+    {
+      "path": "sources/0/work/laifu-wechat/2247484705.html",
+      "bytes": 18332,
+      "sha256": "fec2189f3ace58288d27e56ba7ee431fd3b8af1a42dc920734199d238ee53301"
+    },
+    {
+      "path": "sources/0/work/laifu-wechat/album-items.json",
+      "bytes": 7544,
+      "sha256": "f8de626c8239260f77cbcda540a1fe66be9f3f274637d13982f57b8881572e9f"
+    },
+    {
+      "path": "sources/0/work/laifu-wechat/2247484637.html",
+      "bytes": 18333,
+      "sha256": "9acb2cf772d0a3329379d331b67c491dd1e20132edcb09fd0dedcabd1efcce22"
+    },
+    {
+      "path": "sources/0/work/laifu-wechat/2247484709.html",
+      "bytes": 18332,
+      "sha256": "5a19cd837fa8aa068544eaaeb0af564118b0b463c5f4c9c857a5b7b71da5a07d"
+    },
+    {
+      "path": "sources/0/work/laifu-wechat/2247484861.html",
+      "bytes": 18331,
+      "sha256": "cede338b94afdd240f6662a2f3048cca37febb35778ef4f7c98f6df6a88aa837"
+    },
+    {
+      "path": "sources/0/work/laifu-wechat/2247484706.html",
+      "bytes": 18333,
+      "sha256": "277cb6b0b482dc53cf4c99f6b2b8cd2f487a2206ec9906a1bb9bd904f517f06d"
+    },
+    {
+      "path": "sources/0/work/laifu-wechat/2247484614.html",
+      "bytes": 18332,
+      "sha256": "e17f8c4c718c1294fefc165c47f81b6e2f5e03e70d770153d2c6a55d53b712b9"
+    },
+    {
+      "path": "sources/0/work/laifu-wechat/2247484710.html",
+      "bytes": 18332,
+      "sha256": "c2ebec152cbdb403f5384ae065a4b7aafcb0aaa288b795ac95b498492c8f92ef"
+    },
+    {
+      "path": "sources/0/work/laifu-wechat/2247484711.html",
+      "bytes": 18333,
+      "sha256": "93024cebaa479204abff971d1698321d81e0cf013bd921df1628d1eec5fe44c5"
+    },
+    {
+      "path": "sources/0/work/laifu-wechat/2247484880.html",
+      "bytes": 18333,
+      "sha256": "24373a0cf25afe27561acbb73cad2c514f41ad7a99b2602d3f8b1f60f7703d9e"
+    },
+    {
+      "path": "sources/0/work/laifu-wechat/2247484707.html",
+      "bytes": 18332,
+      "sha256": "1bf7d203dc6ea5880c9a5d7b2293ac428ac84040617e3c076a60ba32ff42fbed"
+    },
+    {
+      "path": "sources/0/work/laifu-wechat/2247484635.html",
+      "bytes": 18333,
+      "sha256": "820cf1c4fc20fb9b9b1337a85288ecad7d5256030380d74a0b2b8f7c4082e6aa"
+    },
+    {
+      "path": "sources/0/work/laifu-wechat/articles.json",
+      "bytes": 9737,
+      "sha256": "4384a798e6551cef876fe2b9b23948ea6fbe8421826cd8ddb34e7e51e6ce7111"
+    },
+    {
+      "path": "sources/0/work/laifu-wechat/2247484193.html",
+      "bytes": 18333,
+      "sha256": "68a17d5810915e19c5223806fe6c6f6984c41daecad7d205e474ff98a77c0059"
+    },
+    {
+      "path": "sources/0/work/laifu-wechat/2247484701.html",
+      "bytes": 18331,
+      "sha256": "61d4ca99233ad652566b28f1a932f99cf7ecbbb52e10c941d43cdfbceca2d436"
+    },
+    {
+      "path": "sources/0/work/laifu-books/build.py",
+      "bytes": 6037,
+      "sha256": "35e8c9e4499624b07861ffcf93eeba1905dba4cf68230d6ceca6af6c12627617"
+    },
+    {
+      "path": "sources/0/outputs/客户测试入口.txt",
+      "bytes": 686,
+      "sha256": "8602370cf45347c68eb9569c963966398c8f1530a98f36e100b4205d2ca0f66a"
+    },
+    {
+      "path": "sources/0/outputs/device-care-agent.zip",
+      "bytes": 21326733,
+      "sha256": "0de815da2b29a4f92dc35d79c4a4f8c7c8382fd480795871bb06a5442ab5cfae"
+    },
+    {
+      "path": "sources/0/outputs/device-care-agent/AGENT_GUIDE.md",
+      "bytes": 5817,
+      "sha256": "87fed9f8f144b4e129c33f4600f9e9ea161e51620784cbfe059b25b84117acb1"
+    },
+    {
+      "path": "sources/0/outputs/device-care-agent/README.en.md",
+      "bytes": 12285,
+      "sha256": "91f6d4e7b3cc2930162f4611b794360543af6996e4fb39f110eefa2488caf021"
+    },
+    {
+      "path": "sources/0/outputs/device-care-agent/enrichment.py",
+      "bytes": 2318,
+      "sha256": "7d9cf974ac7b92a265f9a38d263a9814622b5b6185a5579dc0a74f1e3e2b7bfd"
+    },
+    {
+      "path": "sources/0/outputs/device-care-agent/service.py",
+      "bytes": 35013,
+      "sha256": "30f5f8cdc3e042ecf7eadc999871158cfbcacfaf2d29010e2927fcba787aadb2"
+    },
+    {
+      "path": "sources/0/outputs/device-care-agent/preview.jpg",
+      "bytes": 98039,
+      "sha256": "ea311bb472c523b19e5ab69d3ed6f8e06aa62ab6fa226924a8ac1ffa034502c8"
+    },
+    {
+      "path": "sources/0/outputs/device-care-agent/OFFICIAL_SERVICE_IMPORT.md",
+      "bytes": 2976,
+      "sha256": "2319662b414f4a213dbb583505f5d807ce7a6bee63c715526b8aa0a5c4500573"
+    },
+    {
+      "path": "sources/0/outputs/device-care-agent/server.py",
+      "bytes": 15089,
+      "sha256": "c28efbae09d8219df020c6fa053b4163003ddc901dbcf48d78413a0820c460dd"
+    },
+    {
+      "path": "sources/0/outputs/device-care-agent/compose.free.yaml",
+      "bytes": 1000,
+      "sha256": "d0bc278c3c4e4a8ea88076a883cfd7f348b1bffc3fc16a451cf0ba555a6f3c44"
+    },
+    {
+      "path": "sources/0/outputs/device-care-agent/retrieval_performance.json",
+      "bytes": 305,
+      "sha256": "3a60816ffbf40244cb6fb13dcc45dc3b093d3c9e7787bea18107acd4b3e091d1"
+    },
+    {
+      "path": "sources/0/outputs/device-care-agent/RESEARCH_2026_11_28.md",
+      "bytes": 2234,
+      "sha256": "e0ae35b0706cc6d0dfd940a541d27c6e34332230087602fbf7f47b8c2efd25e6"
+    },
+    {
+      "path": "sources/0/outputs/device-care-agent/pilot_validation.json",
+      "bytes": 1290,
+      "sha256": "fc1df69a4a7165c2dba6cb6c2e76db6697f66d0898e518674d53c317f5300bd1"
+    },
+    {
+      "path": "sources/0/outputs/device-care-agent/chat-preview.jpg",
+      "bytes": 29727,
+      "sha256": "cd4ab8757183edbcd9e16735931ec48de35201fbb3950f6bb28ea07b6461f402"
+    },
+    {
+      "path": "sources/0/outputs/device-care-agent/deepseek_validation.json",
+      "bytes": 4063,
+      "sha256": "cc48f7697b033ee1292ff68ba38800ed037eab91c74df7586c297dc726147d3d"
+    },
+    {
+      "path": "sources/0/outputs/device-care-agent/QUESTION_BANK.md",
+      "bytes": 6865,
+      "sha256": "fcc92285bf6a051b7b87ceae3a99d468278c85fe04a440b2b731795919c73d55"
+    },
+    {
+      "path": "sources/0/outputs/device-care-agent/pilot_dialogue.py",
+      "bytes": 8579,
+      "sha256": "2f5a13e21b1c7a8d2df7a07ba6fb883663bce32f6af66fdb19b73f967a5694a6"
+    },
+    {
+      "path": "sources/0/outputs/device-care-agent/model_config.py",
+      "bytes": 1836,
+      "sha256": "17a32bd4f53242596ddedccc39ab2494c9dd13b84ebcc851620e702defda6950"
+    },
+    {
+      "path": "sources/0/outputs/device-care-agent/requirements.txt",
+      "bytes": 163,
+      "sha256": "bf0c570d027521ddf3c4ce0cc849b1e21291913bcacae9db6c34d68ed256961f"
+    },
+    {
+      "path": "sources/0/outputs/device-care-agent/vision.py",
+      "bytes": 2371,
+      "sha256": "57eb8a1b4a0b24b3805d6350bd2c7158881e6c0bc5328fac17cd425ef8198776"
+    },
+    {
+      "path": "sources/0/outputs/device-care-agent/consultation.py",
+      "bytes": 4435,
+      "sha256": "4c78ddfd95fb2fd619d248564587a17fbea0df8bc4ea33b051028f786bebb2e1"
+    },
+    {
+      "path": "sources/0/outputs/device-care-agent/SOURCES.md",
+      "bytes": 9501,
+      "sha256": "3ff073fa7f536dbbd41144807439afb44b7be29ed48fb82ba2efafccf955864a"
+    },
+    {
+      "path": "sources/0/outputs/device-care-agent/start.command",
+      "bytes": 260,
+      "sha256": "7eea54b7b7f4f9f647be5188d1320527082ad588f28783db734ca6fe15bf2e33"
+    },
+    {
+      "path": "sources/0/outputs/device-care-agent/DEEPSEEK_SETUP.md",
+      "bytes": 2034,
+      "sha256": "3e7115a17baa14e611ac87a64158dc297018b4b94e03238b2dda06f8b9a10fb8"
+    },
+    {
+      "path": "sources/0/outputs/device-care-agent/configure-deepseek.command",
+      "bytes": 193,
+      "sha256": "27a8464e922e2961317ee67277cd8200db2c05c0571c43afb69daf486ff401d1"
+    },
+    {
+      "path": "sources/0/outputs/device-care-agent/GITHUB_REFERENCE.md",
+      "bytes": 5444,
+      "sha256": "0640655d5217f9ef2668b0293f5893db2a3d1c0288907760d9db9719a21956f4"
+    },
+    {
+      "path": "sources/0/outputs/device-care-agent/Dockerfile",
+      "bytes": 200,
+      "sha256": "dc98d4226827ea29b7c67eabe33be169675b506796d20307f73d31b47d657b13"
+    },
+    {
+      "path": "sources/0/outputs/device-care-agent/model_client.py",
+      "bytes": 4121,
+      "sha256": "22fe65e7ac40e06e8f3079befe19196ae0bc67865e75612e293b87f6bd9dfabe"
+    },
+    {
+      "path": "sources/0/outputs/device-care-agent/pilot_server.py",
+      "bytes": 16266,
+      "sha256": "8c58dfe918b614cc6085f604513db56755ada3371af6332782fdcae96351b6f4"
+    },
+    {
+      "path": "sources/0/outputs/device-care-agent/start.bat",
+      "bytes": 272,
+      "sha256": "c99246b5df44f092c3dda7991124484772ae511a720b9631865c14b1ec83ce91"
+    },
+    {
+      "path": "sources/0/outputs/device-care-agent/answer_quality_validation.json",
+      "bytes": 4783,
+      "sha256": "4d3050cb0f8ce82c599646fa2f16ce8df29c6978dc8d84386748a04e701d30ce"
+    },
+    {
+      "path": "sources/0/outputs/device-care-agent/stop_pilot.py",
+      "bytes": 821,
+      "sha256": "51e9256c8ebe2d2041190cbd5683b71059d677547c7b10214edc985236ae17bb"
+    },
+    {
+      "path": "sources/0/outputs/device-care-agent/local-model-preview.jpg",
+      "bytes": 41800,
+      "sha256": "ddbaef20be93a92dff7047faeb9f92c93a727be2e0acea885b5c47ea0d5fb953"
+    },
+    {
+      "path": "sources/0/outputs/device-care-agent/evaluation_report.json",
+      "bytes": 4031,
+      "sha256": "aaa9e31adb0ae71eae31cb9b4a62bacb984fe78de6ec49c76e51a16590714cec"
+    },
+    {
+      "path": "sources/0/outputs/device-care-agent/LEARNING.md",
+      "bytes": 3827,
+      "sha256": "40c87c6e54c62fafef7e8cc54ddfafb6626383c9bc5d26f7d8ab0863c3ad827d"
+    },
+    {
+      "path": "sources/0/outputs/device-care-agent/OFFICIAL_UPDATE.md",
+      "bytes": 1211,
+      "sha256": "9f4faf7d76c661e270555db1de7418892b331b5f040e462e09b2c33758f512e8"
+    },
+    {
+      "path": "sources/0/outputs/device-care-agent/stop-test.command",
+      "bytes": 68,
+      "sha256": "987229e43c806d38b45a600e5256f0fb854e0bbd2ce8505a5ae58427f05dfca7"
+    },
+    {
+      "path": "sources/0/outputs/device-care-agent/deepseek_live_validation.json",
+      "bytes": 3583,
+      "sha256": "bf4606bb3b6a9c7954b0db873a014f25d78ebf87e70a1285a420f9fa465d3f89"
+    },
+    {
+      "path": "sources/0/outputs/device-care-agent/LAIFU_PILOT_FEATURES.md",
+      "bytes": 2764,
+      "sha256": "565b4613cd82e9a1bfe7339880738e74ab2f40b69af76d36eca0ae9741fcd874"
+    },
+    {
+      "path": "sources/0/outputs/device-care-agent/README.md",
+      "bytes": 12955,
+      "sha256": "01ad3080169ec116cf78d6d9ddbf089464dc095eaa5c82ac9aec8c412afba492"
+    },
+    {
+      "path": "sources/0/outputs/device-care-agent/configure_deepseek.py",
+      "bytes": 1824,
+      "sha256": "f6737421aecef8d67e4b5384d7239cf9579e009199b43158c0b617480dc9b526"
+    },
+    {
+      "path": "sources/0/outputs/device-care-agent/.dockerignore",
+      "bytes": 41,
+      "sha256": "17db2ee1067a6d249f9730374bc114d62bb8a647c1d7baa0abe1fe018aab14fc"
+    },
+    {
+      "path": "sources/0/outputs/device-care-agent/vision_validation.json",
+      "bytes": 544,
+      "sha256": "c9d5c120ec0b2abe44b258e8be2b10c66ecf161efaf6e2264f42455161a4dd4b"
+    },
+    {
+      "path": "sources/0/outputs/device-care-agent/KNOWLEDGE_EXPANSION.md",
+      "bytes": 5025,
+      "sha256": "1ac6cdfb08baf191bf50a59ffdf4a494c856e7adc62e4bc606ea056a42887090"
+    },
+    {
+      "path": "sources/0/outputs/device-care-agent/.gitignore",
+      "bytes": 227,
+      "sha256": "44a82ad69ae5d0f204c5d33e1466bf1940dad0217f1fca5ad69f2a1fbb9a7dd7"
+    },
+    {
+      "path": "sources/0/outputs/device-care-agent/start-free.command",
+      "bytes": 196,
+      "sha256": "6927aac98b4cf54ccc721391aab79251f4ba2fc922c1f5a6fb61b97c1b54e15a"
+    },
+    {
+      "path": "sources/0/outputs/device-care-agent/PILOT_TEST_GUIDE.md",
+      "bytes": 6106,
+      "sha256": "39fc08c65e444003d71cc1e7bd347a7a256a1d390024ce0906c00de4cb995447"
+    },
+    {
+      "path": "sources/0/outputs/device-care-agent/routing.py",
+      "bytes": 1167,
+      "sha256": "eebb1d08eb7b5aa23e5c09037f4aec997333bddd256898b73f6080a860d0d186"
+    },
+    {
+      "path": "sources/0/outputs/device-care-agent/tickets.db",
+      "bytes": 12288,
+      "sha256": "753287251b7bef5b7a3deb25a67640060ce4e02d3bac5441003ad6d95dcb047d"
+    },
+    {
+      "path": "sources/0/outputs/device-care-agent/app.py",
+      "bytes": 3479,
+      "sha256": "00e888102cabfbd73502191e94b5f13a8a58a40d1fb1d304b4fe8459ebdc4c7a"
+    },
+    {
+      "path": "sources/0/outputs/device-care-agent/compose.yaml",
+      "bytes": 178,
+      "sha256": "a9a68466685b71cb7b1e69081f5d1b510e3cb130caf01bb81bcb69ee811a02be"
+    },
+    {
+      "path": "sources/0/outputs/device-care-agent/evaluate_knowledge.py",
+      "bytes": 791,
+      "sha256": "1e0100cb639e9d0739a7d6281a47017a2c9aad5632b1bd2924fe151d905a1bcc"
+    },
+    {
+      "path": "sources/0/outputs/device-care-agent/evaluate.py",
+      "bytes": 1054,
+      "sha256": "2e46994b6234de79b2b411c4b3793ce5ea1d083a86157e11bdf945f6658c7d4d"
+    },
+    {
+      "path": "sources/0/outputs/device-care-agent/knowledge_eval_report.json",
+      "bytes": 39957,
+      "sha256": "3ace79e79ea98bf0c2626407d8b32070ce31522ca718621a070107b3bb61b63e"
+    },
+    {
+      "path": "sources/0/outputs/device-care-agent/start_free.py",
+      "bytes": 2249,
+      "sha256": "62dbd362e102a5e11193904234be55b08e1bb000c4d737a799b6b46e47238366"
+    },
+    {
+      "path": "sources/0/outputs/device-care-agent/start_pilot.py",
+      "bytes": 7625,
+      "sha256": "d945223c48021e6206589bcfaaee57fb111b303079a48a12f6c44d83b7ea8297"
+    },
+    {
+      "path": "sources/0/outputs/device-care-agent/LAIFU_IMPORT.md",
+      "bytes": 1784,
+      "sha256": "86946f167eab9024314766ae35a59aee7c0d50566f5395b861ee3532b9a3e190"
+    },
+    {
+      "path": "sources/0/outputs/device-care-agent/research_validation.json",
+      "bytes": 1761,
+      "sha256": "cc4c6bd0f0972e6af45fc56cf6142268132052feb0aa473c0df566490a4b1c9c"
+    },
+    {
+      "path": "sources/0/outputs/device-care-agent/OPTIMIZATION.md",
+      "bytes": 3818,
+      "sha256": "52e6e4865d96fe139009c394671f1a8d1cbd3d72d52d76829744bc168217642b"
+    },
+    {
+      "path": "sources/0/outputs/device-care-agent/wechat_articles.py",
+      "bytes": 1554,
+      "sha256": "08ba85c3f3838c0b597a6d25e44607b5332a6264df41ba2c8377571f947ea8e6"
+    },
+    {
+      "path": "sources/0/outputs/device-care-agent/laifu-preview.jpg",
+      "bytes": 29373,
+      "sha256": "b56884454fd2fbefbfe2989cb21ea050a888c015de8500cb2722d20583539f5d"
+    },
+    {
+      "path": "sources/0/outputs/device-care-agent/MODEL_DEPLOYMENT.md",
+      "bytes": 3444,
+      "sha256": "0a0c047d5b8a100a34e342ec7a6ce511db41e89695b3a293ce7aee3c83e10c38"
+    },
+    {
+      "path": "sources/0/outputs/device-care-agent/local_model_validation.json",
+      "bytes": 1916,
+      "sha256": "dd1c39b46960f1cdd7ca3b33830966e3a1e502657b306d84bd886f0bdb66517a"
+    },
+    {
+      "path": "sources/0/outputs/device-care-agent/requirements-lock.txt",
+      "bytes": 489,
+      "sha256": "47cd82533f24ad73c63fb98d88e164a5b06e9a7d1a14d5808a140d83c1cd44b7"
+    },
+    {
+      "path": "sources/0/outputs/device-care-agent/knowledge.py",
+      "bytes": 4998,
+      "sha256": "afbb8fc1faacf9466caa9d830553ebfc3ee22c280ad43122b5085993fda0818f"
+    },
+    {
+      "path": "sources/0/outputs/device-care-agent/LAIFU_LIBRARY_UPDATE.md",
+      "bytes": 2436,
+      "sha256": "0ef7b9f3b9d08b4299742044e703b38f8a48881c9b61804bd95f6db1b5e655f7"
+    },
+    {
+      "path": "sources/0/outputs/device-care-agent/laifu-vision-preview.jpg",
+      "bytes": 55084,
+      "sha256": "217749a3dabf1007fdb6f4080501f9451769105e186d565baacbcb07b71a6ef4"
+    },
+    {
+      "path": "sources/0/outputs/device-care-agent/deepseek_interaction_validation.json",
+      "bytes": 6677,
+      "sha256": "a8210b07803ce48df4b7f6424e3296c182eb7e9b771e96b908e168baba65d30f"
+    },
+    {
+      "path": "sources/0/outputs/device-care-agent/workflow-preview.jpg",
+      "bytes": 304840,
+      "sha256": "87a6754169665a99c7f35d2f1dd9720e0228dc6468189868b6e3d919f3f77e9e"
+    },
+    {
+      "path": "sources/0/outputs/device-care-agent/start-test.command",
+      "bytes": 165,
+      "sha256": "69a2943f3a6fec0a3403eb3950728925fb3db37c78f432f6d22256449857921b"
+    },
+    {
+      "path": "sources/0/outputs/device-care-agent/laifu.py",
+      "bytes": 3047,
+      "sha256": "46e402286a638c3ce6b982a12fc7b33a60fe577eb8ae4e0ca21c36e6a858bfc4"
+    },
+    {
+      "path": "sources/0/outputs/device-care-agent/evals/dialogue/assertions.cjs",
+      "bytes": 1701,
+      "sha256": "151ee05e12eef464dcc157eaa1a983a0d3f9ff2b61ec5459a4ccaa03128dee64"
+    },
+    {
+      "path": "sources/0/outputs/device-care-agent/evals/dialogue/provider.py",
+      "bytes": 2830,
+      "sha256": "b27cdebed831b5b81b5298e417051a6422e0e616b8eed29f7272ed9f3742c8d4"
+    },
+    {
+      "path": "sources/0/outputs/device-care-agent/evals/dialogue/promptfoo.offline.json",
+      "bytes": 15526,
+      "sha256": "087cd0ec62d6eeba9b19775937e2d93542bcf2419ae1049789d45f2e0e1a382b"
+    },
+    {
+      "path": "sources/0/outputs/device-care-agent/evals/dialogue/promptfoo.live.json",
+      "bytes": 6432,
+      "sha256": "a044da75b1a0edac1636974a8984856edd5cc7720f6fe28abd1ebde94cdc5906"
+    },
+    {
+      "path": "sources/0/outputs/device-care-agent/evals/dialogue/cases.json",
+      "bytes": 9975,
+      "sha256": "bdc1b6d9ab63dc16ad3f7210b8b4051e18c263711c3a1ef9516466ab8e1e81c3"
+    },
+    {
+      "path": "sources/0/outputs/device-care-agent/evals/dialogue/results/baseline.offline.json",
+      "bytes": 202694,
+      "sha256": "5047c143f053c7b74c93009b342ec3572dc58ae13a5b6acf52527c8506c13518"
+    },
+    {
+      "path": "sources/0/outputs/device-care-agent/tools/ocr.swift",
+      "bytes": 1574,
+      "sha256": "0bc3277dc495d3752f3814549297a00e956ffc438d3b0fbc7eb6b3b357eea4de"
+    },
+    {
+      "path": "sources/0/outputs/device-care-agent/tools/Modelfile.qwen3",
+      "bytes": 1641,
+      "sha256": "85e2a50957624ce86e71ac966cadd2d0b484e429a276449bcde4301684537a18"
+    },
+    {
+      "path": "sources/0/outputs/device-care-agent/tools/validate_local_model.py",
+      "bytes": 1948,
+      "sha256": "544cd3bc6aca728ddd163d54e7a5ae3fab023daa185f8c0dfead6041fe8e8a89"
+    },
+    {
+      "path": "sources/0/outputs/device-care-agent/references/QWEN3_LICENSE",
+      "bytes": 11338,
+      "sha256": "d18a5cc71b84bc4af394a31116bd3932b42241de70c77d2b76d69a314ec8aa12"
+    },
+    {
+      "path": "sources/0/outputs/device-care-agent/references/langgraph-patterns.txt",
+      "bytes": 1413,
+      "sha256": "4b2067b3d73ea7a89870707307df2010a9e49a045ba3904e860d68ef89474b91"
+    },
+    {
+      "path": "sources/0/outputs/device-care-agent/references/helppilot-reference.txt",
+      "bytes": 337,
+      "sha256": "814f70516c1f6fd52f1059b06921a868fc4dc4a868c8704e54e5e14372d60245"
+    },
+    {
+      "path": "sources/0/outputs/device-care-agent/references/LANGGRAPH_LICENSE",
+      "bytes": 1072,
+      "sha256": "d9bb52f2e3540d60ff50d8f0f5b6ba649b7fd346948c4c3d086c8afb120763c7"
+    },
+    {
+      "path": "sources/0/outputs/device-care-agent/references/HELPPILOT_LICENSE",
+      "bytes": 1068,
+      "sha256": "5e6f4ef9ea0505fed86eb952542d07ddeedc83f1c17cba81abf516da84ae6cd6"
+    },
+    {
+      "path": "sources/0/outputs/device-care-agent/runtime/tunnel.log",
+      "bytes": 5673,
+      "sha256": "4692c57bf077926d6616283814cf120c7937565612ae83a5f724ab110ba34457"
+    },
+    {
+      "path": "sources/0/outputs/device-care-agent/runtime/service.db",
+      "bytes": 897024,
+      "sha256": "3768203bb70c8cb204b96bbfc20553497168f5fbb4f03f64bbbfe2afc5b89421"
+    },
+    {
+      "path": "sources/0/outputs/device-care-agent/runtime/pilot.log",
+      "bytes": 20114,
+      "sha256": "690c14dd7ac526066144f468a4dd1a8f82affa9901418997af0d3f8abf33b617"
+    },
+    {
+      "path": "sources/0/outputs/device-care-agent/runtime/pilot-processes.json",
+      "bytes": 45,
+      "sha256": "135b574db41ec107a4425af7be9c90c95b280457510c98fe3d4eac399a9306b7"
+    },
+    {
+      "path": "sources/0/outputs/device-care-agent/tests/test_models_and_terms.py",
+      "bytes": 2481,
+      "sha256": "3c289a161249e245e602742ebb8748d97d62244d5edad9a156035bc4cc7876c0"
+    },
+    {
+      "path": "sources/0/outputs/device-care-agent/tests/test_service.py",
+      "bytes": 4543,
+      "sha256": "fff01dc65a30e6980a17c60b2c4eb6e20cd371931b130206a0e2be286431860c"
+    },
+    {
+      "path": "sources/0/outputs/device-care-agent/tests/test_reviews.py",
+      "bytes": 1257,
+      "sha256": "f2eeaa38f7fef37c89208d1dee1e08380fe946f5a76dc7366f10f3153eee74c8"
+    },
+    {
+      "path": "sources/0/outputs/device-care-agent/tests/test_free_local.py",
+      "bytes": 805,
+      "sha256": "ffecc2df3f7bdd7e1b7f8bc1e13c659384a227f2fdd142f130aa82538b4668ce"
+    },
+    {
+      "path": "sources/0/outputs/device-care-agent/tests/test_pilot_features.py",
+      "bytes": 5319,
+      "sha256": "6d4075c92ca392787d189e88eee2faf7d7bbe357d73d691968911ff2ad8d3a82"
+    },
+    {
+      "path": "sources/0/outputs/device-care-agent/tests/test_conversation_history.py",
+      "bytes": 7419,
+      "sha256": "77373c3f2262eac8f9b53e4a94764b9c86deb9983b032fd02b16b453614b1936"
+    },
+    {
+      "path": "sources/0/outputs/device-care-agent/tests/test_retrieval_and_history.py",
+      "bytes": 3867,
+      "sha256": "4155f26845a6a75039a34dd86f01fcd8a5eb2d19d3775076ea1a80cbc81d2fd3"
+    },
+    {
+      "path": "sources/0/outputs/device-care-agent/tests/test_answer_quality_regressions.py",
+      "bytes": 6182,
+      "sha256": "342fd3a8c1929a7d96a6de415751fa57861b00254a80a86b7b270aec9a9a52d6"
+    },
+    {
+      "path": "sources/0/outputs/device-care-agent/tests/test_routing.py",
+      "bytes": 643,
+      "sha256": "75caa4323add2c3c68773e3a26a9a08e40077da39bb9a9746a46fb8e2734bc01"
+    },
+    {
+      "path": "sources/0/outputs/device-care-agent/tests/test_pilot.py",
+      "bytes": 6579,
+      "sha256": "b49e5dfd6f6c7f331ef9f92bbd548daee640e7c93cbba25b8616e10e8d4bf5f1"
+    },
+    {
+      "path": "sources/0/outputs/device-care-agent/tests/test_workflow.py",
+      "bytes": 1805,
+      "sha256": "e3f31747a9e05564dbe39a46b601ea7d05ced7250d341dde695423affb8e8087"
+    },
+    {
+      "path": "sources/0/outputs/device-care-agent/tests/test_model_client.py",
+      "bytes": 3362,
+      "sha256": "2570309bd5b66f61105a358ce7d1c89cde67b19fe4cf56a87c6ee63f0b665290"
+    },
+    {
+      "path": "sources/0/outputs/device-care-agent/tests/test_memory.py",
+      "bytes": 1272,
+      "sha256": "62c3a7b600d287472484a42f5bcf8b88c810ded2f4cd3070f6b2318010fe7d61"
+    },
+    {
+      "path": "sources/0/outputs/device-care-agent/tests/test_api.py",
+      "bytes": 2167,
+      "sha256": "d569994f0c99b7bb2a629a178516dc4a0915b482bf5ea94124829458381f3dfa"
+    },
+    {
+      "path": "sources/0/outputs/device-care-agent/tests/test_consultation.py",
+      "bytes": 3174,
+      "sha256": "4e7a2fdcb133edc02c98d98e40c84e426ed2755d8185f38a6c74de550b14b60c"
+    },
+    {
+      "path": "sources/0/outputs/device-care-agent/tests/test_catalog_pdf.py",
+      "bytes": 1246,
+      "sha256": "b570ae733f9c9d148869f5fbcd6acc1f8516abdbef9b1b9d7d53bcb681e37350"
+    },
+    {
+      "path": "sources/0/outputs/device-care-agent/tests/test_app.py",
+      "bytes": 1461,
+      "sha256": "2f786b4e198c2b831a243809d8a4bc09a7ad275ab1abcbbf09a1a9d11ed920b6"
+    },
+    {
+      "path": "sources/0/outputs/device-care-agent/static/index.html",
+      "bytes": 8812,
+      "sha256": "431dda9e81cf3b12587fe9a979340c460c33f5b74b74430195aedb13f878570c"
+    },
+    {
+      "path": "sources/0/outputs/device-care-agent/static/pilot.css",
+      "bytes": 8840,
+      "sha256": "eace818b2a6268248dc988c4686ed3c45c3e5a88ce21ed7df8c2b9c047db8000"
+    },
+    {
+      "path": "sources/0/outputs/device-care-agent/static/pilot.html",
+      "bytes": 3713,
+      "sha256": "3bff50050911e313144b56d19806f86341a0f0ae5e4ff8e228db01660a433078"
+    },
+    {
+      "path": "sources/0/outputs/device-care-agent/static/pilot.js",
+      "bytes": 10117,
+      "sha256": "69b9a4b66caa410f002e707f8edfcc3ef5350bf31ebad3a5434ea6302265c7da"
+    },
+    {
+      "path": "sources/0/outputs/device-care-agent/data/terminology.json",
+      "bytes": 6186,
+      "sha256": "e3cff5e8d13c8a182ba78a9a259554789cfad23dc400ba7ad1552734065dca1e"
+    },
+    {
+      "path": "sources/0/outputs/device-care-agent/data/manuals.json",
+      "bytes": 3258,
+      "sha256": "f72fa82b413e2c6f3dd933ddca076624b91e71b065d103522d839dfc8761ced0"
+    },
+    {
+      "path": "sources/0/outputs/device-care-agent/data/official_web.json",
+      "bytes": 6244,
+      "sha256": "b150f56109d30be2fe66c7ff8f8d4a184b9a08e890515d1a9688b9dffb0984bd"
+    },
+    {
+      "path": "sources/0/outputs/device-care-agent/data/press_references.json",
+      "bytes": 28089,
+      "sha256": "9a284892cd4925fe7afc836f94131b449189784413411c3c0d1edcb9b1ccf278"
+    },
+    {
+      "path": "sources/0/outputs/device-care-agent/data/questions.json",
+      "bytes": 27331,
+      "sha256": "b16dbf387dea844968160354e5a15f57e12c9bb049bcadfe3afdcea07462f25e"
+    },
+    {
+      "path": "sources/0/outputs/device-care-agent/data/example-P300.md",
+      "bytes": 201,
+      "sha256": "e69830043b1ec225d59da8cf82b994f5da94c3a16dafe117eeaa67fefdd11e04"
+    },
+    {
+      "path": "sources/0/outputs/device-care-agent/data/issues.json",
+      "bytes": 59819,
+      "sha256": "a2e1ce91e46f14fd5fe4b1f870c44037b7b74aa95cdc81b09ef8302055b9c5b4"
+    },
+    {
+      "path": "sources/0/outputs/device-care-agent/data/catalog.json",
+      "bytes": 1078,
+      "sha256": "6629004f09fb6ac78b3c0be4bc664c65a9e502e4075627b295599c1fbe8a56bb"
+    },
+    {
+      "path": "sources/0/outputs/device-care-agent/data/evaluation.json",
+      "bytes": 2160,
+      "sha256": "c1485161b4304c0754b561400be0b76ba8ab034ada0b91d023745e8478a9a053"
+    },
+    {
+      "path": "sources/0/outputs/device-care-agent/data/laifu/徕富产品目录.pdf",
+      "bytes": 27158548,
+      "sha256": "f82646c2c2a6964c1a05a610dba057c45e943b6301724f8243bb2d2197c4b0a7"
+    },
+    {
+      "path": "sources/0/outputs/device-care-agent/data/laifu/official_catalogues.json",
+      "bytes": 5625,
+      "sha256": "b3966f6a98cecd6f22239fc5f42ae822c260ae78a4baa0fb0df32f9d002b476e"
+    },
+    {
+      "path": "sources/0/outputs/device-care-agent/data/laifu/wechat_articles.json",
+      "bytes": 10400,
+      "sha256": "1e1e7edfbad3340e4d0ea05911113690e09f0c9880f7b88d6d05c641c8d080fe"
+    },
+    {
+      "path": "sources/0/outputs/device-care-agent/data/laifu/library.json",
+      "bytes": 2044,
+      "sha256": "fed5457eabd9b06e0d6965984dc7202a9f4d04c59fdf158ec62df8acea1c2418"
+    },
+    {
+      "path": "sources/0/outputs/device-care-agent/data/laifu/import_report.json",
+      "bytes": 270,
+      "sha256": "a4fad7fb2c42bc5b98199c917d175fa808bd92199aa8b656f8651f3eaefcf0de"
+    },
+    {
+      "path": "sources/0/outputs/device-care-agent/data/laifu/series.json",
+      "bytes": 1429,
+      "sha256": "4de86dd0739fb32dbf04960d64fe7157eb1eec508cc017aefde6185ff446a5ae"
+    },
+    {
+      "path": "sources/0/outputs/device-care-agent/data/laifu/fulltext.txt",
+      "bytes": 67249,
+      "sha256": "dc5f416d915fb0c29000aff5e7308260d7b0fc7fa39a5e1fe9419145dd15cab9"
+    },
+    {
+      "path": "sources/0/outputs/device-care-agent/data/laifu/verified_sections.json",
+      "bytes": 3150,
+      "sha256": "581a4c680aa52c3560592bd0556c696d68fb7e680604e78b64908d38909fdefd"
+    },
+    {
+      "path": "sources/0/outputs/device-care-agent/data/laifu/pages.json",
+      "bytes": 1269419,
+      "sha256": "4fd7c0dcb994c0061d39926efc2a4b88a75c2853c53cffbd5b6d827913a8c791"
+    },
+    {
+      "path": "sources/0/outputs/device-care-agent/data/archive-household/questions.json",
+      "bytes": 16866,
+      "sha256": "5b7110bb686bbef6549651cbd7208a3043290649bf0c33663a90ec446af90b15"
+    },
+    {
+      "path": "sources/0/outputs/device-care-agent/data/archive-household/issues.json",
+      "bytes": 22709,
+      "sha256": "a254f794e9d1e9441b65bf50f4046e4f9b66903a7f862a8f993f55aa6625ef44"
+    },
+    {
+      "path": "sources/0/outputs/device-care-agent/data/archive-household/catalog.json",
+      "bytes": 2174,
+      "sha256": "119435b2fe7ee719f7210d5005a4eb01df5e7834ce40f9709b25792393231c7c"
+    },
+    {
+      "path": "sources/0/outputs/device-care-agent/data/archive-locking/questions.json",
+      "bytes": 21480,
+      "sha256": "9af5e76d2c8b52bf01684b4685e1a540d79f8aad09616d518068528e870baaf6"
+    },
+    {
+      "path": "sources/0/outputs/device-care-agent/data/archive-locking/issues.json",
+      "bytes": 32034,
+      "sha256": "f89e6a5065ca2bdc087f49063768be34277d1d87f9a90163814595edc5de70f6"
+    },
+    {
+      "path": "sources/0/outputs/device-care-agent/data/archive-locking/catalog.json",
+      "bytes": 2565,
+      "sha256": "6aeab34a25594d4bf09489969f854afb019d570660dc801e567d80d2d9d7708e"
+    }
+  ],
+  "excluded": [
+    "/Users/houjiakuan/Documents/Codex/2026-11-26/wo-x/outputs/device-care-agent/.env.local-backup",
+    "/Users/houjiakuan/Documents/Codex/2026-11-26/wo-x/outputs/device-care-agent/.env.deepseek.example",
+    "/Users/houjiakuan/Documents/Codex/2026-11-26/wo-x/outputs/device-care-agent/.env.ollama.example",
+    "/Users/houjiakuan/Documents/Codex/2026-11-26/wo-x/outputs/device-care-agent/.env",
+    "/Users/houjiakuan/Documents/Codex/2026-11-26/wo-x/outputs/device-care-agent/.env.free.example",
+    "/Users/houjiakuan/Documents/Codex/2026-11-26/wo-x/outputs/device-care-agent/.env.example"
+  ]
+}
