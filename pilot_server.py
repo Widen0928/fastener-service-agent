@@ -73,7 +73,7 @@ def rate(key, limit, seconds=60):
 
 @app.middleware('http')
 async def guard(request, call_next):
-    if not os.getenv('TEST_ACCESS_CODE', '').strip():
+    if os.getenv('PILOT_PUBLIC_ACCESS','0')!='1' and not os.getenv('TEST_ACCESS_CODE', '').strip():
         return JSONResponse({'detail': '测试服务尚未配置口令'}, status_code=503)
     if request.method not in ['GET', 'HEAD']:
         origin = request.headers.get('origin')
@@ -90,6 +90,12 @@ async def guard(request, call_next):
         limit=6*1024*1024 if request.url.path=='/api/images/analyze' else 16384
         if length > limit:
             return JSONResponse({'detail': '请求过大'}, status_code=413)
+    if os.getenv('PILOT_PUBLIC_ACCESS','0')=='1' and request.url.path=='/api/me':
+        try:
+            identity(request)
+        except HTTPException:
+            response=login(Login(code='public'),request)
+            return response
     response = await call_next(request)
     response.headers.update({
         'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff',
@@ -124,7 +130,7 @@ def login(data: Login, request: Request):
     # Global limit also bounds proxy-IP spoofing and a small invite-only pilot.
     rate('login-global', 20)
     actual = os.getenv('TEST_ACCESS_CODE', '').strip()
-    if not actual or not hmac.compare_digest(data.code.strip().encode(), actual.encode()):
+    if os.getenv('PILOT_PUBLIC_ACCESS','0')!='1' and (not actual or not hmac.compare_digest(data.code.strip().encode(), actual.encode())):
         raise HTTPException(401, '测试口令不正确')
     token, owner = secrets.token_urlsafe(32), secrets.token_hex(16)
     prepare()

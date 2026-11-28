@@ -125,3 +125,12 @@ class PilotTests(unittest.TestCase):
         self.assertNotIn('owner', report[0])
         self.assertNotIn('token_hash', report[0])
         self.assertEqual(self.client.get('/api/pilot/export').status_code, 404)
+
+    def test_public_access_bootstraps_isolated_visitors_without_code(self):
+        with patch.dict(os.environ,{'PILOT_PUBLIC_ACCESS':'1','TEST_ACCESS_CODE':''}):
+            with TestClient(pilot.app,base_url='https://testserver') as other:
+                self.assertEqual(self.client.get('/api/me').status_code,200)
+                self.assertEqual(other.get('/api/me').status_code,200)
+                self.assertNotEqual(self.client.cookies.get(pilot.COOKIE),other.cookies.get(pilot.COOKIE))
+                self.assertEqual(self.client.get('/api/threads').json(),[])
+                self.assertEqual(other.get('/api/threads').json(),[])
