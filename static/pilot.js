@@ -1,6 +1,7 @@
 'use strict';
 const $=id=>document.getElementById(id);
 let trialTimer;
+let uploadLimitBytes=3*1024*1024;
 let busy=false,version=0,imageId='',imageConfirmed=false,previewUrl='';
 let thread=localStorage.getItem('laifu-pilot-thread')||crypto.randomUUID();
 localStorage.setItem('laifu-pilot-thread',thread);
@@ -36,7 +37,7 @@ function renderReply(reply){
 async function refreshThreads(){const rows=await api('/api/threads');$('thread-list').replaceChildren(...rows.map(r=>{const b=el('button',r.title+' · '+r.turns+'轮','secondary');b.setAttribute('aria-current',r.id===thread?'true':'false');b.onclick=async()=>{if(busy)return;thread=r.id;localStorage.setItem('laifu-pilot-thread',thread);clearImage();$('question').value='';$('workspace').classList.remove('history-open');try{await loadHistory();await refreshThreads()}catch(e){$('ask-error').textContent=e.message}};return b}))}
 $('toggle-history').onclick=()=>$('workspace').classList.toggle('history-open');
 async function loadHistory(){const marker=++version;const rows=await api('/api/history?'+new URLSearchParams({thread}));if(marker!==version)return;$('messages').replaceChildren();if(!rows.length)welcome();else for(const row of rows){message('user',row.question);renderReply(row.reply)}}
-async function enter(status){if(!status)status=await api('/api/me');$('loading-panel').hidden=true;setupTrial(status);$('provider-label').textContent='售后咨询';$('login-panel').hidden=true;$('workspace').hidden=false;document.body.classList.add('signed-in');syncViewport();await loadHistory();await refreshThreads()}
+async function enter(status){if(!status)status=await api('/api/me');$('loading-panel').hidden=true;setupTrial(status);uploadLimitBytes=status.upload_limit_bytes||5*1024*1024;$('upload-limit-label').textContent=(uploadLimitBytes/1024/1024)+'MB内，发送至DeepSeek识别';$('provider-label').textContent='售后咨询';$('login-panel').hidden=true;$('workspace').hidden=false;document.body.classList.add('signed-in');syncViewport();await loadHistory();await refreshThreads()}
 $('login-form').onsubmit=async e=>{e.preventDefault();$('login-button').disabled=true;$('login-error').textContent='';try{await api('/api/login',{code:$('access-code').value});$('access-code').value='';await enter()}catch(error){$('login-error').textContent=error.message}finally{$('login-button').disabled=false}};
 $('logout').onclick=async()=>{if(busy)return;try{await api('/api/logout',{});$('messages').replaceChildren();clearImage();$('workspace').hidden=true;$('login-panel').hidden=false;document.body.classList.remove('signed-in');await enter()}catch(e){$('ask-error').textContent=e.message}};
 $('new-chat').onclick=()=>{if(busy)return;version++;thread=crypto.randomUUID();localStorage.setItem('laifu-pilot-thread',thread);$('messages').replaceChildren();$('question').value='';$('ask-error').textContent='';clearImage();welcome();refreshThreads().catch(()=>{})};
@@ -58,7 +59,7 @@ $('image-observation').oninput=()=>{imageConfirmed=false;$('image-status').textC
 $('confirm-image').onclick=()=>{if(!imageId||!$('image-observation').value.trim())return;imageConfirmed=true;$('image-status').textContent='已确认。请在下方描述问题，再发送。';$('question').focus()};
 $('image-file').onchange=async()=>{
  const file=$('image-file').files[0];if(!file||busy)return;
- if(file.size>5*1024*1024){$('ask-error').textContent='图片大小限5MB';$('image-file').value='';return}
+ if(file.size>uploadLimitBytes){$('ask-error').textContent='图片大小限'+(uploadLimitBytes/1024/1024)+'MB';$('image-file').value='';return}
  clearImage();previewUrl=URL.createObjectURL(file);$('image-preview').src=previewUrl;$('image-panel').hidden=false;$('image-status').textContent='DeepSeek正在读取可见文字…';$('ask-error').textContent='';setBusy(true);
  try{const form=new FormData();form.append('file',file);const data=await api('/api/images/analyze',form);imageId=data.image_id;const o=data.observation;$('image-observation').value=[['品牌',o.brand],['型号',o.model],['设备类型',o.device_type],['报警文字',o.alarm_text],['可见文字',o.visible_text],['不确定项',o.uncertainties]].filter(x=>x[1]).map(x=>x.join('：')).join('\n').slice(0,1500);$('image-status').textContent=data.message}
  catch(error){$('image-status').textContent=error.message}

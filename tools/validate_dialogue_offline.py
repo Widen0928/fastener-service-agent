@@ -15,9 +15,11 @@ def main():
     with tempfile.TemporaryDirectory(prefix='fastener-offline-') as temporary:
         target = Path(temporary) / 'project'
         shutil.copytree(ROOT, target, ignore=shutil.ignore_patterns(
-            '.git', '.env', '.venv', 'runtime', '__pycache__', 'node_modules'))
+            '.git', '.env', '.env.*', '.venv', 'runtime', '__pycache__', 'node_modules', '.vercel'))
         os.chdir(target)
         sys.path.insert(0, str(target))
+        for key in ['DATABASE_URL','POSTGRES_URL','VERCEL','VERCEL_ENV','PILOT_DAILY_ASK_LIMIT','PILOT_PUBLIC_ACCESS','PILOT_TRIAL_ACCESS']:
+            os.environ.pop(key,None)
         os.environ.update(LLM_API_KEY='offline-not-real', LLM_PROVIDER='deepseek', LLM_BASE_URL='https://api.deepseek.com', FREE_MODEL_ONLY='0', PILOT_ALLOW_PAID_MODEL='1', FEEDBACK_SMTP_HOST='')
         def blocked(*args, **kwargs):
             raise RuntimeError('Offline verification: external network blocked')

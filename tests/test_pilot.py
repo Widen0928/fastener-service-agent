@@ -151,3 +151,61 @@ class PilotTests(unittest.TestCase):
             with self.store.connect() as c:
                 new=c.execute('SELECT owner FROM pilot_sessions WHERE token_hash=?',(pilot.digest(self.client.cookies.get(pilot.COOKIE)),)).fetchone()['owner']
             self.assertEqual(new,owner)
+
+    def test_trial_bootstrap_headers_and_invalid_cookie_recovery(self):
+        with patch.dict(os.environ,{'PILOT_TRIAL_ACCESS':'1','PILOT_PUBLIC_ACCESS':'0'}):
+            self.client.cookies.set(pilot.COOKIE,'stale-invalid-cookie',domain='testserver.local',path='/')
+            response=self.client.get('/api/me')
+            self.assertEqual(response.status_code,200)
+            self.assertEqual(response.json()['upload_limit_bytes'],5*1024*1024)
+            self.assertIn("frame-ancestors 'none'",response.headers['content-security-policy'])
+            token=self.client.cookies.get(pilot.COOKIE,domain='testserver.local',path='/')
+            with self.store.connect() as c:
+                c.execute('UPDATE pilot_trials SET deadline=0')
+            self.assertEqual(self.client.get('/api/me').status_code,401)
+            self.assertEqual(self.client.cookies.get(pilot.COOKIE,domain='testserver.local',path='/'),token)
+
+    def test_trial_creation_obeys_session_cap(self):
+        pilot.prepare()
+        with self.store.connect() as c:
+            c.executemany('INSERT INTO pilot_sessions VALUES (?,?,?)',[(str(i),'owner'+str(i),pilot.time.time()+1000) for i in range(200)])
+        with patch.dict(os.environ,{'PILOT_TRIAL_ACCESS':'1','PILOT_PUBLIC_ACCESS':'0'}):
+            response=self.client.get('/api/me')
+            self.assertEqual(response.status_code,429)
+            self.assertIn('会话已满',response.json()['detail'])
+
+    def test_public_access_recovers_expired_session_automatically(self):
+        with patch.dict(os.environ,{'PILOT_PUBLIC_ACCESS':'1','TEST_ACCESS_CODE':''}):
+            self.assertEqual(self.client.get('/api/me').status_code,200)
+            old=self.client.cookies.get(pilot.COOKIE)
+            with self.store.connect() as c:
+                c.execute('UPDATE pilot_sessions SET expires=0')
+            self.assertEqual(self.client.get('/api/me').status_code,200)
+            self.assertNotEqual(self.client.cookies.get(pilot.COOKIE),old)
+
+    def test_cloud_model_lease_and_daily_budget_gate_requests(self):
+        self.login()
+        with patch.object(pilot,'cloud_enabled',return_value=True),patch.dict(os.environ,{'PILOT_DAILY_ASK_LIMIT':'1'}):
+            held=pilot.acquire_model_slot()
+            self.assertEqual(self.client.post('/api/ask',json=self.question()).status_code,429)
+            pilot.release_model_slot(held)
+            reply=self.answer()
+            self.assertTrue(reply['run_id'])
+            denied=self.client.post('/api/ask',json=self.question())
+            self.assertEqual(denied.status_code,429)
+            self.assertIn('额度',denied.json()['detail'])
+            # Quota rejection releases the shared lease instead of blocking
+            # subsequent visitors until its timeout.
+            held=pilot.acquire_model_slot()
+            self.assertIsNotNone(held)
+            pilot.release_model_slot(held)
+
+    def test_cloud_daily_image_limit_blocks_before_vision_call(self):
+        self.login()
+        with patch.object(pilot,'cloud_enabled',return_value=True),patch.dict(os.environ,{'PILOT_DAILY_IMAGE_LIMIT':'0'}),patch('model_config.config',return_value={'provider':'deepseek'}),patch('model_config.pilot_allowed',return_value=True),patch('vision.analyze') as vision:
+            response=self.client.post('/api/images/analyze',files={'file':('sample.png',b'not-read-before-budget','image/png')})
+            self.assertEqual(response.status_code,429,response.text)
+            vision.assert_not_called()
+            lease=pilot.acquire_model_slot()
+            self.assertIsNotNone(lease)
+            pilot.release_model_slot(lease)

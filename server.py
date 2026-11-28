@@ -172,7 +172,7 @@ def feedback(data:Review):
         with store.connect() as c:
             question=c.execute("SELECT question FROM query_runs WHERE id=?",(data.run_id,)).fetchone()["question"]
         delivery=notify_feedback(data.run_id,question,data.note)
-        message={"sent":"维修反馈已保存，邮件已发送；不代表已安排维修。","not_configured":"维修反馈已保存到本机；邮箱尚未配置，未发送邮件。","failed":"维修反馈已保存，但邮件发送失败，请联系人工。"}[delivery]
+        message={"sent":"维修反馈已保存，邮件已发送；不代表已安排维修。","not_configured":("维修反馈已保存到服务端；邮箱尚未配置，未发送邮件。" if getattr(store,"backend","sqlite")=="postgres" else "维修反馈已保存到本机；邮箱尚未配置，未发送邮件。"),"failed":"维修反馈已保存，但邮件发送失败，请联系人工。"}[delivery]
         with store.connect() as c:
             c.execute("CREATE TABLE IF NOT EXISTS feedback_delivery(run_id TEXT PRIMARY KEY,status TEXT)")
             c.execute("INSERT OR REPLACE INTO feedback_delivery VALUES (?,?)",(data.run_id,delivery))

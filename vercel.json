@@ -1,0 +1,14 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "fastapi",
+  "functions": {
+    "pilot_server.py": {
+      "maxDuration": 300,
+      "includeFiles": "{data/**/*.json,static/pilot.*}",
+      "excludeFiles": "{.env*,.git/**,.venv/**,.vercel/**,runtime/**,tests/**,evals/**,tools/**,references/**,__pycache__/**,**/__pycache__/**,**/*.pyc,**/*.db,**/*.db-*,**/*.sqlite*,**/*.log,**/*.pdf,**/*.jpg,**/*.png,data/archive-*/**}"
+    }
+  },
+  "regions": [
+    "sin1"
+  ]
+}

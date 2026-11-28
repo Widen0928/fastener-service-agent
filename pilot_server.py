@@ -3,12 +3,14 @@ import hashlib
 import hmac
 import os
 import secrets
-import sqlite3
 import threading
 import time
 import json
 import uuid
 from collections import defaultdict, deque
+from weakref import WeakSet
+from starlette.concurrency import run_in_threadpool
+from cloud_limits import DurableLimits
 from pathlib import Path
 from urllib.parse import urlparse
 
@@ -26,18 +28,33 @@ COOKIE = 'equipment_pilot'
 MODEL_SLOT = threading.BoundedSemaphore(1)
 RATE_LOCK = threading.Lock()
 RATE_BUCKETS = defaultdict(deque)
+PREPARE_LOCK = threading.Lock()
+PREPARED_STORES = WeakSet()
+SESSION_LOCK = threading.Lock()
+
+
+def cloud_enabled():
+    return getattr(admin.store, "backend", "sqlite") == "postgres"
 
 
 def prepare():
-    with admin.store.connect() as c:
-        c.executescript('''
-        CREATE TABLE IF NOT EXISTS pilot_sessions(token_hash TEXT PRIMARY KEY, owner TEXT, expires REAL);
-        CREATE TABLE IF NOT EXISTS pilot_trials(token_hash TEXT PRIMARY KEY, deadline REAL);
-        CREATE TABLE IF NOT EXISTS pilot_runs(run_id TEXT PRIMARY KEY, owner TEXT, created TEXT);
-        CREATE TABLE IF NOT EXISTS pilot_images(id TEXT PRIMARY KEY, owner TEXT, observation TEXT, created TEXT DEFAULT CURRENT_TIMESTAMP);
-        ''')
-        if 'created' not in {r[1] for r in c.execute('PRAGMA table_info(pilot_runs)')}:
-            c.execute('ALTER TABLE pilot_runs ADD COLUMN created TEXT')
+    # Schema checks are per store/process, never per model or history request.
+    with PREPARE_LOCK:
+        if admin.store in PREPARED_STORES:
+            return
+        with admin.store.connect() as c:
+            if cloud_enabled():
+                c.execute('SELECT pg_advisory_xact_lock(?)', (714032001,))
+            c.executescript('''
+            CREATE TABLE IF NOT EXISTS pilot_sessions(token_hash TEXT PRIMARY KEY, owner TEXT, expires REAL);
+            CREATE TABLE IF NOT EXISTS pilot_trials(token_hash TEXT PRIMARY KEY, deadline REAL);
+            CREATE TABLE IF NOT EXISTS pilot_runs(run_id TEXT PRIMARY KEY, owner TEXT, created TEXT);
+            CREATE TABLE IF NOT EXISTS pilot_images(id TEXT PRIMARY KEY, owner TEXT, observation TEXT, created TEXT DEFAULT CURRENT_TIMESTAMP);
+            ''')
+            if 'created' not in {r[1] for r in c.execute('PRAGMA table_info(pilot_runs)')}:
+                c.execute('ALTER TABLE pilot_runs ADD COLUMN created TEXT')
+            DurableLimits(admin.store).prepare(c)
+        PREPARED_STORES.add(admin.store)
 
 
 def digest(token):
@@ -62,6 +79,11 @@ def identity(request):
 
 
 def rate(key, limit, seconds=60):
+    if cloud_enabled():
+        prepare()
+        if not DurableLimits(admin.store).allow(key,limit,seconds):
+            raise HTTPException(429, '请求较多，请稍后重试')
+        return
     now = time.monotonic()
     with RATE_LOCK:
         # All buckets expire; cap distinct keys rather than retaining arbitrary IPs.
@@ -76,48 +98,101 @@ def rate(key, limit, seconds=60):
         bucket.append(now)
 
 
+SECURITY_HEADERS = {
+    'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff',
+    'Referrer-Policy': 'no-referrer', 'X-Frame-Options': 'DENY',
+    'Content-Security-Policy': "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'"}
+
+
+def secure_response(response):
+    response.headers.update(SECURITY_HEADERS)
+    return response
+
+
+def new_session(request, trial=False):
+    prepare()
+    limits=DurableLimits(admin.store)
+    admission=limits.acquire('session-admission',seconds=15) if cloud_enabled() else None
+    if cloud_enabled() and not admission:
+        raise HTTPException(429,'正在创建其他访客会话，请稍后重试')
+    try:
+        with SESSION_LOCK:
+            token,owner=secrets.token_urlsafe(32),secrets.token_hex(16)
+            now=time.time()
+            with admin.store.connect() as c:
+                old_hash=digest(request.cookies.get(COOKIE,''))
+                old=c.execute('SELECT owner FROM pilot_sessions WHERE token_hash=? AND expires>?',(old_hash,now)).fetchone()
+                if old and not trial:
+                    owner=old['owner']
+                    c.execute('DELETE FROM pilot_sessions WHERE token_hash=?',(old_hash,))
+                    c.execute('DELETE FROM pilot_trials WHERE token_hash=?',(old_hash,))
+                c.execute('DELETE FROM pilot_trials WHERE token_hash IN (SELECT token_hash FROM pilot_sessions WHERE expires<=?)',(now,))
+                c.execute('DELETE FROM pilot_sessions WHERE expires<=?',(now,))
+                if c.execute('SELECT COUNT(*) FROM pilot_sessions').fetchone()[0]>=200:
+                    raise HTTPException(429,'测试会话已满，请联系测试负责人')
+                c.execute('INSERT INTO pilot_sessions VALUES (?,?,?)',(digest(token),owner,now+8*3600))
+                if trial:
+                    c.execute('INSERT INTO pilot_trials VALUES (?,?)',(digest(token),now+180))
+            response=JSONResponse({'authenticated':True,'trial_remaining':180 if trial else None,'upload_limit_bytes':(3 if cloud_enabled() else 5)*1024*1024})
+            response.set_cookie(COOKIE,token,httponly=True,
+                secure=request.url.hostname not in ['127.0.0.1','localhost','::1'],
+                samesite='strict',max_age=8*3600,path='/')
+            return response
+    finally:
+        if admission:
+            limits.release(admission,'session-admission')
+
+
+def bootstrap_visitor(request):
+    if request.url.path!='/api/me':
+        return None
+    public=os.getenv('PILOT_PUBLIC_ACCESS','0')=='1'
+    trial=os.getenv('PILOT_TRIAL_ACCESS','0')=='1'
+    if not public and not trial:
+        return None
+    token=request.cookies.get(COOKIE,'')
+    if token:
+        prepare()
+        with admin.store.connect() as c:
+            existing=c.execute('SELECT expires FROM pilot_sessions WHERE token_hash=?',(digest(token),)).fetchone()
+        # Existing trial/session cookies keep their original deadline, including
+        # after expiry; refresh cannot silently grant a second trial.
+        if existing:
+            if public and existing['expires']<=time.time():
+                rate('login-global',20)
+                return new_session(request)
+            return None
+    rate('trial-global' if trial and not public else 'login-global',20)
+    return new_session(request,trial=trial and not public)
+
+
 @app.middleware('http')
 async def guard(request, call_next):
     if os.getenv('PILOT_PUBLIC_ACCESS','0')!='1' and not os.getenv('TEST_ACCESS_CODE', '').strip():
-        return JSONResponse({'detail': '测试服务尚未配置口令'}, status_code=503)
+        return secure_response(JSONResponse({'detail': '测试服务尚未配置口令'}, status_code=503))
     if request.method not in ['GET', 'HEAD']:
         origin = request.headers.get('origin')
         if origin:
             parsed = urlparse(origin)
             if parsed.scheme not in ['http', 'https'] or parsed.netloc.lower() != request.headers.get('host', '').lower():
-                return JSONResponse({'detail': '不允许跨站提交'}, status_code=403)
+                return secure_response(JSONResponse({'detail': '不允许跨站提交'}, status_code=403))
         try:
             length = int(request.headers.get('content-length', '-1'))
         except ValueError:
             length = -1
         if length < 0:
-            return JSONResponse({'detail': '请求须携带内容长度'}, status_code=411)
-        limit=6*1024*1024 if request.url.path=='/api/images/analyze' else 16384
+            return secure_response(JSONResponse({'detail': '请求须携带内容长度'}, status_code=411))
+        image_limit=4*1024*1024 if cloud_enabled() else 6*1024*1024
+        limit=image_limit if request.url.path=='/api/images/analyze' else 16384
         if length > limit:
-            return JSONResponse({'detail': '请求过大'}, status_code=413)
-    if os.getenv('PILOT_TRIAL_ACCESS','0')=='1' and request.url.path=='/api/me' and not request.cookies.get(COOKIE):
-        rate('trial-global',20)
-        token,owner=secrets.token_urlsafe(32),secrets.token_hex(16)
-        deadline=time.time()+180
-        prepare()
-        with admin.store.connect() as c:
-            c.execute('INSERT INTO pilot_sessions VALUES (?,?,?)',(digest(token),owner,time.time()+8*3600))
-            c.execute('INSERT INTO pilot_trials VALUES (?,?)',(digest(token),deadline))
-        response=JSONResponse({'authenticated':True,'trial_remaining':180})
-        response.set_cookie(COOKIE,token,httponly=True,secure=request.url.hostname not in ['127.0.0.1','localhost','::1'],samesite='strict',max_age=8*3600,path='/')
-        return response
-    if os.getenv('PILOT_PUBLIC_ACCESS','0')=='1' and request.url.path=='/api/me':
-        try:
-            identity(request)
-        except HTTPException:
-            response=login(Login(code='public'),request)
-            return response
-    response = await call_next(request)
-    response.headers.update({
-        'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff',
-        'Referrer-Policy': 'no-referrer', 'X-Frame-Options': 'DENY',
-        'Content-Security-Policy': "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'"})
-    return response
+            return secure_response(JSONResponse({'detail': '请求过大'}, status_code=413))
+    try:
+        response=await run_in_threadpool(bootstrap_visitor,request)
+    except HTTPException as exc:
+        response=JSONResponse({'detail':exc.detail},status_code=exc.status_code)
+    if response is None:
+        response=await call_next(request)
+    return secure_response(response)
 
 
 @app.get('/')
@@ -148,26 +223,14 @@ def login(data: Login, request: Request):
     actual = os.getenv('TEST_ACCESS_CODE', '').strip()
     if os.getenv('PILOT_PUBLIC_ACCESS','0')!='1' and (not actual or not hmac.compare_digest(data.code.strip().encode(), actual.encode())):
         raise HTTPException(401, '测试口令不正确')
-    token, owner = secrets.token_urlsafe(32), secrets.token_hex(16)
-    prepare()
-    with admin.store.connect() as c:
-        old=c.execute('SELECT owner FROM pilot_sessions WHERE token_hash=? AND expires>?',(digest(request.cookies.get(COOKIE,'')),time.time())).fetchone()
-        if old:owner=old['owner']
-    with admin.store.connect() as c:
-        c.execute('DELETE FROM pilot_sessions WHERE expires<=?', (time.time(),))
-        if c.execute('SELECT COUNT(*) FROM pilot_sessions').fetchone()[0] >= 200:
-            raise HTTPException(429, '测试会话已满，请联系测试负责人')
-        c.execute('INSERT INTO pilot_sessions VALUES (?,?,?)', (digest(token), owner, time.time() + 8 * 3600))
-    response = JSONResponse({'authenticated': True})
-    secure = request.url.hostname not in ['127.0.0.1', 'localhost', '::1']
-    response.set_cookie(COOKIE, token, httponly=True, secure=secure, samesite='strict', max_age=8 * 3600, path='/')
-    return response
+    return new_session(request)
 
 
 @app.post('/api/logout')
 def logout(request: Request):
     prepare()
     with admin.store.connect() as c:
+        c.execute('DELETE FROM pilot_trials WHERE token_hash=?', (digest(request.cookies.get(COOKIE, '')),))
         c.execute('DELETE FROM pilot_sessions WHERE token_hash=?', (digest(request.cookies.get(COOKIE, '')),))
     response = JSONResponse({'authenticated': False})
     response.delete_cookie(COOKIE, path='/')
@@ -181,7 +244,7 @@ def me(request: Request):
     c=config()
     with admin.store.connect() as db:
         trial=db.execute('SELECT deadline FROM pilot_trials WHERE token_hash=?',(digest(request.cookies.get(COOKIE,'')),)).fetchone()
-    return {'authenticated': True,'provider':c['provider'],'model':c['model'],'trial_remaining':max(0,trial['deadline']-time.time()) if trial else None}
+    return {'authenticated': True,'provider':c['provider'],'model':c['model'],'trial_remaining':max(0,trial['deadline']-time.time()) if trial else None,'upload_limit_bytes':(3 if cloud_enabled() else 5)*1024*1024}
 
 
 @app.get('/api/catalog')
@@ -221,6 +284,39 @@ def public_reply(result):
             'suggestions':result.get('suggestions',[])}
 
 
+def acquire_model_slot():
+    if cloud_enabled():
+        prepare()
+        holder=DurableLimits(admin.store).acquire('model',seconds=300)
+        if holder is None:
+            raise HTTPException(429,'另一位测试者正在咨询，请稍后重试')
+        return holder
+    if not MODEL_SLOT.acquire(blocking=False):
+        raise HTTPException(429,'另一位测试者正在咨询，请稍后重试')
+    return None
+
+
+def consume_daily_budget(kind="ask"):
+    if not cloud_enabled():
+        return
+    try:
+        maximum=int(os.getenv('PILOT_DAILY_IMAGE_LIMIT','20') if kind=='image' else os.getenv('PILOT_DAILY_ASK_LIMIT','100'))
+    except ValueError:
+        raise HTTPException(503,'每日咨询额度配置无效，请联系负责人')
+    # UTC calendar day. The counter lives in the shared database, so clearing
+    # cookies, starting a new worker or re-deploying does not replenish it.
+    day=int(time.time()//86400)
+    if not DurableLimits(admin.store).allow(('daily-images:' if kind=='image' else 'daily-consultations:')+str(day),maximum,86400):
+        raise HTTPException(429,'今日图片识别额度已用完，请明天再试或联系人工' if kind=='image' else '今日演示咨询额度已用完，请明天再试或联系人工')
+
+
+def release_model_slot(holder):
+    if holder is not None:
+        DurableLimits(admin.store).release(holder,'model')
+    else:
+        MODEL_SLOT.release()
+
+
 @app.post('/api/ask')
 def ask(data: Ask, request: Request):
     owner = identity(request)
@@ -232,9 +328,9 @@ def ask(data: Ask, request: Request):
     if not data.question.strip():
         raise HTTPException(400, '请先描述问题')
     rate('ask:' + owner, 6)
-    if not MODEL_SLOT.acquire(blocking=False):
-        raise HTTPException(429, '另一位测试者正在咨询，请稍后重试')
+    model_lease=acquire_model_slot()
     try:
+        consume_daily_budget()
         from pilot_dialogue import plan,suggestions,SCOPE,active_history
         from model_client import chat
         session='pilot:'+owner+':'+data.thread
@@ -298,7 +394,7 @@ def ask(data: Ask, request: Request):
     except ValueError as exc:raise HTTPException(400,str(exc))
     except Exception:raise HTTPException(502,'模型咨询暂时失败，请稍后重试；不会自动切换付费服务或伪造回答')
     finally:
-        MODEL_SLOT.release()
+        release_model_slot(model_lease)
 
 
 @app.get('/api/history')
@@ -331,10 +427,12 @@ async def analyze_image(request: Request,file: UploadFile=File(...)):
     c=config()
     if not pilot_allowed(c) or c['provider']!='deepseek':raise HTTPException(503,'图片功能需要已授权的DeepSeek官方接口')
     rate('image:'+owner,3)
-    data=await file.read(5*1024*1024+1)
-    if len(data)>5*1024*1024:raise HTTPException(413,'图片大小限5MB')
-    if not MODEL_SLOT.acquire(blocking=False):raise HTTPException(429,'另一位测试者正在咨询，请稍后再上传')
+    max_bytes=(3 if cloud_enabled() else 5)*1024*1024
+    data=await file.read(max_bytes+1)
+    if len(data)>max_bytes:raise HTTPException(413,'图片大小限'+('3MB' if cloud_enabled() else '5MB'))
+    model_lease=acquire_model_slot()
     try:
+        consume_daily_budget('image')
         from vision import analyze
         import asyncio
         observation=await asyncio.to_thread(analyze,data,c)
@@ -342,9 +440,10 @@ async def analyze_image(request: Request,file: UploadFile=File(...)):
         with admin.store.connect() as db:
             db.execute('INSERT INTO pilot_images(id,owner,observation) VALUES (?,?,?)',(image_id,owner,json.dumps(observation,ensure_ascii=False)))
         return {'image_id':image_id,'observation':observation,'message':'请核对识别文字；确认后才用于设备判断和RAG检索。原图不保存在服务器。'}
+    except HTTPException:raise
     except (ValueError,OSError):raise HTTPException(400,'图片无法读取或识别结果无效，请使用清晰的JPG/PNG/WebP图片')
     except Exception:raise HTTPException(502,'图片识别暂时失败，请稍后重试')
-    finally:MODEL_SLOT.release()
+    finally:release_model_slot(model_lease)
 
 @app.get('/api/threads')
 def conversation_threads(request:Request):

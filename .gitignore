@@ -18,3 +18,4 @@ runtime/
 preview.jpg
 workflow-preview.jpg
 data/archive-*/
+.vercel

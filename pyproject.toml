@@ -1,0 +1,26 @@
+# Vercel installs from pyproject.toml when present. Keep these dependencies in
+# sync with requirements.txt; tests/test_deployment_manifest.py enforces parity.
+[project]
+name = "fastener-service-agent"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "fastapi>=0.115,<1",
+    "uvicorn>=0.30,<1",
+    "httpx>=0.27,<1",
+    "pydantic>=2.8,<3",
+    "python-multipart>=0.0.20,<1",
+    "pypdf>=5,<7",
+    "scikit-learn>=1.5,<2",
+    "python-dotenv>=1,<2",
+    "Pillow>=11,<13",
+    "psycopg[binary]>=3,<4",
+]
+
+# Explicitly select the customer app; server.py is the local administrator app.
+[tool.vercel]
+entrypoint = "pilot_server:app"
+
+[tool.vercel.fastapi.static]
+# Keep static responses behind the same security-header middleware as the APIs.
+cdn = false

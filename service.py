@@ -5,7 +5,7 @@ import io
 import json
 import os
 import re
-import sqlite3
+from database import open_connection
 import time
 import uuid
 from collections import OrderedDict
@@ -62,9 +62,42 @@ def contextual_query(question, history):
     return question
 
 class Store:
-    def __init__(self, path=DB):
-        self.path = str(path)
-        Path(self.path).parent.mkdir(parents=True, exist_ok=True)
+    def __init__(self, path=None):
+        self.database_url = os.getenv("DATABASE_URL", "").strip() if path is None else ""
+        self.backend = "postgres" if self.database_url else "sqlite"
+        self.path = str(path if path is not None else DB)
+        self._initializing_connection = None
+        if self.backend == "postgres":
+            if not self.database_url.startswith(("postgres://", "postgresql://")):
+                raise ValueError("DATABASE_URL must be a PostgreSQL connection URL")
+            self._initialize_postgres()
+        else:
+            if path is None and os.getenv("VERCEL"):
+                raise RuntimeError("A persistent DATABASE_URL is required on Vercel")
+            Path(self.path).parent.mkdir(parents=True, exist_ok=True)
+            self._initialize()
+
+    def _initialize_postgres(self):
+        # One atomic, versioned seed transaction across all cold-start instances.
+        # Reuse its connection in import helpers to avoid hundreds of connections.
+        files = [ROOT / name for name in ["service.py", "knowledge.py", "laifu.py", "enrichment.py", "wechat_articles.py"]]
+        files += sorted((ROOT / "data").rglob("*.json"))
+        signature = hashlib.sha256(b"postgres-schema-v1" + b"".join(p.read_bytes() for p in files)).hexdigest()
+        connection = open_connection(self.database_url)
+        try:
+            with connection:
+                connection.execute("SELECT pg_advisory_xact_lock(613495020)")
+                connection.execute("CREATE TABLE IF NOT EXISTS deployment_versions(version TEXT PRIMARY KEY)")
+                if connection.execute("SELECT 1 FROM deployment_versions WHERE version=?", (signature,)).fetchone():
+                    return
+                self._initializing_connection = connection
+                self._initialize()
+                connection.execute("INSERT INTO deployment_versions VALUES (?)", (signature,))
+        finally:
+            self._initializing_connection = None
+            connection.close()
+
+    def _initialize(self):
         with self.connect() as c:
             c.executescript("""
             CREATE TABLE IF NOT EXISTS conversations(seq INTEGER PRIMARY KEY AUTOINCREMENT, session TEXT, model TEXT, device TEXT, question TEXT, answer TEXT);
@@ -93,8 +126,10 @@ class Store:
 
     @contextmanager
     def connect(self):
-        c = sqlite3.connect(self.path, timeout=10)
-        c.row_factory = sqlite3.Row
+        if self._initializing_connection is not None:
+            yield self._initializing_connection
+            return
+        c = open_connection(self.database_url or self.path)
         try:
             with c:
                 yield c
@@ -243,7 +278,7 @@ class Store:
             return {"id":jid,"proposal":pid,"device":proposal["device"],"question":proposal["question"],"status":"待处理"}
 
     def jobs(self):
-        with self.connect() as c: return [dict(r) for r in c.execute("SELECT * FROM jobs ORDER BY rowid DESC")]
+        with self.connect() as c: return [dict(r) for r in c.execute("SELECT * FROM jobs ORDER BY " + ("id" if self.backend == "postgres" else "rowid") + " DESC")]
 
 TOOLS=[{"type":"function","function":{"name":name,"description":desc,"parameters":{"type":"object","properties":props,"required":list(props),"additionalProperties":False}}} for name,desc,props in [
     ("search_manual","检索当前所选型号的说明书",{"query":{"type":"string"}}),
