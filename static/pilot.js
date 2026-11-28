@@ -35,7 +35,7 @@ function renderReply(reply){
 async function refreshThreads(){const rows=await api('/api/threads');$('thread-list').replaceChildren(...rows.map(r=>{const b=el('button',r.title+' · '+r.turns+'轮','secondary');b.setAttribute('aria-current',r.id===thread?'true':'false');b.onclick=async()=>{if(busy)return;thread=r.id;localStorage.setItem('laifu-pilot-thread',thread);clearImage();$('question').value='';$('workspace').classList.remove('history-open');try{await loadHistory();await refreshThreads()}catch(e){$('ask-error').textContent=e.message}};return b}))}
 $('toggle-history').onclick=()=>$('workspace').classList.toggle('history-open');
 async function loadHistory(){const marker=++version;const rows=await api('/api/history?'+new URLSearchParams({thread}));if(marker!==version)return;$('messages').replaceChildren();if(!rows.length)welcome();else for(const row of rows){message('user',row.question);renderReply(row.reply)}}
-async function enter(){const status=await api('/api/me');$('provider-label').textContent='售后咨询';$('login-panel').hidden=true;$('workspace').hidden=false;document.body.classList.add('signed-in');syncViewport();await loadHistory();await refreshThreads()}
+async function enter(status){if(!status)status=await api('/api/me');$('loading-panel').hidden=true;$('provider-label').textContent='售后咨询';$('login-panel').hidden=true;$('workspace').hidden=false;document.body.classList.add('signed-in');syncViewport();await loadHistory();await refreshThreads()}
 $('login-form').onsubmit=async e=>{e.preventDefault();$('login-button').disabled=true;$('login-error').textContent='';try{await api('/api/login',{code:$('access-code').value});$('access-code').value='';await enter()}catch(error){$('login-error').textContent=error.message}finally{$('login-button').disabled=false}};
 $('logout').onclick=async()=>{if(busy)return;try{await api('/api/logout',{});$('messages').replaceChildren();clearImage();$('workspace').hidden=true;$('login-panel').hidden=false;document.body.classList.remove('signed-in');await enter()}catch(e){$('ask-error').textContent=e.message}};
 $('new-chat').onclick=()=>{if(busy)return;version++;thread=crypto.randomUUID();localStorage.setItem('laifu-pilot-thread',thread);$('messages').replaceChildren();$('question').value='';$('ask-error').textContent='';clearImage();welcome();refreshThreads().catch(()=>{})};
@@ -63,6 +63,6 @@ $('image-file').onchange=async()=>{
  catch(error){$('image-status').textContent=error.message}
  finally{setBusy(false)}
 };
-api('/api/me').then(status=>{if(status.authenticated)$('logout').textContent='清除会话';return enter()}).catch(error=>{if(!error.message.includes('口令')&&!error.message.includes('过期'))$('login-error').textContent=error.message});
+api('/api/me').then(status=>{if(status.authenticated)$('logout').textContent='清除会话';return enter(status)}).catch(error=>{$('loading-panel').hidden=true;$('login-panel').hidden=false;if(!error.message.includes('口令')&&!error.message.includes('过期'))$('login-error').textContent=error.message});
 function syncViewport(){document.documentElement.style.setProperty('--pilot-height',Math.round(window.visualViewport?.height||window.innerHeight)+'px')}
 window.addEventListener('resize',syncViewport);window.visualViewport?.addEventListener('resize',syncViewport);syncViewport();
