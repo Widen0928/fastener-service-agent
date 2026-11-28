@@ -18,6 +18,10 @@ def _plan(question, history):
     if outside:
         return {'intent':'out_of_scope','resolved_model':'PRESS','device_hint':hint,'basis':'当前仅支持徕富冲床场景，不根据相似词强行套用',
                 'clarification':'这轮测试已收敛到徕富冲床售后。你提到的设备或工序不在当前范围，我不能把冲床资料套用过去。你是要询问徕富冲床，还是另一个设备？'}
+    from repair_policy import wiring_request
+    if wiring_request(question):
+        return {'intent':'wiring','resolved_model':'PRESS','device_hint':hint,
+                'basis':'电气接线操作需要匹配实机且经核验的图纸，转人工核对，不生成接法'}
     if any(w in question for w in DEVICE_SWITCH_MARKERS):hint=found.group() if found else ''
     vague=question.strip(' 。！？!?') in ['你好','您好','在吗','设备坏了','机器坏了','帮我看看','不知道型号','不清楚型号']
     if vague and not (previous.get('intent')=='fault' and history):
@@ -44,6 +48,9 @@ def _plan(question, history):
 
 
 def suggestions(dialogue, evidence):
+    if dialogue['intent']=='wiring':
+        return [{'label':'联系人工售后','question':'请转人工，核对这台设备的电气接线资料。','action':'send'},
+                {'label':'补充已有铭牌或图号','question':'我手头已有的铭牌信息／厂家图号是：','action':'fill'}]
     if dialogue.get('facts',{}).get('request_status')=='resolved':
         return [{'label':'问题再次出现','question':'刚才的问题又出现了。','action':'send'},{'label':'咨询其他问题','question':'我还有一个问题：','action':'fill'}]
     if dialogue['intent']=='purchase' and dialogue.get('facts',{}).get('purchase_condition'):
@@ -75,12 +82,15 @@ def plan(question,history):
     # Explicit resumption restores the saved business topic after small talk.
     if d['intent']=='general' and any(w in question for w in ['回到刚才','继续刚才','接着刚才','继续购机','继续买机器']):
         topic=facts.get('topic')
-        if topic in ['purchase','fault','catalogue','tutorial']:
+        if topic in ['purchase','fault','wiring','catalogue','tutorial']:
             d.update(intent=topic,resolved_model='LAIFU-CATALOG' if topic=='catalogue' else 'PRESS')
-    if any(w in question for w in ['已经解决','问题解决了','故障排除了','修好了']):
+    resolution=any(w in question for w in ['已经解决','问题解决了','故障排除了','修好了'])
+    negated=bool(re.search(r'还没|未解决|没解决|没修好|未修好|不是.{0,8}(解决|修好|排除)|没有.{0,6}(解决|修好|排除)',question))
+    hypothetical=bool(re.search(r'如果|假如|要是|是否|修好.{0,12}[吗么？?]|解决.{0,12}[吗么？?]',question))
+    if resolution and not negated and not hypothetical:
         facts['request_status']='resolved'
         d.update(intent='general',resolved_model='PRESS')
-    elif (d['intent']=='fault' or facts.get('topic')=='fault') and any(w in question for w in ['还没解决','仍未解决','还是不行','又出现','报警','漏油','不启动']):
+    elif (d['intent']=='fault' or facts.get('topic')=='fault') and (negated or any(w in question for w in ['还没解决','仍未解决','还是不行','又出现','报警','漏油','不启动'])):
         facts['request_status']='open'
         d.update(intent='fault',resolved_model='PRESS')
 
@@ -92,9 +102,18 @@ def plan(question,history):
         facts['active_request']=next((h['question'][:700] for h in reversed(history) if any(w in h['question'] for w in ['多少钱','报价','价格','想买','购买','预算'])), '')
         facts['topic']='purchase'
     elif d['intent']=='fault':facts['topic']='fault'
+    elif d['intent']=='wiring':facts['topic']='wiring'
     elif d['intent']=='catalogue':facts['topic']='catalogue'
     if d['intent']=='fault' and any(w in question for w in ['没反应','没有反应','报警','故障','不动','不启动','不转','漏油','异响']):facts['symptom']=question[:500]
     if any(w in question for w in ['已经','检查过','正常','换过','换了','不是','没有','说错','更正']):facts['last_observation']=question[:500]
+    if d['intent']=='fault' and not hypothetical:
+        # Persist only customer reports, never inferred results of our questions.
+        # Keep corrections in order so the model can supersede an older report.
+        observation={'text':question[:300],
+                     'kind':'correction' if any(w in question for w in ['说错','更正','纠正','其实','判断错']) else 'reported'}
+        log=list(facts.get('observation_log',[]))
+        if not log or log[-1]!=observation:log.append(observation)
+        facts['observation_log']=log[-12:]
     if d['intent']=='purchase':
         if '新机' in question:facts['purchase_condition']='new'
         elif '二手' in question:facts['purchase_condition']='used'

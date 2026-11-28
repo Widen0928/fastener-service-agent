@@ -295,7 +295,7 @@ def public_reply(result):
     return {'run_id': result.get('run_id'), 'answer': result['answer'],
             'citations': citations, 'elapsed_ms': result.get('elapsed_ms', 0),
             'dialogue':result.get('dialogue',{}),'evidence_level':result.get('evidence_level','document'),
-            'suggestions':result.get('suggestions',[])}
+            'suggestions':result.get('suggestions',[]),'handoff':result.get('handoff')}
 
 
 def acquire_model_slot():
@@ -366,7 +366,11 @@ def ask(data: Ask, request: Request):
         started=time.perf_counter()
         from consultation import handoff
         handoff_answer=handoff(question)
-        if dialogue['intent'] in ['general','purchase'] and not handoff_answer:
+        if dialogue['intent']=='wiring':
+            from repair_policy import wiring_reply
+            result=wiring_reply(dialogue)
+            level='requires_manual'
+        elif dialogue['intent'] in ['general','purchase'] and not handoff_answer:
             from consultation import general_chat
             result=general_chat(effective,history,dialogue)
             level='conversation'
@@ -374,7 +378,7 @@ def ask(data: Ask, request: Request):
             result={'answer':handoff_answer or dialogue['clarification'],'citations':[],'trace':[],'mode':'clarify','proposal':None}
             level='clarification'
         else:
-            result=admin.Engine(admin.store).ask(effective,dialogue['resolved_model'],mode='rag',history=history)
+            result=admin.Engine(admin.store).ask(effective,dialogue['resolved_model'],mode='rag',history=history,dialogue=dialogue)
             real=[x for x in result.get('citations',[]) if x.get('knowledge_kind')!='official_article_index_only']
             level='document' if real else 'index_only' if result.get('citations') else 'none'
             # Product catalogues describe equipment; they do not establish an
@@ -387,6 +391,8 @@ def ask(data: Ask, request: Request):
             if level in ['none','index_only'] and dialogue['intent']=='fault' and model_config['provider']=='deepseek':
                 context='\n'.join(x['question'][:500] for x in history[-6:])+ '\n已记录用户观察：'+json.dumps(dialogue.get('facts',{}),ensure_ascii=False)
                 messages=[{'role':'system','content':'你是徕富冲床咨询助手。本次没有可验证的厂家维修依据。自动提供待核验的通用分析，绝不声称已联网或代表厂家。不得猜报警编号含义、压力、间隙、接线、屏蔽保护或拆解步骤。最多给2个低风险核对方向，再只追问1个最关键问题。用户描述是观察，不是确定故障结论。不能从屏幕亮或电机无声排除气压联锁，不知道结构不能判断水压系统；仅限外部观察，不要求打开电柜。若客户不知道型号，接受并继续按现象分析，不重复索要型号；根据已回答信息问下一个问题。直接自然回答，不添加通用分析或模型名称标题；涉及尚不能确认的具体结论时，在对应句子说明不确定性。'},{'role':'user','content':'对话背景：'+context+'\n当前问题：'+effective}]
+                from repair_policy import REPAIR_PROMPT
+                messages.insert(1,{'role':'system','content':REPAIR_PROMPT})
                 with __import__('httpx').Client(timeout=90) as client:
                     generated=chat(client,model_config,messages)
                 result['answer']=generated['choices'][0]['message']['content']
@@ -395,6 +401,9 @@ def ask(data: Ask, request: Request):
 
         from consultation import offer_handoff
         offer_handoff(result,dialogue,level in ['none','index_only','model_general'])
+        if handoff_answer:
+            from repair_policy import human_contact,repair_summary
+            result['handoff']=human_contact('客户请求联系商家人工售后。',repair_summary(dialogue,question))
         result.update({'dialogue':dialogue,'evidence_level':level,'suggestions':suggestions(dialogue,level),
                        'elapsed_ms':round((time.perf_counter()-started)*1000),'history_turns':len(history),'run_id':uuid.uuid4().hex,
                        'confirmed_image_context':image_note})

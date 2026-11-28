@@ -140,7 +140,7 @@ const source=fs.readFileSync(process.argv[1],'utf8');
 async function scenario(mode){
  const token='browser-recovery-'+ 'B'.repeat(32),stored=[],calls=[],elements=new Map();
  let stripped=false,authenticated=mode!=='login-first',claimCount=0,meCount=0;
- function element(){return {hidden:false,value:'',textContent:'',disabled:false,style:{setProperty(){}},classList:{add(){},remove(){}},append(){},replaceChildren(){},setAttribute(){},focus(){},remove(){},click(){}}}
+ function element(){return {hidden:false,value:'',textContent:'',disabled:false,style:{setProperty(){}},classList:{add(){},remove(){}},append(){},replaceChildren(){},setAttribute(){},addEventListener(){},focus(){},remove(){},click(){}}}
  function get(id){if(!elements.has(id))elements.set(id,element());return elements.get(id)}
  const context={URLSearchParams,URL,FormData,crypto:require('crypto').webcrypto,
   setInterval(){return 1},clearInterval(){},

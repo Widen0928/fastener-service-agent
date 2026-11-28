@@ -255,7 +255,10 @@ def consult(data:Consultation):
     history=active_history(data.question,store.history(data.session_id,scope,''))
     dialogue=plan(data.question,history)
     answer=handoff(data.question)
-    if dialogue['intent'] in ['general','purchase'] and not answer:
+    if dialogue['intent']=='wiring':
+        from repair_policy import wiring_reply
+        result=wiring_reply(dialogue)
+    elif dialogue['intent'] in ['general','purchase'] and not answer:
         from consultation import general_chat
         try:result=general_chat(data.question,history,dialogue)
         except Exception:raise HTTPException(502,'模型咨询暂时失败，请稍后重试。')
@@ -263,10 +266,13 @@ def consult(data:Consultation):
         result={'answer':answer or dialogue['clarification'],'citations':[],'trace':[],'mode':'consultation','proposal':None}
     else:
         effective=data.question+('；客户提供型号：'+dialogue['device_hint'] if dialogue.get('device_hint') else '')
-        try:result=Engine(store).ask(effective,dialogue['resolved_model'],mode='rag',history=history)
+        try:result=Engine(store).ask(effective,dialogue['resolved_model'],mode='rag',history=history,dialogue=dialogue)
         except Exception:raise HTTPException(502,'模型咨询暂时失败，请重试或提交维修反馈。')
     from consultation import offer_handoff
     offer_handoff(result,dialogue)
+    if answer:
+        from repair_policy import human_contact,repair_summary
+        result['handoff']=human_contact('客户请求联系商家人工售后。',repair_summary(dialogue,data.question))
     result.update(dialogue=dialogue,run_id=uuid.uuid4().hex)
     prepare_reviews()
     with store.connect() as c:c.execute('INSERT INTO query_runs VALUES (?,?,?,?)',(result['run_id'],data.question,scope,json.dumps(result,ensure_ascii=False)))
