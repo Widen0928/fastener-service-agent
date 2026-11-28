@@ -21,6 +21,8 @@ __pycache__
 node_modules
 work
 outputs
+deploy
+render.yaml
 
 # Developer-only fixtures, reports, launchers, and raw reference assets.
 evals

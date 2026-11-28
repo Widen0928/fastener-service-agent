@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: fastener-mobile-gateway
+    runtime: node
+    plan: free
+    region: singapore
+    repo: https://github.com/Widen0928/fastener-service-agent
+    branch: main
+    autoDeployTrigger: 'off'
+    rootDir: deploy/mobile-gateway
+    buildCommand: npm ci --omit=dev --no-audit --no-fund
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_VERSION
+        value: 24.22.1
+      - key: NODE_ENV
+        value: production

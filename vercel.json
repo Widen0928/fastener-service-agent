@@ -5,7 +5,7 @@
     "pilot_server.py": {
       "maxDuration": 300,
       "includeFiles": "{data/**/*.json,static/pilot.*}",
-      "excludeFiles": "{.env*,.git/**,.venv/**,.vercel/**,runtime/**,tests/**,evals/**,tools/**,references/**,__pycache__/**,**/__pycache__/**,**/*.pyc,**/*.db,**/*.db-*,**/*.sqlite*,**/*.log,**/*.pdf,**/*.jpg,**/*.png,data/archive-*/**}"
+      "excludeFiles": "{.env*,.git/**,.venv/**,.vercel/**,runtime/**,deploy/**,render.yaml,tests/**,evals/**,tools/**,references/**,__pycache__/**,**/__pycache__/**,**/*.pyc,**/*.db,**/*.db-*,**/*.sqlite*,**/*.log,**/*.pdf,**/*.jpg,**/*.png,data/archive-*/**}"
     }
   },
   "regions": [
