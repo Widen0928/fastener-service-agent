@@ -4,7 +4,7 @@
 
 ## Live demo and current status November 28 2026
 
-[Open the customer demo](https://doe-stars-again-panels.trycloudflare.com). New visitors receive a three-minute trial without a code. A countdown is displayed, and visitors may enter the access code early. After expiry, a code supplied by the author is required to continue. The code is not published in this repository. Model calls are billed to the author's DeepSeek account.
+[Open the customer demo](https://carroll-border-fell-fourth.trycloudflare.com). New visitors receive a three-minute trial without a code. A countdown is displayed, and visitors may enter the access code early. After expiry, a code supplied by the author is required to continue. The code is not published in this repository. Model calls are billed to the author's DeepSeek account.
 
 This is a temporary Cloudflare tunnel to a Mac, not permanent cloud hosting. The Mac must remain online and awake; restarting the tunnel changes the URL. An unavailable link does not prevent running the source locally.
 
