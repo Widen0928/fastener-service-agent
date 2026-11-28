@@ -208,11 +208,12 @@ def ask(data: Ask, request: Request):
     if not MODEL_SLOT.acquire(blocking=False):
         raise HTTPException(429, '另一位测试者正在咨询，请稍后重试')
     try:
-        from pilot_dialogue import plan,suggestions,SCOPE
+        from pilot_dialogue import plan,suggestions,SCOPE,active_history
         from model_client import chat
         session='pilot:'+owner+':'+data.thread
         history=admin.store.history(session,SCOPE,'')
         question=data.question.strip()
+        history=active_history(question,history)
         image_note=''
         if data.image_id:
             with admin.store.connect() as c:

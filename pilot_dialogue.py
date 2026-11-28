@@ -3,6 +3,8 @@ import re
 
 SCOPE='LAIFU-PILOT'
 
+DEVICE_SWITCH_MARKERS=('换台','另一台','新设备','换一台','换个设备')
+
 def _plan(question, history):
     previous=(history[-1].get('result') or {}).get('dialogue',{}) if history else {}
     hint=previous.get('device_hint','')
@@ -16,7 +18,7 @@ def _plan(question, history):
     if outside:
         return {'intent':'out_of_scope','resolved_model':'PRESS','device_hint':hint,'basis':'当前仅支持徕富冲床场景，不根据相似词强行套用',
                 'clarification':'这轮测试已收敛到徕富冲床售后。你提到的设备或工序不在当前范围，我不能把冲床资料套用过去。你是要询问徕富冲床，还是另一个设备？'}
-    if any(w in question for w in ['换台','另一台','新设备']):hint=found.group() if found else ''
+    if any(w in question for w in DEVICE_SWITCH_MARKERS):hint=found.group() if found else ''
     vague=question.strip(' 。！？!?') in ['你好','您好','在吗','设备坏了','机器坏了','帮我看看','不知道型号','不清楚型号']
     if vague and not (previous.get('intent')=='fault' and history):
         return {'intent':'clarify','resolved_model':'PRESS','device_hint':hint,'basis':'信息不足，尚未确认设备',
@@ -24,10 +26,11 @@ def _plan(question, history):
     fault=bool(re.search(r'\bE[0-9]+',question.upper())) or any(w in question for w in ['没反应','没有反应','不能启动','启动不了','开不了机','黑屏','不通电','不启动','报警','故障','不动','不转','异响','卡','过载','过负载','漏油','停不住','连冲','发热','不正常'])
     catalogue=any(w in question for w in ['系列','配置','标配','选配','参数','吨位','行程','什么意思','区别','售后服务','联系方式','电话'])
     tutorial=any(w in question for w in ['教程','视频','黄油','稀油','齿轮油','说明书'])
+    purchase_detail=(previous.get('intent')=='purchase' and any(w in question for w in ['新机','二手','标准配置','标配']) and not any(w in question for w in ['有哪些','是什么','介绍','区别','包含什么']))
     pending=previous.get('facts',{}).get('active_request','') if previous.get('intent')=='purchase' else ''
     if not pending and previous.get('intent') in ['general','clarify'] and history and any(w in history[-1]['question'] for w in ['多少钱','报价','价格','想买','购买','预算']):
         pending=history[-1]['question']
-    if not fault and (any(w in question for w in ['多少钱','报价','价格','想买','购买','预算']) or (found and question.strip()==found.group() and pending)):
+    if not fault and (any(w in question for w in ['多少钱','报价','价格','想买','购买','预算']) or purchase_detail or (found and question.strip()==found.group() and pending)):
         return {'intent':'purchase','resolved_model':'PRESS','device_hint':hint,'basis':'购买/价格咨询，沿用型号及未完成问题，不重新开始识别设备'}
     if not fault and not catalogue and not tutorial and hint and found and question.strip()==found.group():
         resume=previous.get('intent','general')
@@ -56,11 +59,14 @@ def suggestions(dialogue, evidence):
 
 def plan(question,history):
     """Persist observations as slots; unknown model is valid, never a gate."""
+    history=active_history(question,history)
     previous=(history[-1].get('result') or {}).get('dialogue',{}) if history else {}
-    reset=any(w in question for w in ['换台','另一台','新设备'])
+    reset=any(w in question for w in DEVICE_SWITCH_MARKERS)
     facts={} if reset else dict(previous.get('facts',{}))
     unknown=bool(re.search(r'(不知道|不清楚|不确定|找不到|没有).{0,6}型号|型号.{0,6}(不知道|不清楚|不确定)',question))
-    if unknown:facts['model_status']='unknown'
+    if unknown:
+        facts['model_status']='unknown'
+        facts.pop('device_model',None)
     d=_plan(question,[] if reset else history)
     if d.get('device_hint') and not unknown:
         facts['model_status']='provided';facts['device_model']=d['device_hint']
@@ -73,9 +79,22 @@ def plan(question,history):
     elif d['intent']=='catalogue':facts['topic']='catalogue'
     if d['intent']=='fault' and any(w in question for w in ['没反应','没有反应','报警','故障','不动','不启动','不转','漏油','异响']):facts['symptom']=question[:500]
     if any(w in question for w in ['已经','检查过','正常','换过','换了']):facts['last_observation']=question[:500]
+    if d['intent']=='purchase':
+        if '新机' in question:facts['purchase_condition']='new'
+        elif '二手' in question:facts['purchase_condition']='used'
+    if unknown:d['device_hint']=''
     d['facts']=facts
     if unknown and d['intent']=='clarify':
         if facts.get('symptom'):
             d.update(intent='fault',resolved_model='PRESS');d.pop('clarification',None)
         else:d['clarification']='不知道型号也可以先咨询。请先说最明显的现象：屏幕有没有亮、主电机有没有声音，还是电机在转但滑块不动？'
     return d
+
+
+def active_history(question,history):
+    """Keep visible transcript intact, but cut model context at device switches."""
+    markers=DEVICE_SWITCH_MARKERS
+    if any(w in question for w in markers):return []
+    for i in range(len(history)-1,-1,-1):
+        if any(w in history[i]['question'] for w in markers):return history[i:]
+    return history

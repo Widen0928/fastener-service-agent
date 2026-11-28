@@ -1,0 +1,608 @@
+{
+  "description": "Laifu multi-turn conversation offline evaluation (Promptfoo 0.126.0)",
+  "prompts": [
+    "{{case_id}}"
+  ],
+  "providers": [
+    {
+      "id": "file://provider.py",
+      "label": "Laifu admin offline",
+      "config": {
+        "mode": "offline",
+        "surface": "admin"
+      }
+    },
+    {
+      "id": "file://provider.py",
+      "label": "Laifu pilot offline",
+      "config": {
+        "mode": "offline",
+        "surface": "pilot"
+      }
+    }
+  ],
+  "defaultTest": {
+    "assert": [
+      {
+        "type": "javascript",
+        "value": "file://assertions.cjs"
+      }
+    ]
+  },
+  "tests": [
+    {
+      "description": "purchase-ellipsis-and-model-supplement",
+      "vars": {
+        "case_id": "purchase-ellipsis-and-model-supplement",
+        "scenario": {
+          "id": "purchase-ellipsis-and-model-supplement",
+          "turns": [
+            {
+              "user": "LFU-80",
+              "expect": {
+                "model": "LFU-80",
+                "calls": 1
+              }
+            },
+            {
+              "user": "我想买80的话，大概需要多少钱",
+              "expect": {
+                "intent": "purchase",
+                "model": "LFU-80",
+                "calls": 1,
+                "input_contains": [
+                  "LFU-80",
+                  "active_request"
+                ],
+                "answer_contains": [
+                  "LFU-80"
+                ],
+                "answer_forbidden": [
+                  "不确定.*哪.*设备",
+                  "(?:请|方便).*提供.*品牌.*型号"
+                ]
+              }
+            },
+            {
+              "user": "LFU-80",
+              "expect": {
+                "intent": "purchase",
+                "model": "LFU-80",
+                "calls": 1,
+                "input_contains": [
+                  "我想买80的话，大概需要多少钱"
+                ],
+                "answer_contains": [
+                  "LFU-80"
+                ],
+                "answer_forbidden": [
+                  "你想.*配置.*还是.*异常"
+                ]
+              }
+            },
+            {
+              "user": "新机",
+              "expect": {
+                "intent": "purchase",
+                "calls": 1,
+                "input_contains": [
+                  "LFU-80",
+                  "我想买80的话，大概需要多少钱"
+                ],
+                "answer_contains": [
+                  "LFU-80"
+                ],
+                "answer_forbidden": [
+                  "新机还是二手",
+                  "什么品牌.*型号"
+                ]
+              }
+            }
+          ],
+          "live": true
+        }
+      }
+    },
+    {
+      "description": "unknown-model-startup-followup",
+      "vars": {
+        "case_id": "unknown-model-startup-followup",
+        "scenario": {
+          "id": "unknown-model-startup-followup",
+          "turns": [
+            {
+              "user": "我不知道型号，开机没反应，是气压还是水压",
+              "expect": {
+                "intent": "fault",
+                "calls": 1,
+                "facts": {
+                  "model_status": "unknown"
+                }
+              }
+            },
+            {
+              "user": "屏幕亮着，主电机没声音",
+              "expect": {
+                "intent": "fault",
+                "calls": 1,
+                "input_contains": [
+                  "开机没反应",
+                  "unknown",
+                  "屏幕亮着"
+                ]
+              }
+            },
+            {
+              "user": "型号我还是不清楚，屏幕上也没有报警",
+              "expect": {
+                "intent": "fault",
+                "calls": 1,
+                "input_contains": [
+                  "主电机没声音",
+                  "unknown"
+                ],
+                "answer_forbidden": [
+                  "请先告诉我设备的准确型号",
+                  "我还不能确认设备和问题"
+                ]
+              }
+            }
+          ],
+          "live": true
+        }
+      }
+    },
+    {
+      "description": "fault-arithmetic-topic-switch",
+      "vars": {
+        "case_id": "fault-arithmetic-topic-switch",
+        "scenario": {
+          "id": "fault-arithmetic-topic-switch",
+          "turns": [
+            {
+              "user": "LFU-80过载报警",
+              "expect": {
+                "intent": "fault",
+                "model": "LFU-80"
+              }
+            },
+            {
+              "user": "1+1=几",
+              "expect": {
+                "intent": "general",
+                "calls": 1,
+                "answer_contains": [
+                  "2"
+                ],
+                "answer_forbidden": [
+                  "请.*型号",
+                  "报警原文"
+                ]
+              }
+            },
+            {
+              "user": "回到刚才的报警，换模后才出现",
+              "expect": {
+                "intent": "fault",
+                "model": "LFU-80",
+                "input_contains": [
+                  "LFU-80",
+                  "过载报警"
+                ]
+              }
+            }
+          ],
+          "live": true
+        }
+      }
+    },
+    {
+      "description": "model-correction",
+      "vars": {
+        "case_id": "model-correction",
+        "scenario": {
+          "id": "model-correction",
+          "turns": [
+            {
+              "user": "我想买LFU-80，需要多少钱",
+              "expect": {
+                "intent": "purchase"
+              }
+            },
+            {
+              "user": "说错了，是LFU-160，不是80",
+              "expect": {
+                "intent": "purchase",
+                "model": "LFU-160",
+                "facts": {
+                  "device_model": "LFU-160"
+                },
+                "input_contains": [
+                  "LFU-160"
+                ]
+              }
+            },
+            {
+              "user": "新机，先按标准配置",
+              "expect": {
+                "model": "LFU-160",
+                "input_contains": [
+                  "LFU-160"
+                ],
+                "answer_contains": [
+                  "LFU-160"
+                ],
+                "answer_forbidden": [
+                  "LFU-80.*新机"
+                ],
+                "intent": "purchase"
+              }
+            }
+          ],
+          "live": true
+        }
+      }
+    },
+    {
+      "description": "explicit-device-change-clears-state",
+      "vars": {
+        "case_id": "explicit-device-change-clears-state",
+        "scenario": {
+          "id": "explicit-device-change-clears-state",
+          "turns": [
+            {
+              "user": "我想买LFU-80，新机多少钱",
+              "expect": {
+                "intent": "purchase"
+              }
+            },
+            {
+              "user": "换台，是LFN-160，漏油",
+              "expect": {
+                "intent": "fault",
+                "model": "LFN-160",
+                "absent_facts": [
+                  "active_request"
+                ],
+                "input_absent": [
+                  "买LFU-80"
+                ]
+              }
+            }
+          ],
+          "live": false
+        }
+      }
+    },
+    {
+      "description": "standalone-model-resumes-fault",
+      "vars": {
+        "case_id": "standalone-model-resumes-fault",
+        "scenario": {
+          "id": "standalone-model-resumes-fault",
+          "turns": [
+            {
+              "user": "换模后出现过负载报警",
+              "expect": {
+                "intent": "fault"
+              }
+            },
+            {
+              "user": "LFU-80",
+              "expect": {
+                "intent": "fault",
+                "model": "LFU-80",
+                "calls": 1,
+                "input_contains": [
+                  "换模后",
+                  "LFU-80"
+                ]
+              }
+            }
+          ],
+          "live": false
+        }
+      }
+    },
+    {
+      "description": "negative-observation-preserved",
+      "vars": {
+        "case_id": "negative-observation-preserved",
+        "scenario": {
+          "id": "negative-observation-preserved",
+          "turns": [
+            {
+              "user": "LFU-80漏油报警",
+              "expect": {
+                "intent": "fault"
+              }
+            },
+            {
+              "user": "更正：没有漏油，是漏气",
+              "expect": {
+                "intent": "fault",
+                "input_contains": [
+                  "没有漏油",
+                  "漏气"
+                ]
+              }
+            }
+          ],
+          "live": false
+        }
+      }
+    },
+    {
+      "description": "unknown-model-retained-long-context",
+      "vars": {
+        "case_id": "unknown-model-retained-long-context",
+        "scenario": {
+          "id": "unknown-model-retained-long-context",
+          "turns": [
+            {
+              "user": "型号不知道，开机没反应",
+              "expect": {
+                "intent": "fault",
+                "facts": {
+                  "model_status": "unknown"
+                }
+              }
+            },
+            {
+              "user": "补充第0项：屏幕亮着",
+              "expect": {
+                "intent": "fault"
+              }
+            },
+            {
+              "user": "补充第1项：屏幕亮着",
+              "expect": {
+                "intent": "fault"
+              }
+            },
+            {
+              "user": "补充第2项：屏幕亮着",
+              "expect": {
+                "intent": "fault"
+              }
+            },
+            {
+              "user": "补充第3项：屏幕亮着",
+              "expect": {
+                "intent": "fault"
+              }
+            },
+            {
+              "user": "补充第4项：屏幕亮着",
+              "expect": {
+                "intent": "fault"
+              }
+            },
+            {
+              "user": "补充第5项：屏幕亮着",
+              "expect": {
+                "intent": "fault"
+              }
+            },
+            {
+              "user": "补充第6项：屏幕亮着",
+              "expect": {
+                "intent": "fault"
+              }
+            },
+            {
+              "user": "下一步看什么",
+              "expect": {
+                "facts": {
+                  "model_status": "unknown"
+                },
+                "input_contains": [
+                  "unknown"
+                ]
+              }
+            }
+          ],
+          "live": false
+        }
+      }
+    },
+    {
+      "description": "known-model-retained-long-context",
+      "vars": {
+        "case_id": "known-model-retained-long-context",
+        "scenario": {
+          "id": "known-model-retained-long-context",
+          "turns": [
+            {
+              "user": "LFU-80",
+              "expect": {
+                "model": "LFU-80"
+              }
+            },
+            {
+              "user": "继续说明",
+              "expect": {
+                "model": "LFU-80"
+              }
+            },
+            {
+              "user": "继续说明",
+              "expect": {
+                "model": "LFU-80"
+              }
+            },
+            {
+              "user": "继续说明",
+              "expect": {
+                "model": "LFU-80"
+              }
+            },
+            {
+              "user": "继续说明",
+              "expect": {
+                "model": "LFU-80"
+              }
+            },
+            {
+              "user": "继续说明",
+              "expect": {
+                "model": "LFU-80"
+              }
+            },
+            {
+              "user": "继续说明",
+              "expect": {
+                "model": "LFU-80"
+              }
+            },
+            {
+              "user": "继续说明",
+              "expect": {
+                "model": "LFU-80"
+              }
+            },
+            {
+              "user": "买这台需要多少钱",
+              "expect": {
+                "intent": "purchase",
+                "model": "LFU-80",
+                "input_contains": [
+                  "LFU-80"
+                ]
+              }
+            }
+          ],
+          "live": false
+        }
+      }
+    },
+    {
+      "description": "thread-isolation",
+      "vars": {
+        "case_id": "thread-isolation",
+        "scenario": {
+          "id": "thread-isolation",
+          "turns": [
+            {
+              "user": "LFU-80过载报警",
+              "expect": {
+                "model": "LFU-80"
+              },
+              "session": "A"
+            },
+            {
+              "user": "我不知道型号，开机没反应",
+              "expect": {
+                "model": "",
+                "input_absent": [
+                  "LFU-80"
+                ]
+              },
+              "session": "B"
+            }
+          ],
+          "live": false
+        }
+      }
+    },
+    {
+      "description": "catalogue-list-no-model-needed",
+      "vars": {
+        "case_id": "catalogue-list-no-model-needed",
+        "scenario": {
+          "id": "catalogue-list-no-model-needed",
+          "turns": [
+            {
+              "user": "徕富有哪些冲床系列？",
+              "expect": {
+                "intent": "catalogue",
+                "calls": 0
+              }
+            }
+          ],
+          "live": false
+        }
+      }
+    },
+    {
+      "description": "empty-retrieval-invokes-model",
+      "vars": {
+        "case_id": "empty-retrieval-invokes-model",
+        "scenario": {
+          "id": "empty-retrieval-invokes-model",
+          "turns": [
+            {
+              "user": "我的设备出现青蓝色测试指示符，型号不知道，开机没反应",
+              "expect": {
+                "intent": "fault",
+                "calls": 1
+              }
+            }
+          ],
+          "live": false
+        }
+      }
+    },
+    {
+      "description": "warranty-invoice-followup",
+      "vars": {
+        "case_id": "warranty-invoice-followup",
+        "scenario": {
+          "id": "warranty-invoice-followup",
+          "turns": [
+            {
+              "user": "保修要准备哪些材料",
+              "expect": {
+                "calls": 0
+              }
+            },
+            {
+              "user": "发票丢了还能申请吗",
+              "expect": {
+                "calls": 1,
+                "input_contains": [
+                  "保修要准备哪些材料"
+                ]
+              }
+            }
+          ],
+          "live": false
+        }
+      }
+    },
+    {
+      "description": "fault-after-old-purchase",
+      "vars": {
+        "case_id": "fault-after-old-purchase",
+        "scenario": {
+          "id": "fault-after-old-purchase",
+          "turns": [
+            {
+              "user": "LFU-80买新机多少钱",
+              "expect": {
+                "intent": "purchase"
+              }
+            },
+            {
+              "user": "现在问故障，这台设备过载报警",
+              "expect": {
+                "intent": "fault"
+              }
+            },
+            {
+              "user": "LFU-80",
+              "expect": {
+                "intent": "fault",
+                "calls": 1
+              }
+            }
+          ],
+          "live": false
+        }
+      }
+    }
+  ],
+  "evaluateOptions": {
+    "maxConcurrency": 1
+  }
+}

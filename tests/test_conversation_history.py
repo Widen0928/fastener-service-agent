@@ -85,3 +85,30 @@ class ConversationTests(unittest.TestCase):
         fault=plan('这台冲床现在过载报警',history)
         history.append({'question':'这台冲床现在过载报警','answer':'补充型号','result':{'dialogue':fault}})
         self.assertEqual(plan('LFU-80',history)['intent'],'fault')
+    def test_device_switch_cuts_model_context_not_visible_transcript(self):
+        from pilot_dialogue import active_history
+        old=[{'question':'LFU-80想买新机','answer':'要配置吗'}]
+        self.assertEqual(active_history('换台，是LFN-160漏油',old),[])
+        changed=old+[{'question':'换台，是LFN-160漏油','answer':'漏在哪里？'}]
+        self.assertEqual(active_history('在油箱附近',changed),changed[1:])
+        self.assertEqual(len(changed),2)
+    def test_purchase_configuration_statement_is_not_new_catalogue_request(self):
+        history=[{'question':'LFU-160新机多少钱','answer':'要什么配置？','result':{'dialogue':{'intent':'purchase','device_hint':'LFU-160','facts':{'topic':'purchase'}}}}]
+        d=plan('新机，先按标准配置',history)
+        self.assertEqual(d['intent'],'purchase');self.assertEqual(d['facts']['purchase_condition'],'new')
+        self.assertEqual(plan('标准配置有哪些？',history)['intent'],'catalogue')
+
+    def test_switch_resets_state_for_direct_policy_call(self):
+        old=plan('LFU-80想买新机多少钱',[])
+        history=[{'question':'LFU-80想买新机多少钱','result':{'dialogue':old}}]
+        d=plan('换一台，LFN-160漏油',history)
+        self.assertEqual(d['device_hint'],'LFN-160')
+        self.assertNotIn('active_request',d['facts'])
+        self.assertNotIn('purchase_condition',d['facts'])
+
+    def test_unknown_model_correction_removes_stale_model(self):
+        old=plan('LFU-80过载报警',[])
+        d=plan('刚才型号说错了，型号不知道',[{'question':'LFU-80过载报警','result':{'dialogue':old}}])
+        self.assertEqual(d['device_hint'],'')
+        self.assertEqual(d['facts']['model_status'],'unknown')
+        self.assertNotIn('device_model',d['facts'])

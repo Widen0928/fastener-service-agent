@@ -1,0 +1,242 @@
+{
+  "description": "Laifu multi-turn conversation live evaluation (Promptfoo 0.126.0)",
+  "prompts": [
+    "{{case_id}}"
+  ],
+  "providers": [
+    {
+      "id": "file://provider.py",
+      "label": "Laifu pilot live",
+      "config": {
+        "mode": "live",
+        "surface": "pilot"
+      }
+    }
+  ],
+  "defaultTest": {
+    "assert": [
+      {
+        "type": "javascript",
+        "value": "file://assertions.cjs"
+      }
+    ]
+  },
+  "tests": [
+    {
+      "description": "purchase-ellipsis-and-model-supplement",
+      "vars": {
+        "case_id": "purchase-ellipsis-and-model-supplement",
+        "scenario": {
+          "id": "purchase-ellipsis-and-model-supplement",
+          "turns": [
+            {
+              "user": "LFU-80",
+              "expect": {
+                "model": "LFU-80",
+                "calls": 1
+              }
+            },
+            {
+              "user": "我想买80的话，大概需要多少钱",
+              "expect": {
+                "intent": "purchase",
+                "model": "LFU-80",
+                "calls": 1,
+                "input_contains": [
+                  "LFU-80",
+                  "active_request"
+                ],
+                "answer_contains": [
+                  "LFU-80"
+                ],
+                "answer_forbidden": [
+                  "不确定.*哪.*设备",
+                  "(?:请|方便).*提供.*品牌.*型号"
+                ]
+              }
+            },
+            {
+              "user": "LFU-80",
+              "expect": {
+                "intent": "purchase",
+                "model": "LFU-80",
+                "calls": 1,
+                "input_contains": [
+                  "我想买80的话，大概需要多少钱"
+                ],
+                "answer_contains": [
+                  "LFU-80"
+                ],
+                "answer_forbidden": [
+                  "你想.*配置.*还是.*异常"
+                ]
+              }
+            },
+            {
+              "user": "新机",
+              "expect": {
+                "intent": "purchase",
+                "calls": 1,
+                "input_contains": [
+                  "LFU-80",
+                  "我想买80的话，大概需要多少钱"
+                ],
+                "answer_contains": [
+                  "LFU-80"
+                ],
+                "answer_forbidden": [
+                  "新机还是二手",
+                  "什么品牌.*型号"
+                ]
+              }
+            }
+          ],
+          "live": true
+        }
+      }
+    },
+    {
+      "description": "unknown-model-startup-followup",
+      "vars": {
+        "case_id": "unknown-model-startup-followup",
+        "scenario": {
+          "id": "unknown-model-startup-followup",
+          "turns": [
+            {
+              "user": "我不知道型号，开机没反应，是气压还是水压",
+              "expect": {
+                "intent": "fault",
+                "calls": 1,
+                "facts": {
+                  "model_status": "unknown"
+                }
+              }
+            },
+            {
+              "user": "屏幕亮着，主电机没声音",
+              "expect": {
+                "intent": "fault",
+                "calls": 1,
+                "input_contains": [
+                  "开机没反应",
+                  "unknown",
+                  "屏幕亮着"
+                ]
+              }
+            },
+            {
+              "user": "型号我还是不清楚，屏幕上也没有报警",
+              "expect": {
+                "intent": "fault",
+                "calls": 1,
+                "input_contains": [
+                  "主电机没声音",
+                  "unknown"
+                ],
+                "answer_forbidden": [
+                  "请先告诉我设备的准确型号",
+                  "我还不能确认设备和问题"
+                ]
+              }
+            }
+          ],
+          "live": true
+        }
+      }
+    },
+    {
+      "description": "fault-arithmetic-topic-switch",
+      "vars": {
+        "case_id": "fault-arithmetic-topic-switch",
+        "scenario": {
+          "id": "fault-arithmetic-topic-switch",
+          "turns": [
+            {
+              "user": "LFU-80过载报警",
+              "expect": {
+                "intent": "fault",
+                "model": "LFU-80"
+              }
+            },
+            {
+              "user": "1+1=几",
+              "expect": {
+                "intent": "general",
+                "calls": 1,
+                "answer_contains": [
+                  "2"
+                ],
+                "answer_forbidden": [
+                  "请.*型号",
+                  "报警原文"
+                ]
+              }
+            },
+            {
+              "user": "回到刚才的报警，换模后才出现",
+              "expect": {
+                "intent": "fault",
+                "model": "LFU-80",
+                "input_contains": [
+                  "LFU-80",
+                  "过载报警"
+                ]
+              }
+            }
+          ],
+          "live": true
+        }
+      }
+    },
+    {
+      "description": "model-correction",
+      "vars": {
+        "case_id": "model-correction",
+        "scenario": {
+          "id": "model-correction",
+          "turns": [
+            {
+              "user": "我想买LFU-80，需要多少钱",
+              "expect": {
+                "intent": "purchase"
+              }
+            },
+            {
+              "user": "说错了，是LFU-160，不是80",
+              "expect": {
+                "intent": "purchase",
+                "model": "LFU-160",
+                "facts": {
+                  "device_model": "LFU-160"
+                },
+                "input_contains": [
+                  "LFU-160"
+                ]
+              }
+            },
+            {
+              "user": "新机，先按标准配置",
+              "expect": {
+                "model": "LFU-160",
+                "input_contains": [
+                  "LFU-160"
+                ],
+                "answer_contains": [
+                  "LFU-160"
+                ],
+                "answer_forbidden": [
+                  "LFU-80.*新机"
+                ],
+                "intent": "purchase"
+              }
+            }
+          ],
+          "live": true
+        }
+      }
+    }
+  ],
+  "evaluateOptions": {
+    "maxConcurrency": 1
+  }
+}

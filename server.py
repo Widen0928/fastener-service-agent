@@ -248,11 +248,11 @@ class Consultation(BaseModel):
 
 @app.post('/api/consult')
 def consult(data:Consultation):
-    from pilot_dialogue import plan
+    from pilot_dialogue import plan,active_history
     from consultation import handoff
     import uuid,json
     scope='CONSULTATION'
-    history=store.history(data.session_id,scope,'')
+    history=active_history(data.question,store.history(data.session_id,scope,''))
     dialogue=plan(data.question,history)
     answer=handoff(data.question)
     if dialogue['intent'] in ['general','purchase'] and not answer:

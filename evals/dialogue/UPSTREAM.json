@@ -1,0 +1,25 @@
+{
+  "checked": "2026-11-28",
+  "framework": {
+    "repository": "https://github.com/promptfoo/promptfoo",
+    "package": "promptfoo",
+    "version": "0.126.0",
+    "stars_snapshot": 27768,
+    "license": "MIT",
+    "examples_commit": "8304fbf1967a46b337b571c325abb10cc17565cd",
+    "references": [
+      "examples/config-multi-turn/promptfooconfig.yaml",
+      "examples/config-stateful-session-management/promptfooconfig.yaml",
+      "examples/provider-python/provider.py",
+      "examples/eval-javascript-assert-external/assert.js",
+      "examples/eval-conversation-relevance/promptfooconfig.yaml"
+    ]
+  },
+  "secondary_reference": {
+    "repository": "https://github.com/confident-ai/deepeval",
+    "stars_snapshot": 19715,
+    "license": "Apache-2.0",
+    "usage": "参考会话相关性与知识保留概念，未安装或声称运行其评分器"
+  },
+  "adaptation": "借鉴会话分组、隔离session、自定义provider及外部断言接口；中文场景及业务断言为本项目原创。未把上游不同业务测试原样当作本项目准确率。"
+}
