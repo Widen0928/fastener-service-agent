@@ -45,6 +45,7 @@ class WiringPolicyTests(unittest.TestCase):
                             for item in result['trace']))
         self.assertIn('LFU-80', result['answer'])
         self.assertIn('接线图', result['answer'])
+        self.assertIn('LFU-80电机怎么接线', result['handoff']['summary'])
         self.assertRegex(result['answer'], r'缺少|尚无|未取得|没有|未核实|未获')
         self.assertRegex(result['answer'], r'电工|有资质|专业人员|合格人员')
         self.assertIsNone(re.search(r'(?<!\d)1[3-9]\d{9}(?!\d)', result['answer']))
@@ -58,6 +59,7 @@ class WiringPolicyTests(unittest.TestCase):
         history = []
         append_turn(history, '这台冲床的电机怎么接线')
         self.assertEqual(append_turn(history, 'LFU-80')['intent'], 'wiring')
+        self.assertIn('电机怎么接线', wiring_reply(history[-1]['result']['dialogue'])['handoff']['summary'])
         for question, expected in [('你好', 'general'), ('买新机报价', 'purchase'),
                                    ('LFU-80过载报警', 'fault')]:
             with self.subTest(question=question):

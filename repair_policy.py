@@ -34,7 +34,7 @@ def human_contact(reason, summary):
     phone = configured if re.fullmatch(r'(?:\+86[- ]?)?1[3-9]\d{9}', configured) else ''
     message = ('商家售后联系电话：' + phone + '。') if phone else (
         '当前尚未配置可拨打的人工客服电话，请联系购机合同上的商家或厂家售后联系人。'
-        + (' 演示占位：' + configured + '（不可拨打）。' if configured else ''))
+        + (' 当前演示配置：' + configured + ('。' if '不可拨打' in configured else '（不可拨打）。') if configured else ''))
     return {'required': True, 'reason': reason, 'phone': phone,
             'contact_message': message,
             'summary': summary[:4000]}
@@ -42,8 +42,10 @@ def human_contact(reason, summary):
 
 def repair_summary(dialogue, question=''):
     facts = dialogue.get('facts', {})
+    current = (facts.get('wiring_request') if dialogue.get('intent') == 'wiring' else facts.get('symptom') or facts.get('active_request')) or question or '待补充'
     lines = ['客户提供型号：' + (dialogue.get('device_hint') or '未知'),
-             '当前问题：' + (question or facts.get('symptom') or '待补充')[:700]]
+             '当前问题：' + current[:700]]
+    if question and question != current:lines.append('本轮补充：' + question[:700])
     observations = facts.get('observation_log', [])
     if observations:
         lines.append('用户报告的观察／纠正（未由维修人员核验）：')

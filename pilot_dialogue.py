@@ -102,7 +102,10 @@ def plan(question,history):
         facts['active_request']=next((h['question'][:700] for h in reversed(history) if any(w in h['question'] for w in ['多少钱','报价','价格','想买','购买','预算'])), '')
         facts['topic']='purchase'
     elif d['intent']=='fault':facts['topic']='fault'
-    elif d['intent']=='wiring':facts['topic']='wiring'
+    elif d['intent']=='wiring':
+        from repair_policy import wiring_request
+        facts['topic']='wiring'
+        if wiring_request(question):facts['wiring_request']=question[:700]
     elif d['intent']=='catalogue':facts['topic']='catalogue'
     if d['intent']=='fault' and any(w in question for w in ['没反应','没有反应','报警','故障','不动','不启动','不转','漏油','异响']):facts['symptom']=question[:500]
     if any(w in question for w in ['已经','检查过','正常','换过','换了','不是','没有','说错','更正']):facts['last_observation']=question[:500]

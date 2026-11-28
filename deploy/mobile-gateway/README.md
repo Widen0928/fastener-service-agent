@@ -8,7 +8,7 @@
 
 ## Render 设置
 
-- Git Provider：GitHub；`Widen0928/fastener-service-agent` 为私人仓库，Render GitHub App 仅授权此仓库
+- Git Provider：GitHub；`Widen0928/fastener-service-agent` 已按项目持有人要求公开，Render GitHub App 仍仅授权此仓库
 - Branch：main
 - Language：Node
 - Root Directory：deploy/mobile-gateway
@@ -42,7 +42,7 @@ As of November 29, 2026, the Render Free service is live from commit `35a76e8`. 
 
 The request path is **phone → Render Free gateway → Vercel Hobby backend → Neon Free PostgreSQL**. This zero-dependency Node gateway forwards only the existing Vercel customer application. No model keys, database credentials or shared demo code are copied. The original Vercel and Neon services remain in place.
 
-The private GitHub repository is connected through the Render GitHub App, authorized only for this repository. The service uses the settings above: Node, Singapore, Free, the `deploy/mobile-gateway` root directory, and manual deployment with auto-deploy off. The root `render.yaml` explicitly selects a Free web service and creates no datastore or paid disk. No credit card was added during setup; the owner's constraint forbids adding a payment method or paid resource.
+The GitHub repository is public at the owner's request and connected through the Render GitHub App, still authorized only for this repository. The service uses the settings above: Node, Singapore, Free, the `deploy/mobile-gateway` root directory, and manual deployment with auto-deploy off. The root `render.yaml` explicitly selects a Free web service and creates no datastore or paid disk. No credit card was added during setup; the owner's constraint forbids adding a payment method or paid resource.
 
 Free instances sleep after 15 idle minutes and may take about one minute to wake. A workspace shares 750 free instance hours per month. Without a payment method, bandwidth overage suspends free services and exhausted build minutes stop new builds for the month. Free availability is subject to provider limits and is not promised forever. Stop if a later step requires payment or a card. Free hosting does not make DeepSeek inference free. See [Render free-plan limits](https://render.com/docs/free).
 
