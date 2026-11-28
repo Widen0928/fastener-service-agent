@@ -169,14 +169,23 @@ class Store:
             existing={d["id"] for d in docs}
             docs += [d for d in self.chunks("LAIFU-CATALOG") if d["source"].startswith("徕富") and d["id"] not in existing]
         if model=="LAIFU-CATALOG" and not any(w in original_question for w in ["术语","什么意思","是什么","区别","报警","维修","润滑","离合","保养"]):
-            if any(w in question for w in ["系列","区别","类型"]):
+            if any(w in question for w in ["系列","区别","类型"]) and not re.search(r"(?<![A-Z])(?:LFU|LFN|LFS2|GPH)(?:[- ]?(?:N|\d+[A-Z]*))?(?![A-Z0-9])",question.upper()):
                 docs=[d for d in docs if d["source"]=="徕富系列目录（人工核对）"]
             elif any(w in question for w in ["售后","客户培训","安装调试"]):
                 docs=[d for d in docs if d["page"]==29]
+            elif any(w in question for w in ["标准配置","标配","黄油","选配"]) and re.search(r"LFU(?:-N|[- ]?\d+N)(?![A-Z0-9])",question.upper()):
+                docs=[d for d in docs if d["source"]=="徕富LFU-N配置（人工核对）"]
+            elif any(w in question for w in ["标准配置","标配","选配"]) and re.search(r"LFN(?:[- ]?\d+)?(?![A-Z0-9])",question.upper()):
+                docs=[d for d in docs if d["source"]=="徕富LFN配置（人工核对）"]
+            elif re.search(r"LFU[- ]?110(?![A-Z0-9])",question.upper()) or ("LFU" in question.upper() and any(w in question for w in ["官网","版本","125和110","110和125"])):
+                docs=[d for d in docs if d["source"]=="website:laifu-book-lfu"]
             elif re.search(r"LFU(?![- ]?(?:N|[0-9]+N))",question.upper()) and any(w in question for w in ["标准配置","标配"]):
                 docs=[d for d in docs if d["source"]=="徕富LFU标准配置（人工核对）"]
             elif re.search(r"LFU[- ]?\d+(?![A-Z0-9])",question.upper()):
-                docs=[d for d in docs if d["page"]==9]
+                docs=[d for d in docs if d["source"]=="徕富产品目录.pdf" and d["page"]==9]
+            elif re.search(r"(?<![A-Z])(?:LFN|LFS2|GPH)(?:[- ]?\d+[A-Z]*)?(?![A-Z0-9])",question.upper()):
+                family=re.search(r"(?<![A-Z])(LFN|LFS2|GPH)",question.upper()).group(1).lower()
+                docs=[d for d in docs if d["source"]=="website:laifu-book-"+family]
         docs += [d for d in self.chunks("SHARED") if d["id"] not in {x["id"] for x in docs}]
         if not docs: return []
         from knowledge import BY_SOURCE

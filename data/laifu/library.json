@@ -1,0 +1,63 @@
+{
+  "checked": "2026-11-28",
+  "new_downloaded_books": 0,
+  "documents": [
+    {
+      "title": "用户提供的徕富产品目录",
+      "type": "product_catalogue_pdf",
+      "status": "full_29_pages_ocr_with_selected_sections_verified",
+      "path": "data/laifu/徕富产品目录.pdf",
+      "publication_date": null,
+      "pages": 29
+    },
+    {
+      "title": "徕富LFU官网产品型号与结构",
+      "url": "https://www.lai-fu.com/page160?product_id=26",
+      "type": "official_product_page",
+      "status": "body_read_summary_indexed",
+      "series": "LFU",
+      "publication_date": null
+    },
+    {
+      "title": "徕富LFN闭式单曲轴产品资料",
+      "url": "https://lai-fu.com/page160?product_id=14",
+      "type": "official_product_page",
+      "status": "body_read_summary_indexed",
+      "series": "LFN",
+      "publication_date": null
+    },
+    {
+      "title": "徕富LFS2闭式双点偏心大齿轮产品资料",
+      "url": "https://lai-fu.com/page160?product_id=16",
+      "type": "official_product_page",
+      "status": "body_read_summary_indexed",
+      "series": "LFS2",
+      "publication_date": null
+    },
+    {
+      "title": "徕富GPH六圆柱高速冲床产品资料",
+      "url": "https://lai-fu.com/page160?product_id=20",
+      "type": "official_product_page",
+      "status": "body_read_summary_indexed",
+      "series": "GPH",
+      "publication_date": null
+    }
+  ],
+  "pending": [
+    {
+      "title": "徕富官网下载中心",
+      "url": "https://lai-fu.com/file",
+      "status": "readable_page_has_no_downloadable_book_links",
+      "note": "仅就可读取页面判断；不能断言厂家没有更多书册"
+    },
+    {
+      "title": "徕富公众号17篇售后索引",
+      "status": "links_only_body_unavailable",
+      "note": "站点安全限制，未再次尝试其他渠道绕过；不把标题当正文"
+    }
+  ],
+  "exclusions": [
+    "安徽省徕富数控机床等同名企业资料",
+    "交易广告和协会展商名录不当成厂家产品手册"
+  ]
+}

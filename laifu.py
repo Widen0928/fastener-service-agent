@@ -27,7 +27,7 @@ def install(store):
 def decorate(hit):
     section=next((s for s in VERIFIED if s["source"]==hit["source"]),None)
     if section:
-        return {**hit,"title":section["title"],"source_url":"/api/laifu/original#page="+str(section["page"]),"knowledge_kind":"user_catalog_verified_section","evidence_status":"配置条目已人工对照原PDF核对；仅适用LFU目录，不代表实际装机或维修设定","scope":"用户提供的产品目录"}
+        return {**hit,"title":section["title"],"source_url":"/api/laifu/original#page="+str(section["page"]),"knowledge_kind":"user_catalog_verified_section","evidence_status":"配置条目已人工对照原PDF核对；仅适用本条所述系列，版本及实机装机情况须确认","scope":"用户提供的产品目录"}
     if hit["source"]=="徕富系列目录（人工核对）":
         return {**hit,"source_url":"/api/laifu/original#page=2","knowledge_kind":"user_catalog_verified_index","evidence_status":"系列名称已对照PDF第2页核对；不包含设备维修步骤","scope":"用户提供的产品目录"}
     if hit["source"]!=SOURCE:return hit

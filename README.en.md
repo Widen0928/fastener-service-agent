@@ -112,3 +112,5 @@ The local homepage no longer presents equipment selectors, synthetic assets or t
 Warranty guidance is a generic preparation checklist, not a manufacturer warranty commitment. Set a verified `SERVICE_PHONE` locally. Repair feedback is saved first; optional SMTP SSL notification uses `FEEDBACK_*` variables in `.env.example`. The UI distinguishes saved-only, sent and delivery failure. Recipient and sender credentials still require local configuration. No automatic email retry queue or knowledge ingestion of feedback is implemented.
 
 Added conversation history, explicit unknown-model state and 30 provenance-tagged press reference summaries from 10 sources. See RESEARCH_2026_11_28.md for access limitations. This is application-level context management, not model distillation. Cross-brand material is background only, not Laifu-specific repair authority.
+
+See LAIFU_LIBRARY_UPDATE.md for four newly indexed Laifu product pages, two visually verified catalogue sections, unresolved edition differences and unavailable book downloads. No new complete book was obtained in this update; no paid model/customer conversation tests were run.

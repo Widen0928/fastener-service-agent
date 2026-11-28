@@ -1,0 +1,160 @@
+[
+  {
+    "id": "laifu-book-lfu",
+    "title": "徕富LFU官网产品型号与结构",
+    "text": "官网直轴式钢架精密冲床列出LFU-25、45、60、80、110、160、200、250、315，强调六面导路与机身刚性。型号表按V/H区分，不能混用列值。此网页列LFU-110，用户扫描目录第9页列LFU-125；两来源无明确出版日期，不能判定先后，也不能认定110与125为同型号。",
+    "url": "https://www.lai-fu.com/page160?product_id=26",
+    "models": [
+      "PRESS",
+      "LAIFU-CATALOG"
+    ],
+    "checked": "2026-11-28",
+    "kind": "official_website_summary",
+    "scope": "宁波徕富官网产品资料；发布日期未标明，不等同客户实机配置或维修手册",
+    "brand": "徕富",
+    "series": "LFU",
+    "applicable_models": [
+      "LFU-25",
+      "LFU-45",
+      "LFU-60",
+      "LFU-80",
+      "LFU-110",
+      "LFU-160",
+      "LFU-200",
+      "LFU-250",
+      "LFU-315"
+    ],
+    "page_type": "官网产品页，无PDF页码",
+    "publication_date": null,
+    "document_type": "official_product_page",
+    "retrieval_aliases": [
+      "徕富LFU官网产品型号与结构",
+      "LFU-25",
+      "LFU-45",
+      "LFU-60",
+      "LFU-80",
+      "LFU-110",
+      "LFU-160",
+      "LFU-200",
+      "LFU-250",
+      "LFU-315"
+    ],
+    "evidence_status": "官网产品页已读取；与用户目录分版本保存，参数须核对实机与对应版本"
+  },
+  {
+    "id": "laifu-book-lfn",
+    "title": "徕富LFN闭式单曲轴产品资料",
+    "text": "官网LFN列125、160、200、250、315、400、500、600、800机型。所述产品有八面导向、干式气动摩擦离合器、液压过载保护和带油路报警的自动润滑。气垫、送料等为选配，不代表实机已装。页面规格不是报警排除或维修调整步骤。",
+    "url": "https://lai-fu.com/page160?product_id=14",
+    "models": [
+      "PRESS",
+      "LAIFU-CATALOG"
+    ],
+    "checked": "2026-11-28",
+    "kind": "official_website_summary",
+    "scope": "宁波徕富官网产品资料；发布日期未标明，不等同客户实机配置或维修手册",
+    "brand": "徕富",
+    "series": "LFN",
+    "applicable_models": [
+      "LFN-125",
+      "LFN-160",
+      "LFN-200",
+      "LFN-250",
+      "LFN-315",
+      "LFN-400",
+      "LFN-500",
+      "LFN-600",
+      "LFN-800"
+    ],
+    "page_type": "官网产品页，无PDF页码",
+    "publication_date": null,
+    "document_type": "official_product_page",
+    "retrieval_aliases": [
+      "徕富LFN闭式单曲轴产品资料",
+      "LFN-125",
+      "LFN-160",
+      "LFN-200",
+      "LFN-250",
+      "LFN-315",
+      "LFN-400",
+      "LFN-500",
+      "LFN-600",
+      "LFN-800"
+    ],
+    "evidence_status": "官网产品页已读取；与用户目录分版本保存，参数须核对实机与对应版本"
+  },
+  {
+    "id": "laifu-book-lfs2",
+    "title": "徕富LFS2闭式双点偏心大齿轮产品资料",
+    "text": "官网LFS2列400、500、630、800、1000、1250、1600机型。结构为分体闭式机身、双点偏心传动，列有组合式气动干式离合制动器、液压过载保护、稀油强制润滑及油路报警。气垫、移动工作台为选配；不可把产品结构说明当故障定论。",
+    "url": "https://lai-fu.com/page160?product_id=16",
+    "models": [
+      "PRESS",
+      "LAIFU-CATALOG"
+    ],
+    "checked": "2026-11-28",
+    "kind": "official_website_summary",
+    "scope": "宁波徕富官网产品资料；发布日期未标明，不等同客户实机配置或维修手册",
+    "brand": "徕富",
+    "series": "LFS2",
+    "applicable_models": [
+      "LFS2-400",
+      "LFS2-500",
+      "LFS2-630",
+      "LFS2-800",
+      "LFS2-1000",
+      "LFS2-1250",
+      "LFS2-1600"
+    ],
+    "page_type": "官网产品页，无PDF页码",
+    "publication_date": null,
+    "document_type": "official_product_page",
+    "retrieval_aliases": [
+      "徕富LFS2闭式双点偏心大齿轮产品资料",
+      "LFS2-400",
+      "LFS2-500",
+      "LFS2-630",
+      "LFS2-800",
+      "LFS2-1000",
+      "LFS2-1250",
+      "LFS2-1600"
+    ],
+    "evidence_status": "官网产品页已读取；与用户目录分版本保存，参数须核对实机与对应版本"
+  },
+  {
+    "id": "laifu-book-gph",
+    "title": "徕富GPH六圆柱高速冲床产品资料",
+    "text": "官网龙门式六圆柱高速精密自动冲床列GPH-45T、65T、85T、125T、220T、300T。规格表涵盖能力发生点、行程、冲程数、工作台、下料孔及送料线高度。部分中英文字段标题对应可疑，未校准的高度及尺寸不转成可执行数值；生产速度范围不是开机或维修的设定建议。",
+    "url": "https://lai-fu.com/page160?product_id=20",
+    "models": [
+      "PRESS",
+      "LAIFU-CATALOG"
+    ],
+    "checked": "2026-11-28",
+    "kind": "official_website_summary",
+    "scope": "宁波徕富官网产品资料；发布日期未标明，不等同客户实机配置或维修手册",
+    "brand": "徕富",
+    "series": "GPH",
+    "applicable_models": [
+      "GPH-45T",
+      "GPH-65T",
+      "GPH-85T",
+      "GPH-125T",
+      "GPH-220T",
+      "GPH-300T"
+    ],
+    "page_type": "官网产品页，无PDF页码",
+    "publication_date": null,
+    "document_type": "official_product_page",
+    "retrieval_aliases": [
+      "徕富GPH六圆柱高速冲床产品资料",
+      "GPH-45T",
+      "GPH-65T",
+      "GPH-85T",
+      "GPH-125T",
+      "GPH-220T",
+      "GPH-300T"
+    ],
+    "evidence_status": "官网产品页已读取；与用户目录分版本保存，参数须核对实机与对应版本"
+  }
+]
