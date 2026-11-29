@@ -54,6 +54,8 @@ flowchart LR
 
 ## 本地运行
 
+**直接体验请打开[在线演示](https://fastener-mobile-gateway.onrender.com)。** 以下步骤用于在自己的电脑上运行项目；GitHub 网页不会自动启动本地服务。
+
 建议使用 Python 3.12，与云端运行版本一致。在项目目录执行：
 
 ```bash
@@ -63,7 +65,9 @@ python -m pip install -r requirements.txt
 python -m uvicorn server:app --host 127.0.0.1 --port 8000
 ```
 
-打开 [本机应用](http://127.0.0.1:8000)。未配置模型时可使用离线资料检索；数据默认保存在 `runtime/service.db`。已有 `.env`、虚拟环境和运行数据应保留。
+在电脑终端运行上述命令，看到 `Uvicorn running on http://127.0.0.1:8000` 后，再在**同一台电脑**的浏览器打开 `http://127.0.0.1:8000`。这是本地开发地址，未启动服务时无法访问，也不能作为手机或他人的访问入口。
+
+未配置模型时可使用离线资料检索；数据默认保存在 `runtime/service.db`。已有 `.env`、虚拟环境和运行数据应保留。
 
 如需模型功能，先在本机配置，密钥不提交到 Git：
 

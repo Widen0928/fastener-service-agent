@@ -54,6 +54,8 @@ Stepwise troubleshooting currently uses scoped evidence, reported observations a
 
 ## Run locally
 
+**To try the application, open the [online demo](https://fastener-mobile-gateway.onrender.com).** The steps below run the project on your own computer; viewing this repository on GitHub does not start a local server.
+
 Use Python 3.12 to match the cloud runtime. From the project directory:
 
 ```bash
@@ -63,7 +65,9 @@ python -m pip install -r requirements.txt
 python -m uvicorn server:app --host 127.0.0.1 --port 8000
 ```
 
-Open the [local app](http://127.0.0.1:8000). Offline document retrieval works without a configured model. Local data defaults to `runtime/service.db`. Preserve any existing `.env`, virtual environment and runtime data.
+Run the commands in your terminal. After `Uvicorn running on http://127.0.0.1:8000` appears, open `http://127.0.0.1:8000` in a browser on the **same computer**. This local development address requires the server to be running; it is not a public or phone access link.
+
+Offline document retrieval works without a configured model. Local data defaults to `runtime/service.db`. Preserve any existing `.env`, virtual environment and runtime data.
 
 Configure model access locally when needed; never commit credentials:
 
