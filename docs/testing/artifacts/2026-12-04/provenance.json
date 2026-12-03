@@ -1,0 +1,259 @@
+{
+  "schema_version": 1,
+  "packaged_at": "2026-12-04T01:06:54.137692+08:00",
+  "scope": "Authored development questions, actual loopback retrieval/answer runs, and separate engineering regression. No independent field repair accuracy claim.",
+  "baseline_commit": "b31eb9bd04af8f66283c8076e1c7cc9f6148c3c1",
+  "baseline_role": "Pre-implementation history only; this commit does not contain the evaluation implementation.",
+  "implementation_commit": "dadb3ad2e11997e7208a4d4d21a0989d53696bd0",
+  "implementation_commit_role": "The evaluation source changes were uncommitted when the runs occurred, then saved in this commit. Source-file hashes below are Git blobs from this implementation commit, not a claim that the runtime embedded a commit ID.",
+  "working_tree_uncommitted": true,
+  "working_tree_uncommitted_applies_to": "Retrieval and local-answer generation time. Public packaging occurs after the implementation checkpoint; later business fixes do not retroactively change these recorded results.",
+  "implementation_file_sha256": {
+    "service.py": "b3fd1a51eb77a2b7fda5c191c93b64f52a2fa2d874c28e2a9eba722b56aa4d2b",
+    "database.py": "6cc6138807c3c9fcdd25b321a6a663ab5a8dae3c9584d7b5e9caefbe5910f7b2",
+    "pilot_dialogue.py": "4c35c5e7540560a481e74264a7f63d1782d61ab181a8ee7abb31f7d2a0ad9efa",
+    "routing.py": "eebb1d08eb7b5aa23e5c09037f4aec997333bddd256898b73f6080a860d0d186",
+    "knowledge.py": "afbb8fc1faacf9466caa9d830553ebfc3ee22c280ad43122b5085993fda0818f",
+    "laifu.py": "46e402286a638c3ce6b982a12fc7b33a60fe577eb8ae4e0ca21c36e6a858bfc4",
+    "enrichment.py": "7d9cf974ac7b92a265f9a38d263a9814622b5b6185a5579dc0a74f1e3e2b7bfd",
+    "wechat_articles.py": "08ba85c3f3838c0b597a6d25e44607b5332a6264df41ba2c8377571f947ea8e6",
+    "model_client.py": "22fe65e7ac40e06e8f3079befe19196ae0bc67865e75612e293b87f6bd9dfabe",
+    "retrieval_backends.py": "571e1f5246cbe4093d57063464564d45563bdd48b9d1c2d4a24421024da682ff",
+    "tools/evaluate_rag.py": "4b0d9f7f4ccbbec5bfe75a6f8786f01b6d80d3d98f432d765c2914e142e8eeb7",
+    "tools/generate_rag_answers.py": "3cbaf3c22af154bfe71431d20d1a69adbff229ab828a601aa64746da51746991",
+    "evals/rag/build_cases.py": "596a21fb2465e332909bed30c8f6ebff9522c55f1f485d13f898ebb52e5e1fa4",
+    "evals/rag/cases.json": "83a0144a7dec174f39c72de3ec6796f589d41e6f0407c4982a1e801a5688e573",
+    "tests/test_rag_evaluation.py": "1f43236a58b73215b37039d19121c1a171a83abf908ceb3b7baa4c51aca7a91e",
+    "data/catalog.json": "6629004f09fb6ac78b3c0be4bc664c65a9e502e4075627b295599c1fbe8a56bb",
+    "data/demo_service_business.json": "609a1177df786f7a04156c24c71f5820a30eeada17652bab451876454d3d0ccc",
+    "data/evaluation.json": "c1485161b4304c0754b561400be0b76ba8ab034ada0b91d023745e8478a9a053",
+    "data/issues.json": "a2e1ce91e46f14fd5fe4b1f870c44037b7b74aa95cdc81b09ef8302055b9c5b4",
+    "data/laifu/import_report.json": "a4fad7fb2c42bc5b98199c917d175fa808bd92199aa8b656f8651f3eaefcf0de",
+    "data/laifu/library.json": "fed5457eabd9b06e0d6965984dc7202a9f4d04c59fdf158ec62df8acea1c2418",
+    "data/laifu/official_catalogues.json": "b3966f6a98cecd6f22239fc5f42ae822c260ae78a4baa0fb0df32f9d002b476e",
+    "data/laifu/pages.json": "4fd7c0dcb994c0061d39926efc2a4b88a75c2853c53cffbd5b6d827913a8c791",
+    "data/laifu/series.json": "4de86dd0739fb32dbf04960d64fe7157eb1eec508cc017aefde6185ff446a5ae",
+    "data/laifu/verified_sections.json": "581a4c680aa52c3560592bd0556c696d68fb7e680604e78b64908d38909fdefd",
+    "data/laifu/wechat_articles.json": "1e1e7edfbad3340e4d0ea05911113690e09f0c9880f7b88d6d05c641c8d080fe",
+    "data/manuals.json": "f72fa82b413e2c6f3dd933ddca076624b91e71b065d103522d839dfc8761ced0",
+    "data/official_web.json": "b150f56109d30be2fe66c7ff8f8d4a184b9a08e890515d1a9688b9dffb0984bd",
+    "data/press_references.json": "9a284892cd4925fe7afc836f94131b449189784413411c3c0d1edcb9b1ccf278",
+    "data/questions.json": "b16dbf387dea844968160354e5a15f57e12c9bb049bcadfe3afdcea07462f25e",
+    "data/terminology.json": "e3cff5e8d13c8a182ba78a9a259554789cfad23dc400ba7ad1552734065dca1e"
+  },
+  "retrieval_run": {
+    "created_at": "2026-12-04T00:50:42.454449+08:00",
+    "dataset_id": "laifu-rag-development-150-v1",
+    "dataset_sha256": "83a0144a7dec174f39c72de3ec6796f589d41e6f0407c4982a1e801a5688e573",
+    "corpus": {
+      "chunk_count": 402,
+      "sha256": "ba66abbb780215f7b0aa3c6b2df361f96087cb1c0aeb06afdea8adcd7de93aaf"
+    },
+    "candidate_scope_policy": "Same Store.retrieval_candidates scope/series/alarm filters for all schemes. No relevance labels sent to rankers.",
+    "cases": 150,
+    "answerable": 120,
+    "insufficient": 30,
+    "split_counts": {
+      "dev": 129,
+      "test": 21
+    },
+    "test_answerable_cases": 10,
+    "source_page_groups": 62,
+    "label_status": "Developer-labelled/source-checked; no independent expert field gold; designated sources do not exhaust all valid alternatives.",
+    "query_policy": "context",
+    "timing_policy": "Warm corpus indexes; local query embedding cache disabled for vector and hybrid. Document embedding disk caches may be reused and initialization is reported separately.",
+    "embedding_model": {
+      "provider": "ollama-local",
+      "model": "embeddinggemma",
+      "model_digest": "b44b2e244cc37dabe08d767b6405d17dbbbdd026bff3797ae37a0f245786d400",
+      "dimension": 768,
+      "prompt_policy": "embeddinggemma-retrieval-v1",
+      "paid_model_calls": 0,
+      "generation_model_calls": 0
+    },
+    "query_embedding_requests": {
+      "vector": 148,
+      "hybrid": 148
+    },
+    "vector_min_score": 0.0,
+    "threshold_policy": "Fixed command-line parameters; no automatic fitting on test labels.",
+    "rerun_excludes_initial_inconsistent_query_cache_timing": true
+  },
+  "answer_run": {
+    "created_at": "2026-12-04T00:52:32.291379+08:00",
+    "model": "fastener-qwen3:4b",
+    "model_digest": "a8689cc4b150195b04258eea1a92393aed35d5eec9a6f9da1fa49c9d0206d90a",
+    "sample": {
+      "seed": "laifu-answer-sample-v1",
+      "size": 20,
+      "policy": "One per category, then stable SHA256 fill, chosen without reading retrieval outcomes.",
+      "case_ids": [
+        "rag-055",
+        "rag-026",
+        "rag-130",
+        "rag-075",
+        "rag-150",
+        "rag-103",
+        "rag-121",
+        "rag-003",
+        "rag-042",
+        "rag-134",
+        "rag-138",
+        "rag-112",
+        "rag-128",
+        "rag-139",
+        "rag-136",
+        "rag-028",
+        "rag-061",
+        "rag-058",
+        "rag-065",
+        "rag-060"
+      ]
+    },
+    "supported_cases_per_scheme": 12,
+    "insufficient_cases_per_scheme": 8,
+    "requests": 60,
+    "schemes": [
+      "tfidf",
+      "vector",
+      "hybrid"
+    ],
+    "human_faithfulness_review": "pending; development analysis is not independent repair-expert validation",
+    "reference_labels_sent_to_model": false,
+    "options": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 6144,
+      "num_predict": 600,
+      "think": false
+    },
+    "proxy_limit": "Citation-array membership (empty arrays pass), designated-source matching, refusal phrases and regexes do not establish semantic faithfulness or repair correctness.",
+    "timing_limit": "Fixed per-question scheme order, shared Ollama prompt caches, unequal contexts and first-request loading; not a randomized comparative speed experiment.",
+    "input_tokens": 52996,
+    "output_tokens": 8569,
+    "raw_retrieval_report_sha256": "721df3b61dbe96693189a1aa1b70977c1084b1a81d1692ac966f7e23a1aff102"
+  },
+  "engineering_checks": {
+    "offline_suite": {
+      "discovered": 204,
+      "passed": 199,
+      "postgres_skipped": 5,
+      "dialogue_groups_passed": 32,
+      "scope": "Final offline log corresponds to ac7dd505beb9d1111c7bc86c8d7063de72f77ccb and includes the work-order-negative-intent regression."
+    },
+    "gateway_passed": 16,
+    "postgres_passed": 5,
+    "postgres_scope": "Existing Neon unpooled connection, random isolated test schema. A prior pooled search_path failure is separate from the successful direct rerun. No production records overwritten.",
+    "online_guided": {
+      "code_commit": "ac7dd505beb9d1111c7bc86c8d7063de72f77ccb",
+      "checks_passed": 9,
+      "checks_total": 9,
+      "paid_model_calls": 0,
+      "record": "online-smoke.json"
+    }
+  },
+  "cost_and_network": {
+    "paid_api_calls": 0,
+    "paid_api_cost_usd": 0,
+    "evaluation_provider": "Loopback-only Ollama, installed local models, no automatic weight download by evaluation scripts.",
+    "local_compute_cost": "Not priced; zero paid API cost does not mean zero hardware/electricity cost.",
+    "engineering_database_network": "Separate PostgreSQL contract checks use the existing Neon database via isolated schema; no credentials published."
+  },
+  "publication": {
+    "artifacts": [
+      {
+        "source": "runtime/rag-eval/comparison-2026-12-04-fair.json",
+        "source_sha256": "721df3b61dbe96693189a1aa1b70977c1084b1a81d1692ac966f7e23a1aff102",
+        "published": "rag-comparison.json",
+        "published_sha256": "d25c8834f7608571cca425892ebe9c05da0bc33900123eca77687684e56b6984",
+        "transformation": "Replace public manufacturer telephone and email in two non-target retrieved excerpts with labelled omission placeholders; metrics unchanged."
+      },
+      {
+        "source": "runtime/rag-eval/comparison-2026-12-04-fair.md",
+        "source_sha256": "3cba691c6a7eee294b1fe2bcedca13391fc1d95f250a1235eca928ede561fd1e",
+        "published": "rag-comparison.md",
+        "published_sha256": "3cba691c6a7eee294b1fe2bcedca13391fc1d95f250a1235eca928ede561fd1e",
+        "transformation": "Byte-identical copy."
+      },
+      {
+        "source": "runtime/rag-eval/tfidf-raw.json",
+        "source_sha256": "a64f17270ec2443ddb796bec3ec588491649495d27e3acf117aa6f03547ffea4",
+        "published": "rag-tfidf-raw.json",
+        "published_sha256": "a64f17270ec2443ddb796bec3ec588491649495d27e3acf117aa6f03547ffea4",
+        "transformation": "Byte-identical copy."
+      },
+      {
+        "source": "runtime/rag-eval/local-answers-2026-12-04.json",
+        "source_sha256": "13ce47bf0d67c43a73d977ab20faa134ef544bffcc347d857dd15360a9ebaedf",
+        "published": "local-rag-answers.json",
+        "published_sha256": "13ce47bf0d67c43a73d977ab20faa134ef544bffcc347d857dd15360a9ebaedf",
+        "transformation": "Byte-identical copy; all 60 answer texts and proxy results preserved."
+      },
+      {
+        "source": "runtime/verification/2026-12-04/offline-final.log",
+        "source_sha256": "07f2f99521f382e05753334f1d5ed0d9a49e860b44b110527d77367b4ad0094d",
+        "published": "offline-suite.log",
+        "published_sha256": "7fe60f56e79de70ee96e188d2a40bc500067ff0b1cf82ab67833d3b739ede25f",
+        "transformation": "Normalize local absolute filesystem prefixes only."
+      },
+      {
+        "source": "runtime/verification/2026-12-04/gateway.log",
+        "source_sha256": "4b82edbdc7ec374537c6cd6d0e3c73cfab903842bdeb444f5a2a11b78ae0c42f",
+        "published": "gateway-suite.log",
+        "published_sha256": "4b82edbdc7ec374537c6cd6d0e3c73cfab903842bdeb444f5a2a11b78ae0c42f",
+        "transformation": "Normalize local absolute filesystem prefixes only."
+      },
+      {
+        "source": "runtime/verification/2026-12-04/postgres-direct.log",
+        "source_sha256": "0b37faec24cfc11a92612c00b2940eb3f134a3303ef223643aa11dac59ffed55",
+        "published": "postgres-suite.log",
+        "published_sha256": "0b37faec24cfc11a92612c00b2940eb3f134a3303ef223643aa11dac59ffed55",
+        "transformation": "Normalize local absolute filesystem prefixes only."
+      },
+      {
+        "source": "runtime/verification/2026-12-04/online-smoke.json",
+        "source_sha256": "d7686239328f621da5be83f2944aaf8886265617f53a477ed8cc99ab41ad2c2d",
+        "published": "online-smoke.json",
+        "published_sha256": "d7686239328f621da5be83f2944aaf8886265617f53a477ed8cc99ab41ad2c2d",
+        "transformation": "Byte-identical synthetic guided-mode integration result; contains no visitor IDs, credentials or customer transcripts."
+      }
+    ],
+    "excluded": [
+      "Customer transcripts",
+      "visitor/IP identifiers",
+      "access codes",
+      "cookies",
+      "database URLs",
+      "environment files",
+      "model weights",
+      "initial inconsistent-query-cache timing report"
+    ],
+    "originals_preserved": true,
+    "public_retrieval_hash_differs_from_original_due_to_contact_omissions": true,
+    "numeric_timing_fields_are_not_phone_numbers": true,
+    "authored_analyses": [
+      {
+        "published": "answer-review.md",
+        "sha256": "82577fbcc12c1ca2d38f605822831b8c8fe153774768519ad6184b87427103bd",
+        "basis": "Recorded experiment outputs plus maintainer-observed deployment/browser state; qualitative development analysis, not independent expert repair review."
+      },
+      {
+        "published": "answer-review.en.md",
+        "sha256": "bb17f73de80f7cb90f47a2ae18de38f7ae32af9a9fd9001477abfac72819694e",
+        "basis": "Recorded experiment outputs plus maintainer-observed deployment/browser state; qualitative development analysis, not independent expert repair review."
+      },
+      {
+        "published": "deployment-observations.json",
+        "sha256": "df9afde4f1afe7c6306a8dc4f922e859290d1f814e704c8acbeb38743ae3f691",
+        "basis": "Recorded experiment outputs plus maintainer-observed deployment/browser state; qualitative development analysis, not independent expert repair review."
+      }
+    ]
+  },
+  "reproduction_commands": [
+    ".venv/bin/python tools/evaluate_rag.py --strategies tfidf vector hybrid --output runtime/rag-eval/reproduced-comparison.json",
+    ".venv/bin/python tools/evaluate_rag.py --strategies tfidf --query-policy raw --output runtime/rag-eval/reproduced-raw.json",
+    ".venv/bin/python tools/generate_rag_answers.py --retrieval-report runtime/rag-eval/reproduced-comparison.json --sample-size 20 --output runtime/rag-eval/reproduced-answers.json"
+  ],
+  "engineering_commit": "ac7dd505beb9d1111c7bc86c8d7063de72f77ccb",
+  "engineering_commit_role": "Final 204-test offline regression and online guided smoke; retrieval/60 local answers remain the earlier dadb3ad implementation snapshot."
+}

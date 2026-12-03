@@ -4,7 +4,7 @@
 
 An equipment consultation and after-sales assistance project for fastener factories. It combines document retrieval (RAG), persistent dialogue state and DeepSeek to help users describe faults, find supporting references and prepare information for a technician. The customer demo currently focuses on **Laifu presses**.
 
-**[Live demo](https://fastener-mobile-gateway.onrender.com)** · [Run locally](#run-locally) · [Architecture](#architecture) · [Validation](#validation) · [Documentation](#documentation)
+**[Live demo](https://fastener-mobile-gateway.onrender.com)** · [Business workflow](docs/engineering/BUSINESS_WORKFLOW.md#english) · [Run locally](#run-locally) · [Validation](#validation) · [Documentation](#documentation)
 
 > [!NOTE]
 > New visitors receive a three-minute trial. Continuing requires a code supplied privately by the author; the code is not published here. The free entry may take about one minute to wake after inactivity. Answers and image recognition use the author's DeepSeek quota.
@@ -17,12 +17,15 @@ The project implements:
 
 | Capability | Implementation |
 | --- | --- |
-| Retrieval and citations | Scoped TF-IDF retrieval with sources, page references and knowledge types; structured catalogue data for series and configuration queries. |
+| Retrieval and citations | TF-IDF remains the hosted default, with sources, pages and knowledge types; local experiments compare TF-IDF, EmbeddingGemma vectors and RRF hybrid retrieval. |
 | Multi-turn dialogue | Persistent model, current request and resolution state; the latest 12 user observations and corrections in order; short follow-ups and device-switch isolation. |
+| Simulated business tools | Model-selected parts stock, device history and ticket-draft tools; only a user confirmation saves a simulated ticket, with missing-parameter, timeout, duplicate-submit and device-switch handling. |
 | Image assistance | Extract nameplate or alarm text, then require user confirmation before retrieval; cloud images are limited to 3 MB. |
 | History and feedback | Restore conversations and citations; record helpful, incorrect or insufficient-evidence feedback per answer. |
 | Human contact | Keep one chat box. Wiring requests without verified equipment diagrams stop before generating connections; insufficient evidence or an explicit support request opens a dismissible contact dialog with a handover summary. The current number is a non-dialable demo placeholder; no live agent is connected. |
 | Visitor isolation | Separate history and feedback through visitor cookies, with trial deadlines, rate limits and shared request quotas. |
+
+A separate [rule-guided business entry](https://fastener-mobile-gateway.onrender.com/?business_demo=1) lets visitors try the simulated workflow that has passed browser acceptance. The specified business queries make no model calls, so this mode does not demonstrate model tool selection. Ordinary consultation and image recognition may still call a model. In three real local-model trials, stock and history selected the right tools, while the ticket-draft request selected none. A passing rule-guided flow does not establish reliable model selection. See the [workflow, results and acceptance notes](docs/engineering/BUSINESS_WORKFLOW.md#english).
 
 ## Architecture
 
@@ -33,10 +36,15 @@ flowchart LR
     A --> R[TF-IDF retrieval]
     R --> K[Catalogue / source summaries / document chunks]
     A --> L[DeepSeek · generation and image recognition]
-    A <--> D[("Neon PostgreSQL<br/>Conversations / feedback / visitor state")]
+    A --> B[Simulated stock / device history / ticket draft]
+    B --> D
+    U -->|Confirmation button| C[Simulated ticket confirmation API]
+    C --> D
+    A <--> D[("Neon PostgreSQL<br/>Conversations / feedback / business records")]
 ```
 
-- **Retrieval:** scikit-learn character n-gram TF-IDF with scope filtering and content-fingerprinted index caching; no semantic embeddings or live web search.
+- **Retrieval:** hosted requests continue to use scikit-learn character n-gram TF-IDF. Local experiments optionally use Ollama EmbeddingGemma 768-dimensional vectors and RRF hybrid ranking. The vector model is not deployed to Vercel; no live web search is implemented.
+- **Business tools:** the model selects allowlisted tools, while the application validates arguments and queries simulated records. Ticket creation is a separate user action; no confirmation tool is available to the model.
 - **Dialogue:** application-managed structured state plus bounded model context; stored history does not give the model unlimited memory.
 - **Storage:** Neon PostgreSQL in the cloud and SQLite locally. The Render gateway stores no conversations or copied model credentials.
 - **Separate applications:** `pilot_server.py` serves customers; `server.py` is the local document-management and development app. Cloud customers cannot access administrator routes, original PDFs or administrative exports.
@@ -88,7 +96,17 @@ cd deploy/mobile-gateway
 npm test
 ```
 
-Checks cover dialogue continuity, device switches, history and feedback ownership, idempotent migration, and gateway cookie and Origin handling. PostgreSQL integration checks and live smoke-test records are also available. Mocked model inputs, development-set retrieval scores and page reachability do not establish real repair accuracy.
+Checks cover dialogue continuity, device switches, history and feedback ownership, idempotent migration, gateway cookie and Origin handling, plus business-tool missing parameters, timeouts, confirmation, repeat submissions and visitor/thread isolation. Deployment acceptance is recorded separately; source code or a test URL does not establish a completed release.
+
+The retrieval development set contains 150 questions: 120 with supporting material and 30 with missing evidence. Questions and source labels were authored and checked by the project developer. Over the same corpus and labels, **source-page Recall@5** on the 120 answerable questions is:
+
+| Retrieval strategy | Source-page Recall@5 |
+| --- | ---: |
+| TF-IDF | 81.7% |
+| Local EmbeddingGemma vectors | 91.7% |
+| RRF hybrid | 90.8% |
+
+These are source-retrieval results, not answer or repair accuracy, and not an independent expert benchmark. A local Qwen run also produced 60 answers (20 questions × 3 strategies), checked only for structure and citations, without semantic-correctness grading. See the [comparison evidence](docs/testing/artifacts/2026-12-04/rag-comparison.md) for scope, failures and reproduction.
 
 Engineering decisions, test directions and public evidence are documented in:
 
@@ -108,7 +126,7 @@ Changing domains or browsers, or clearing cookies, does not automatically inheri
 
 | Topic | Details |
 | --- | --- |
-| [Agent guide](AGENT_GUIDE.md) | Tools, guided diagnosis and business boundaries |
+| [Agent guide](AGENT_GUIDE.md) · [Business workflow](docs/engineering/BUSINESS_WORKFLOW.md#english) | Model tool selection, user confirmation, simulated records and isolation |
 | [Sources](SOURCES.md) · [Catalogue import](LAIFU_IMPORT.md) | Knowledge types, page references, OCR and applicability |
 | [Knowledge expansion](KNOWLEDGE_EXPANSION.md) | Source extraction, expert review and verified ingestion |
 | [Vercel and Neon](VERCEL_DEPLOYMENT.md) · [Render gateway](deploy/mobile-gateway/README.md) | Cloud architecture, configuration and free-plan limits |

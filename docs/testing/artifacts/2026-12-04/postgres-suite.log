@@ -1,0 +1,10 @@
+test_conversation_persists_across_connections_and_stores (tests.test_database.PostgresContractTests.test_conversation_persists_across_connections_and_stores) ... ok
+test_distributed_limiters_are_shared_across_store_instances (tests.test_database.PostgresContractTests.test_distributed_limiters_are_shared_across_store_instances) ... ok
+test_seed_and_repeated_cold_start_are_idempotent (tests.test_database.PostgresContractTests.test_seed_and_repeated_cold_start_are_idempotent) ... ok
+test_transactions_upserts_and_precision (tests.test_database.PostgresContractTests.test_transactions_upserts_and_precision) ... ok
+test_draft_confirmation_ownership_and_idempotency (tests.test_business_tools.BusinessPostgresTests.test_draft_confirmation_ownership_and_idempotency) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 118.367s
+
+OK

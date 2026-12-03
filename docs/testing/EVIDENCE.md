@@ -2,9 +2,34 @@
 
 简体中文 · [English](EVIDENCE.en.md) · [测试设计](TEST_PLAN.md) · [工程实现](../engineering/IMPLEMENTATION.md)
 
-当前复验对应业务代码 `37878a2453c4adfad53171309c34b4f503b124c5`。历史结果保留原始范围和失败记录，不把不同阶段的测试数相加。后续文档提交不代表重新进行了模型质量测试。
+新增2026-12-04工程检查点对应`ac7dd505beb9d1111c7bc86c8d7063de72f77ccb`；检索与60条生成记录对应此前实现`dadb3ad2e11997e7208a4d4d21a0989d53696bd0`。11月29日及更早的结果保留当时范围和失败记录，不把不同阶段的测试数相加。后续文档提交不代表重新进行了模型质量测试。
 
-## 本次实际复验
+## 2026-12-04 评测与工程检查点
+
+本轮补充RAG三方案对比与本地生成抽样，并检查新增业务工具。所有问题为开发编写，未导入客户对话，没有付费模型调用。证据清单与实现文件SHA256见[本轮provenance](artifacts/2026-12-04/provenance.json)，完整方法见[150题中英评测说明](../../evals/rag/README.md)。
+
+| 内容 | 本检查点实际结果 | 记录与限制 |
+| --- | --- | --- |
+| Python单元与API套件 | 发现204项，199项通过、5项PostgreSQL专用测试跳过 | [离线日志](artifacts/2026-12-04/offline-suite.log)；跳过项不能写成离线通过 |
+| 双端多轮回归 | 16场景×2入口，共32组通过 | 同一[离线日志](artifacts/2026-12-04/offline-suite.log)，不把组数加到单元测试数 |
+| 网关协议与HTTP适配 | 16项通过 | [网关日志](artifacts/2026-12-04/gateway-suite.log) |
+| 真实PostgreSQL契约与工单 | 5项通过 | [独立运行日志](artifacts/2026-12-04/postgres-suite.log)；既有Neon非池化连接、随机独立schema，未覆盖生产记录。此前池化连接不接受测试的search_path设置，改用非池化连接后通过 |
+| RAG检索开发评测 | 150题中120道有指定来源、30道资料不足；Recall@5：TF-IDF 0.8167、Vector 0.9167、Hybrid 0.9083 | [逐题JSON](artifacts/2026-12-04/rag-comparison.json)、[自动对比表](artifacts/2026-12-04/rag-comparison.md)；开发来源分组留出，不是独立现场金标或回答准确率 |
+| 线上guided模拟流程 | 9项检查通过；Chrome观察到库存、履历、草稿与确认后DEMO工单号 | [合成联调结果](artifacts/2026-12-04/online-smoke.json)、[部署观察](artifacts/2026-12-04/deployment-observations.json)；0模型调用，不向真实商家建单，不代表长期可用性 |
+| 上下文消融 | 相同版本的原始短句Recall@5为0.8000，带上下文为0.8167，差异来自2道题 | [原始短句记录](artifacts/2026-12-04/rag-tfidf-raw.json)，不是两个发布版本的线上提升 |
+| 本地Qwen真实生成 | 固定20题×3方案，60次实际请求、60条结构化输出；输入52,996／输出8,569 Token | [全部答文](artifacts/2026-12-04/local-rag-answers.json)、[失败分析](artifacts/2026-12-04/answer-review.md)；逐条语义与维修专家复核未完成，结构化输出不等于正确回答 |
+
+实际生成已暴露未校准表格被擅自解释、型号身份混淆、限定条件遗漏和虚构引用等失败。引用存在与措辞命中只是规则代理，不能写成语义忠实度、实际拒答成功率或维修准确率。检索查询缓存已关闭，文档缓存复用，初始化耗时单列；回答耗时受首次加载与共享提示缓存影响。60次本地生成的付费API支出为0，本地硬件与电费未计价。
+
+检索与生成使用`dadb3ad`；204项最终离线日志使用`ac7dd50`，包含随后增加的“拒绝工单不创建草稿”回归。后续新增检查应另记结果或明确替换当前检查点，不按累计测试次数宣传。离线套件已包含RAG和业务工具测试，独立PostgreSQL运行与历史结果不重复相加。
+
+独立PostgreSQL复现要求先安全设置既有数据库环境变量，再使用直连URL。Neon池化URL不支持测试为随机独立schema设置的`search_path`启动参数；首试池化的失败不当作成功结果，也不公开包含主机地址的原始失败trace。
+
+```bash
+TEST_POSTGRES_URL="$DATABASE_URL_UNPOOLED" .venv/bin/python -m unittest tests.test_database.PostgresContractTests tests.test_business_tools.BusinessPostgresTests -v
+```
+
+## 2026-11-29 实际复验
 
 2026年11月29日北京时间重新执行离线运行器、网关套件和界面组件，保存控制台输出。原始记录在本机保留，公开日志仅规范化本机路径。环境为Python 3.14.7、Node v24.14.0；云端Python 3.12的部署验收另记。本次没有新增付费模型调用。
 
@@ -56,4 +81,4 @@
 
 [证据清单](artifacts/manifest.json)记录来源哈希、公开副本和处理方法。应用日志中的访问地址、访客标识等不公开；`.env`、口令、Cookie、数据库、恢复token、客户原始记录和个人简历均排除。原文件不删除、不覆盖。
 
-复现命令与断言源码见[测试设计](TEST_PLAN.md)。这些结果不验证现场维修正确率、长期网络稳定性、生产负载或完整电气故障树。新增资料和RAG索引留待后续维护。
+复现命令与断言源码见[测试设计](TEST_PLAN.md)和[RAG评测说明](../../evals/rag/README.md)。这些结果不验证现场维修正确率、长期网络稳定性、生产负载或完整电气故障树。新增维修资料、表格校准与独立专家复核仍需后续维护。

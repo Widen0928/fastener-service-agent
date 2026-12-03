@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-12-04T01:08:12.800636+08:00",
+  "scope": "Deployment state and synthetic guided-mode integration observations, not continuous availability or real repair acceptance.",
+  "entry": "https://fastener-mobile-gateway.onrender.com",
+  "backend": {
+    "provider": "Vercel",
+    "code_commit": "ac7dd505beb9d1111c7bc86c8d7063de72f77ccb",
+    "deployment_id": "dpl_34FNnuWRLisLoXBKiY63DDLq9JkA",
+    "observed_state": "READY"
+  },
+  "gateway": {
+    "provider": "Render",
+    "deployment_id": "dep-dc8q10ui0phs739rdbng",
+    "code_commit": "dadb3ad2e11997e7208a4d4d21a0989d53696bd0",
+    "observed_state": "Deploy succeeded / Live",
+    "note": "The later work-order-negative-intent fix changed backend code; gateway code did not change."
+  },
+  "database": {
+    "provider": "Neon",
+    "type": "PostgreSQL",
+    "private_credentials_published": false
+  },
+  "online_acceptance": {
+    "record": "online-smoke.json",
+    "checked_at": "2026-12-03T17:07:00.280519+00:00",
+    "mode": "guided_demo",
+    "checks_passed": 9,
+    "checks_total": 9,
+    "paid_model_calls": 0,
+    "browser_observation": "Also verified in Chrome: stock, device history, draft card and explicit confirmation displayed a simulated ticket number."
+  },
+  "limits": [
+    "Synthetic DEMO work orders are not sent to a real merchant.",
+    "Successful sampled requests and deployment READY do not establish long-term reachability or free-tier permanence.",
+    "Independent generated-answer semantic/repair review remains pending."
+  ]
+}

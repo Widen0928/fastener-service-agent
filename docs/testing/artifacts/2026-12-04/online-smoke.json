@@ -1,0 +1,21 @@
+{
+  "checked_at": "2026-12-03T17:07:00.280519+00:00",
+  "entry": "https://fastener-mobile-gateway.onrender.com",
+  "backend_code_commit": "ac7dd505beb9d1111c7bc86c8d7063de72f77ccb",
+  "mode": "guided_demo",
+  "paid_model_calls": 0,
+  "data": "synthetic demo-only records; existing customer data preserved",
+  "checks": {
+    "page_200": true,
+    "current_ui_asset": true,
+    "actual_zero_stock": true,
+    "declined_draft_not_prepared": true,
+    "false_confirmation_rejected": true,
+    "other_visitor_confirmation_404": true,
+    "explicit_confirmation_saved_demo": true,
+    "duplicate_reuses_one_ticket": true,
+    "other_visitor_history_empty": true
+  },
+  "passed": true,
+  "browser_acceptance": "Also verified in Chrome: stock, device history, draft card and explicit confirmation displayed a simulated ticket number."
+}

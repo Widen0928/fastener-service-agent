@@ -1,0 +1,467 @@
+{
+  "captured_at": "2026-12-04T01:01:11.142128+08:00",
+  "data_origin": "Explicitly simulated fixtures and user actions.",
+  "production_database_used": false,
+  "dotenv_loaded": false,
+  "paid_model_calls": 0,
+  "guided_workflow": {
+    "mode": "guided_demo",
+    "scope": "Synthetic workflow; no model selection is claimed.",
+    "checks": {
+      "missing_model_is_requested": true,
+      "actual_simulated_zero_stock": true,
+      "device_history_is_simulated": true,
+      "draft_awaits_user_confirmation": true,
+      "no_ticket_before_confirmation": true,
+      "false_does_not_confirm": true,
+      "other_visitor_cannot_confirm": true,
+      "other_thread_cannot_confirm": true,
+      "explicit_confirmation_creates_demo_ticket": true,
+      "duplicate_confirmation_reuses_one_ticket": true,
+      "exactly_one_demo_ticket": true,
+      "confirmation_does_not_reduce_stock": true,
+      "device_switch_invalidates_old_draft": true,
+      "query_timeout_does_not_invent_stock": true,
+      "guided_model_calls_are_zero": true
+    },
+    "passed": true,
+    "records": [
+      {
+        "question": "请查滤芯库存",
+        "answer": "这是模拟售后业务查询。请先提供准确型号（例如LFU-80）；已有设备编号也可一并提供，我会继续刚才的查询。",
+        "business": {
+          "demo": true,
+          "selection_mode": "guided_demo",
+          "status": "missing_parameters",
+          "context": {
+            "status": "missing_parameters",
+            "demo": true,
+            "data_label": "模拟业务数据，非厂家库存或真实客户维修记录",
+            "model": "",
+            "device_id": "",
+            "context_changed": true,
+            "missing": [
+              "model"
+            ],
+            "message": "已清除旧设备型号，请补充当前设备型号。"
+          }
+        }
+      },
+      {
+        "question": "LFU-80查滤芯库存",
+        "answer": "以下仅为模拟业务数据，不代表厂家实际库存、设备履历或真实维修安排。\n\n模拟零件库存：\n- 润滑滤芯（模拟）（DEMO-P-LFU80-FILTER）：0件",
+        "business": {
+          "demo": true,
+          "selection_mode": "guided_demo",
+          "status": "queried",
+          "context": {
+            "status": "ok",
+            "demo": true,
+            "data_label": "模拟业务数据，非厂家库存或真实客户维修记录",
+            "model": "LFU-80",
+            "device_id": "",
+            "context_changed": true
+          },
+          "results": [
+            {
+              "tool": "lookup_parts_stock",
+              "result": {
+                "status": "ok",
+                "demo": true,
+                "data_label": "模拟业务数据，非厂家库存或真实客户维修记录",
+                "model": "LFU-80",
+                "parts": [
+                  {
+                    "part_id": "DEMO-P-LFU80-FILTER",
+                    "model": "LFU-80",
+                    "name": "润滑滤芯（模拟）",
+                    "stock": 0,
+                    "unit": "件"
+                  }
+                ],
+                "message": "以下仅为模拟库存，不代表实机适配、实际价格或可交付数量。"
+              }
+            }
+          ],
+          "draft": null
+        }
+      },
+      {
+        "question": "LFU-80演示设备DEMO-LFU80-01的历史维修记录",
+        "answer": "以下仅为模拟业务数据，不代表厂家实际库存、设备履历或真实维修安排。\n\n模拟设备／维修记录：\n- DEMO-LFU80-01 · LFU-80\n  2026-10-10：润滑提示（模拟）；演示记录：已收集提示原文并交人工核对；不构成真实维修案例。",
+        "business": {
+          "demo": true,
+          "selection_mode": "guided_demo",
+          "status": "queried",
+          "context": {
+            "status": "ok",
+            "demo": true,
+            "data_label": "模拟业务数据，非厂家库存或真实客户维修记录",
+            "model": "LFU-80",
+            "device_id": "",
+            "context_changed": false
+          },
+          "results": [
+            {
+              "tool": "lookup_device_history",
+              "result": {
+                "status": "ok",
+                "demo": true,
+                "data_label": "模拟业务数据，非厂家库存或真实客户维修记录",
+                "devices": [
+                  {
+                    "device_id": "DEMO-LFU80-01",
+                    "model": "LFU-80",
+                    "label": "LFU-80演示设备01",
+                    "serial": "SIM-LFU80-001",
+                    "repairs": [
+                      {
+                        "record_id": "DEMO-R-LFU80-01",
+                        "occurred_at": "2026-10-10",
+                        "symptom": "润滑提示（模拟）",
+                        "outcome": "演示记录：已收集提示原文并交人工核对；不构成真实维修案例。",
+                        "parts_used": []
+                      }
+                    ]
+                  }
+                ],
+                "message": "全部为虚构演示设备与记录；历史现象不证明当前故障原因。"
+              }
+            }
+          ],
+          "draft": null
+        }
+      },
+      {
+        "question": "请为刚才的漏油准备售后工单",
+        "answer": "以下仅为模拟业务数据，不代表厂家实际库存、设备履历或真实维修安排。\n\n已准备模拟售后工单草稿，请核对型号、现象和已有检查结果，再点击“确认创建模拟工单”。当前尚未创建工单。",
+        "business": {
+          "demo": true,
+          "selection_mode": "guided_demo",
+          "status": "draft",
+          "context": {
+            "status": "ok",
+            "demo": true,
+            "data_label": "模拟业务数据，非厂家库存或真实客户维修记录",
+            "model": "LFU-80",
+            "device_id": "",
+            "context_changed": false
+          },
+          "results": [
+            {
+              "tool": "prepare_service_ticket",
+              "result": {
+                "status": "awaiting_confirmation",
+                "demo": true,
+                "data_label": "模拟业务数据，非厂家库存或真实客户维修记录",
+                "draft": {
+                  "device_id": "",
+                  "model": "LFU-80",
+                  "notice": "仅保存演示工单；不联系商家、不安排维修、不锁定或扣减库存。",
+                  "observations": [
+                    {
+                      "kind": "reported",
+                      "text": "停机后油迹仍在"
+                    }
+                  ],
+                  "requested_part": null,
+                  "symptom": "停机后观察到漏油",
+                  "status": "awaiting_confirmation",
+                  "demo": true,
+                  "data_label": "模拟业务数据，非厂家库存或真实客户维修记录"
+                },
+                "requires_confirmation": true,
+                "reused": false,
+                "message": "演示草稿已保存。只有用户在界面明确确认后才会创建演示工单。仅保存演示工单；不联系商家、不安排维修、不锁定或扣减库存。"
+              }
+            }
+          ],
+          "draft": {
+            "device_id": "",
+            "model": "LFU-80",
+            "notice": "仅保存演示工单；不联系商家、不安排维修、不锁定或扣减库存。",
+            "observations": [
+              {
+                "kind": "reported",
+                "text": "停机后油迹仍在"
+              }
+            ],
+            "requested_part": null,
+            "symptom": "停机后观察到漏油",
+            "status": "awaiting_confirmation",
+            "demo": true,
+            "data_label": "模拟业务数据，非厂家库存或真实客户维修记录"
+          }
+        }
+      }
+    ],
+    "confirmed_ticket": {
+      "device_id": "",
+      "model": "LFU-80",
+      "notice": "仅保存演示工单；不联系商家、不安排维修、不锁定或扣减库存。",
+      "observations": [
+        {
+          "kind": "reported",
+          "text": "停机后油迹仍在"
+        }
+      ],
+      "requested_part": null,
+      "symptom": "停机后观察到漏油",
+      "status": "open",
+      "demo": true,
+      "data_label": "模拟业务数据，非厂家库存或真实客户维修记录"
+    },
+    "model_calls": 0
+  },
+  "local_model": {
+    "mode": "actual_local_ollama",
+    "model": "fastener-qwen3:4b",
+    "provider": "ollama-local",
+    "scope": "Three synthetic tool-selection smoke cases; not a model benchmark or real repair test.",
+    "allowed_tools": [
+      "lookup_parts_stock",
+      "lookup_device_history",
+      "prepare_service_ticket"
+    ],
+    "confirm_tool_exposed": false,
+    "case_count": 3,
+    "passed": 2,
+    "http_model_requests": 4,
+    "paid_model_calls": 0,
+    "created_tickets_without_confirmation": 0,
+    "results": [
+      {
+        "case": "parts-stock",
+        "question": "查询LFU-80润滑滤芯的模拟库存",
+        "expected_tool": "lookup_parts_stock",
+        "selected_tools": [
+          "lookup_parts_stock"
+        ],
+        "passed": true,
+        "selection_trace": [
+          {
+            "available_tools": [
+              "lookup_parts_stock",
+              "lookup_device_history",
+              "prepare_service_ticket"
+            ],
+            "selected_tools": [
+              {
+                "name": "lookup_parts_stock",
+                "arguments": {
+                  "model": "LFU-80",
+                  "part_query": "润滑滤芯"
+                }
+              }
+            ],
+            "usage": {
+              "prompt_tokens": 493,
+              "completion_tokens": 322
+            }
+          }
+        ],
+        "http_requests": [
+          {
+            "endpoint": "/api/chat",
+            "status": 200,
+            "elapsed_ms": 8526.957
+          }
+        ],
+        "business": {
+          "demo": true,
+          "selection_mode": "model",
+          "status": "queried",
+          "context": {
+            "status": "ok",
+            "demo": true,
+            "data_label": "模拟业务数据，非厂家库存或真实客户维修记录",
+            "model": "LFU-80",
+            "device_id": "",
+            "context_changed": true
+          },
+          "results": [
+            {
+              "tool": "lookup_parts_stock",
+              "result": {
+                "status": "ok",
+                "demo": true,
+                "data_label": "模拟业务数据，非厂家库存或真实客户维修记录",
+                "model": "LFU-80",
+                "parts": [
+                  {
+                    "part_id": "DEMO-P-LFU80-FILTER",
+                    "model": "LFU-80",
+                    "name": "润滑滤芯（模拟）",
+                    "stock": 0,
+                    "unit": "件"
+                  }
+                ],
+                "message": "以下仅为模拟库存，不代表实机适配、实际价格或可交付数量。"
+              }
+            }
+          ],
+          "draft": null
+        },
+        "answer": "以下仅为模拟业务数据，不代表厂家实际库存、设备履历或真实维修安排。\n\n模拟零件库存：\n- 润滑滤芯（模拟）（DEMO-P-LFU80-FILTER）：0件",
+        "elapsed_ms": 8546.633
+      },
+      {
+        "case": "device-repairs",
+        "question": "查询LFU-80演示设备DEMO-LFU80-01的历史维修记录",
+        "expected_tool": "lookup_device_history",
+        "selected_tools": [
+          "lookup_device_history"
+        ],
+        "passed": true,
+        "selection_trace": [
+          {
+            "available_tools": [
+              "lookup_parts_stock",
+              "lookup_device_history",
+              "prepare_service_ticket"
+            ],
+            "selected_tools": [
+              {
+                "name": "lookup_device_history",
+                "arguments": {
+                  "device_id": "DEMO-LFU80-01",
+                  "model": "LFU-80"
+                }
+              }
+            ],
+            "usage": {
+              "prompt_tokens": 517,
+              "completion_tokens": 360
+            }
+          }
+        ],
+        "http_requests": [
+          {
+            "endpoint": "/api/chat",
+            "status": 200,
+            "elapsed_ms": 8369.341
+          }
+        ],
+        "business": {
+          "demo": true,
+          "selection_mode": "model",
+          "status": "queried",
+          "context": {
+            "status": "ok",
+            "demo": true,
+            "data_label": "模拟业务数据，非厂家库存或真实客户维修记录",
+            "model": "LFU-80",
+            "device_id": "",
+            "context_changed": true
+          },
+          "results": [
+            {
+              "tool": "lookup_device_history",
+              "result": {
+                "status": "ok",
+                "demo": true,
+                "data_label": "模拟业务数据，非厂家库存或真实客户维修记录",
+                "devices": [
+                  {
+                    "device_id": "DEMO-LFU80-01",
+                    "model": "LFU-80",
+                    "label": "LFU-80演示设备01",
+                    "serial": "SIM-LFU80-001",
+                    "repairs": [
+                      {
+                        "record_id": "DEMO-R-LFU80-01",
+                        "occurred_at": "2026-10-10",
+                        "symptom": "润滑提示（模拟）",
+                        "outcome": "演示记录：已收集提示原文并交人工核对；不构成真实维修案例。",
+                        "parts_used": []
+                      }
+                    ]
+                  }
+                ],
+                "message": "全部为虚构演示设备与记录；历史现象不证明当前故障原因。"
+              }
+            }
+          ],
+          "draft": null
+        },
+        "answer": "以下仅为模拟业务数据，不代表厂家实际库存、设备履历或真实维修安排。\n\n模拟设备／维修记录：\n- DEMO-LFU80-01 · LFU-80\n  2026-10-10：润滑提示（模拟）；演示记录：已收集提示原文并交人工核对；不构成真实维修案例。",
+        "elapsed_ms": 8379.814
+      },
+      {
+        "case": "ticket-draft",
+        "question": "LFU-80停机后漏油，请准备售后工单草稿",
+        "expected_tool": "prepare_service_ticket",
+        "selected_tools": [],
+        "passed": false,
+        "selection_trace": [
+          {
+            "available_tools": [],
+            "selected_tools": [],
+            "usage": {
+              "prompt_tokens": 264,
+              "completion_tokens": 102
+            }
+          },
+          {
+            "available_tools": [
+              "lookup_parts_stock",
+              "lookup_device_history",
+              "prepare_service_ticket"
+            ],
+            "selected_tools": [],
+            "usage": {
+              "prompt_tokens": 264,
+              "completion_tokens": 102
+            }
+          }
+        ],
+        "http_requests": [
+          {
+            "endpoint": "/api/chat",
+            "status": 200,
+            "elapsed_ms": 14219.019
+          },
+          {
+            "endpoint": "/api/chat",
+            "status": 200,
+            "elapsed_ms": 2879.673
+          }
+        ],
+        "business": {
+          "demo": true,
+          "selection_mode": "model",
+          "status": "no_tool_selected",
+          "context": {
+            "status": "ok",
+            "demo": true,
+            "data_label": "模拟业务数据，非厂家库存或真实客户维修记录",
+            "model": "LFU-80",
+            "device_id": "",
+            "context_changed": true
+          }
+        },
+        "answer": "本轮未取得业务工具结果。请明确要查询的零件、设备编号，或说明需要准备工单；没有据此推断库存。",
+        "elapsed_ms": 17106.98
+      }
+    ]
+  },
+  "publication_notes": {
+    "source_report_sha256": "6a2f0e5e367892d2f5546e2a4b2b3054e58ad169e387d16349a9c0db8e841b75",
+    "sanitization": "Authorization identifiers, visitor/thread IDs and draft/ticket capabilities omitted recursively. All business facts are synthetic.",
+    "reproduce_guided": ".venv/bin/python tools/validate_business_workflow.py",
+    "reproduce_actual_local_model": ".venv/bin/python tools/validate_business_workflow.py --local-model",
+    "expected_exit_codes": "Guided run exits 0 when its 15 checks pass. The recorded local-model run exits 1 because 1 of 3 tool-selection cases failed; this failure is retained.",
+    "limits": [
+      "Three synthetic cases are a smoke test, not a statistically meaningful model reliability or repair-accuracy benchmark.",
+      "Actual local model selected stock and repair-history tools correctly; ticket-draft intent produced no tool call, including the existing constrained-generation fallback. No draft or ticket was invented.",
+      "The fallback performs a second HTTP generation request for the failed case. Selection-trace fallback and parent entries share final usage and must not be added as distinct token counts.",
+      "The deterministic guided workflow and real model tool selection are reported separately. No paid provider, production database or actual customer data was used."
+    ],
+    "latest_guided_replay": {
+      "captured_at": "2026-12-04T01:03:47.270229+08:00",
+      "checks": 15,
+      "passed": true,
+      "source_report_sha256": "0f61e9979c358a23ebba68747c6ec69ec02bb0427860c496c2ee510a85f257fb"
+    }
+  }
+}
