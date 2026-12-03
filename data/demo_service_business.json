@@ -1,0 +1,21 @@
+{
+  "version": "demo-service-v1",
+  "data_label": "模拟业务数据，非厂家库存或真实客户维修记录",
+  "parts": [
+    {"part_id": "DEMO-P-LFU80-FILTER", "model": "LFU-80", "name": "润滑滤芯（模拟）", "stock": 0, "unit": "件"},
+    {"part_id": "DEMO-P-LFU80-BUTTON", "model": "LFU-80", "name": "操作按钮组件（模拟）", "stock": 6, "unit": "件"},
+    {"part_id": "DEMO-P-LFUN110-FILTER", "model": "LFU-N-110", "name": "润滑滤芯（模拟）", "stock": 4, "unit": "件"},
+    {"part_id": "DEMO-P-LFN160-FILTER", "model": "LFN-160", "name": "润滑滤芯（模拟）", "stock": 3, "unit": "件"},
+    {"part_id": "DEMO-P-LFN160-BUTTON", "model": "LFN-160", "name": "操作按钮组件（模拟）", "stock": 2, "unit": "件"}
+  ],
+  "devices": [
+    {"device_id": "DEMO-LFU80-01", "model": "LFU-80", "label": "LFU-80演示设备01", "serial": "SIM-LFU80-001"},
+    {"device_id": "DEMO-LFUN110-01", "model": "LFU-N-110", "label": "LFU-N-110演示设备01", "serial": "SIM-LFUN110-001"},
+    {"device_id": "DEMO-LFN160-01", "model": "LFN-160", "label": "LFN-160演示设备01", "serial": "SIM-LFN160-001"}
+  ],
+  "repairs": [
+    {"record_id": "DEMO-R-LFU80-01", "device_id": "DEMO-LFU80-01", "occurred_at": "2026-10-10", "symptom": "润滑提示（模拟）", "outcome": "演示记录：已收集提示原文并交人工核对；不构成真实维修案例。", "parts_used": []},
+    {"record_id": "DEMO-R-LFUN110-01", "device_id": "DEMO-LFUN110-01", "occurred_at": "2026-10-11", "symptom": "操作面板指示异常（模拟）", "outcome": "演示记录：保存现场观察并准备资料；没有提供接线或调整步骤。", "parts_used": []},
+    {"record_id": "DEMO-R-LFN160-01", "device_id": "DEMO-LFN160-01", "occurred_at": "2026-10-12", "symptom": "停机后油迹（模拟）", "outcome": "演示记录：交人工核对漏点与适用手册，未作确定故障判断。", "parts_used": []}
+  ]
+}

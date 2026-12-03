@@ -194,7 +194,8 @@ class Store:
             c.executemany("INSERT INTO chunks VALUES (?,?,?,?,?)", rows)
         return len(rows)
 
-    def retrieve(self, question, model, top_k=3):
+    def retrieval_candidates(self, question, model):
+        """One scope/alias policy shared by lexical and semantic experiments."""
         original_question=question
         from enrichment import TERMS
         for term in TERMS:
@@ -222,7 +223,7 @@ class Store:
                 family=re.search(r"(?<![A-Z])(LFN|LFS2|GPH)",question.upper()).group(1).lower()
                 docs=[d for d in docs if d["source"]=="website:laifu-book-"+family]
         docs += [d for d in self.chunks("SHARED") if d["id"] not in {x["id"] for x in docs}]
-        if not docs: return []
+        if not docs: return question, [], []
         from knowledge import BY_SOURCE
         indexed=[]
         for d in docs:
@@ -239,6 +240,23 @@ class Store:
                 continue
             issue=BY_SOURCE.get(d["source"])
             indexed.append((issue["title"]+" "+" ".join(issue["aliases"])+" "+issue["summary"]) if issue else d["text"])
+        codes=re.findall(r"(?<![A-Z0-9])E\d{2,}(?![A-Z0-9])", question.upper())
+        if codes:
+            selected=[(d,text) for d,text in zip(docs,indexed) if any(code in d['text'].upper() for code in codes)]
+            docs=[d for d,_ in selected];indexed=[text for _,text in selected]
+        return question,docs,indexed
+
+    def retrieve(self, question, model, top_k=3, *, strategy='tfidf', embedder=None):
+        question,docs,indexed=self.retrieval_candidates(question,model)
+        if not docs:return []
+        if strategy != 'tfidf':
+            from retrieval_backends import rank_candidates
+            ranked=rank_candidates(question,docs,indexed,mode=strategy,embedder=embedder,top_k=top_k,lexical_score_fn=lexical_scores)
+            from knowledge import decorate
+            from laifu import decorate as decorate_catalog
+            from enrichment import decorate as decorate_extra
+            from wechat_articles import decorate as decorate_article
+            return [decorate_article(decorate_extra(decorate_catalog(decorate(hit)))) for hit in ranked['hits']]
         try: scores=lexical_scores(docs,indexed,question)
         except ValueError: return []
         codes=re.findall(r"(?<![A-Z0-9])E\d{2,}(?![A-Z0-9])", question.upper())

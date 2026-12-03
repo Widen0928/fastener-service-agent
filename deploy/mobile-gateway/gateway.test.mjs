@@ -67,6 +67,20 @@ test('cross-origin writes fail before fetch, including null and malformed origin
     assert.equal(calls.length, 0);
   });
 });
+test('ticket confirmation forwards only the explicit POST with visitor identity', async () => {
+  await mock(() => Response.json({ demo: true, status: 'created' }), async calls => {
+    const body = JSON.stringify({ thread: 'a'.repeat(32), draft_id: 'b'.repeat(32), context_token: 'c'.repeat(32), confirmed: true });
+    const response = await worker.fetch(post('/api/business/confirm', body, { origin: BASE, cookie: 'equipment_pilot=visitor_A', 'content-type': 'application/json' }));
+    assert.equal(response.status, 200);
+    assert.equal(calls[0].url, BACKEND + '/api/business/confirm');
+    assert.equal(calls[0].options.headers.get('cookie'), 'equipment_pilot=visitor_A');
+    assert.equal(new TextDecoder().decode(calls[0].options.body), body);
+    assert.equal((await worker.fetch(post('/api/business/confirm', body, { origin: 'https://other.example' }))).status, 403);
+    assert.equal((await worker.fetch(new Request(BASE + '/api/business/confirm'))).status, 405);
+    assert.equal((await worker.fetch(post('/api/business/create', body))).status, 404);
+    assert.equal(calls.length, 1);
+  });
+});
 test('admin paths, arbitrary targets, encoded slashes and wrong methods stay unavailable', async () => {
   await mock(() => { throw Error('unexpected'); }, async calls => {
     for (const path of ['/docs', '/api/jobs', '/api/laifu/original', '/api/feedback/export', '/https://evil.example', '/api%2Fask']) assert.equal((await worker.fetch(new Request(BASE + path))).status, 404);

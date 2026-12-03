@@ -44,15 +44,21 @@ class RetrievalQuery(BaseModel):
     question:str=Field(min_length=1,max_length=2000)
     model:str=Field(pattern=r"^[A-Za-z0-9_-]{1,40}$")
     top_k:int=Field(default=3,ge=1,le=8)
+    strategy:str=Field(default='tfidf',pattern=r'^(tfidf|vector|hybrid)$')
 
 @app.post("/api/retrieval/test")
 def retrieval_test(q:RetrievalQuery):
     """Inspect retrieval without model calls or conversation/ticket writes."""
     import time
     started=time.perf_counter()
-    hits=store.retrieve(q.question,q.model,q.top_k)
+    embedder=None
+    if q.strategy!='tfidf':
+        from retrieval_backends import OllamaEmbeddingProvider
+        embedder=OllamaEmbeddingProvider()
+    try:hits=store.retrieve(q.question,q.model,q.top_k,strategy=q.strategy,embedder=embedder)
+    except (ValueError,RuntimeError) as exc:raise HTTPException(503,'检索实验不可用，请核对本地向量模型配置；原TF-IDF仍可使用。')
     return {"hits":hits,"count":len(hits),"elapsed_ms":round((time.perf_counter()-started)*1000,1),
-            "method":"character TF-IDF (2–3 grams)","threshold":0.12,
+            "method":q.strategy,"threshold":0.12 if q.strategy=='tfidf' else None,
             "message":"找到候选片段，请检查原文是否真正回答问题。" if hits else "未找到足够相关的资料，请换关键词或导入对应机型资料。",
             "warning":"相似度只用于片段排序，不是答案可信度或维修成功率；此测试不调用模型。"}
 @app.get("/api/jobs")
@@ -245,6 +251,7 @@ def model_health():
 class Consultation(BaseModel):
     question:str=Field(min_length=1,max_length=2000)
     session_id:str=Field(min_length=1,max_length=80)
+    business_mode:str|None=Field(default=None,pattern=r'^(model|guided_demo)$')
 
 @app.post('/api/consult')
 def consult(data:Consultation):
@@ -254,10 +261,21 @@ def consult(data:Consultation):
     scope='CONSULTATION'
     history=active_history(data.question,store.history(data.session_id,scope,''))
     dialogue=plan(data.question,history)
+    from business_agent import business_request,sync_context,run_business_agent
+    from pilot_dialogue import DEVICE_SWITCH_MARKERS
+    business=business_request(data.question,dialogue,history)
+    business_owner='local:'+data.session_id.split(':',1)[0]
+    if not business and (dialogue.get('facts',{}).get('business_context') or any(w in data.question for w in DEVICE_SWITCH_MARKERS)):
+        sync_context(store,business_owner,data.session_id,dialogue,data.question)
     answer=handoff(data.question)
     if dialogue['intent']=='wiring':
         from repair_policy import wiring_reply
         result=wiring_reply(dialogue)
+    elif business and dialogue['intent']!='out_of_scope':
+        dialogue['intent']='business'
+        try:result=run_business_agent(data.question,history,dialogue,store,business_owner,data.session_id,mode=data.business_mode)
+        except ValueError as exc:raise HTTPException(400,str(exc))
+        except Exception:raise HTTPException(502,'模拟业务工具暂未完成，请稍后重试；没有自动创建工单。')
     elif dialogue['intent'] in ['general','purchase'] and not answer:
         from consultation import general_chat
         try:result=general_chat(data.question,history,dialogue)
@@ -277,6 +295,22 @@ def consult(data:Consultation):
     prepare_reviews()
     with store.connect() as c:c.execute('INSERT INTO query_runs VALUES (?,?,?,?)',(result['run_id'],data.question,scope,json.dumps(result,ensure_ascii=False)))
     store.remember(data.session_id,scope,'',data.question,result['answer'],result)
+    return result
+
+
+class LocalBusinessConfirmation(BaseModel):
+    session_id:str=Field(min_length=1,max_length=80)
+    draft_id:str=Field(pattern=r'^[a-f0-9]{32}$')
+    context_token:str=Field(pattern=r'^[a-f0-9]{32}$')
+    confirmed:bool=Field(default=False,strict=True)
+
+
+@app.post('/api/consult/business/confirm')
+def confirm_local_business(data:LocalBusinessConfirmation):
+    from business_tools import BusinessTools
+    owner='local:'+data.session_id.split(':',1)[0]
+    result=BusinessTools(store).confirm_service_ticket(owner,data.session_id,data.draft_id,data.context_token,data.confirmed)
+    if result['status']!='created':raise HTTPException(404 if result['status']=='not_found' else 409,result.get('message','草稿暂不可确认'))
     return result
 
 @app.get('/api/consult/threads')

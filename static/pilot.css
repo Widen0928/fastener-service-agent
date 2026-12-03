@@ -62,3 +62,15 @@ body.signed-in #login-panel:not([hidden]){position:fixed;z-index:100;top:15%;lef
 .human-actions button{font-size:13px;min-height:42px}
 .human-contact-button{display:block;margin-top:12px;font-size:13px}
 @media(max-width:600px){.human-dialog{padding:22px 18px}.human-dialog h2{font-size:21px}.human-actions{flex-direction:column}.human-actions button{width:100%}}
+
+/* Business data is explicitly simulated; rendering never confirms an order. */
+.business-panel{margin:12px 0;border:1px solid #b8cfdf;background:#f2f7fb;border-radius:10px;padding:12px;white-space:normal}
+.business-panel>strong{font-size:14px;color:#245780}
+.business-panel p{font-size:13px;line-height:1.6;margin:7px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.business-mode,.business-notice{color:#536b80}
+.business-tool-result{border-left:3px solid #7399b6;padding-left:8px}
+.business-draft{background:#fff;border:1px solid #d3e0eb;border-radius:8px;padding:12px;margin-top:10px}
+.business-draft h3{font-size:14px;margin:0 0 9px}
+.business-draft button{font-size:13px;margin-top:8px;min-height:42px}
+.business-confirm-status{color:#245780;font-weight:600}
+@media(max-width:600px){.business-panel{padding:10px}.business-draft{padding:10px}.business-draft button{width:100%}}

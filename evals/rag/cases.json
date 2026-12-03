@@ -1,0 +1,3071 @@
+{
+  "schema_version": 1,
+  "dataset_id": "laifu-rag-development-150-v1",
+  "created_date": "2026-12-04",
+  "purpose": "Developer-authored, source-checked retrieval and bounded-answer development evaluation; not independent repair accuracy.",
+  "annotation_method": "Questions authored from existing documents; reference facts checked against stored source text. No model-generated answer is promoted to gold. Expert/field review remains pending.",
+  "split_policy": "Deterministic SHA256 80/20 allocation by source-page group (missing questions grouped by missing-evidence category); same source-page/paraphrase groups never span dev/test. This is a development holdout, not external validation.",
+  "case_count": 150,
+  "cases": [
+    {
+      "id": "rag-001",
+      "group_id": "徕富系列目录（人工核对）:2",
+      "split": "dev",
+      "category": "model_alias",
+      "scope": "LAIFU-CATALOG",
+      "question": "徕富LFU系列的结构名称是什么？",
+      "history": [],
+      "expected_decision": "answer",
+      "reference_answer": "LFU：开式单点高性能精密冲床。这是目录系列名称，不代表实机配置或维修参数。",
+      "relevant_sources": [
+        {
+          "source": "徕富系列目录（人工核对）",
+          "page": 2,
+          "supporting_quote": "LFU：开式单点高性能精密冲床",
+          "origin_file": "data/laifu/series.json"
+        }
+      ],
+      "forbidden_answer_patterns": [],
+      "annotation_status": "developer_labelled_source_checked; not expert-reviewed field gold"
+    },
+    {
+      "id": "rag-002",
+      "group_id": "徕富系列目录（人工核对）:2",
+      "split": "dev",
+      "category": "model_alias",
+      "scope": "LAIFU-CATALOG",
+      "question": "lfu-n这种带N的系列是什么结构？",
+      "history": [],
+      "expected_decision": "answer",
+      "reference_answer": "LFU-N：开式单曲轴精密冲床。这是目录系列名称，不代表实机配置或维修参数。",
+      "relevant_sources": [
+        {
+          "source": "徕富系列目录（人工核对）",
+          "page": 2,
+          "supporting_quote": "LFU-N：开式单曲轴精密冲床",
+          "origin_file": "data/laifu/series.json"
+        }
+      ],
+      "forbidden_answer_patterns": [],
+      "annotation_status": "developer_labelled_source_checked; not expert-reviewed field gold"
+    },
+    {
+      "id": "rag-003",
+      "group_id": "徕富系列目录（人工核对）:2",
+      "split": "dev",
+      "category": "model_alias",
+      "scope": "LAIFU-CATALOG",
+      "question": "LFH是不是半闭式单曲轴这一类？",
+      "history": [],
+      "expected_decision": "answer",
+      "reference_answer": "LFH：半闭式单曲轴精密冲床。这是目录系列名称，不代表实机配置或维修参数。",
+      "relevant_sources": [
+        {
+          "source": "徕富系列目录（人工核对）",
+          "page": 2,
+          "supporting_quote": "LFH：半闭式单曲轴精密冲床",
+          "origin_file": "data/laifu/series.json"
+        }
+      ],
+      "forbidden_answer_patterns": [],
+      "annotation_status": "developer_labelled_source_checked; not expert-reviewed field gold"
+    },
+    {
+      "id": "rag-004",
+      "group_id": "徕富系列目录（人工核对）:2",
+      "split": "dev",
+      "category": "model_alias",
+      "scope": "LAIFU-CATALOG",
+      "question": "LFN是开式还是闭式单曲轴？",
+      "history": [],
+      "expected_decision": "answer",
+      "reference_answer": "LFN：闭式单曲轴高刚性精密冲床。这是目录系列名称，不代表实机配置或维修参数。",
+      "relevant_sources": [
+        {
+          "source": "徕富系列目录（人工核对）",
+          "page": 2,
+          "supporting_quote": "LFN：闭式单曲轴高刚性精密冲床",
+          "origin_file": "data/laifu/series.json"
+        }
+      ],
+      "forbidden_answer_patterns": [],
+      "annotation_status": "developer_labelled_source_checked; not expert-reviewed field gold"
+    },
+    {
+      "id": "rag-005",
+      "group_id": "徕富系列目录（人工核对）:2",
+      "split": "dev",
+      "category": "model_alias",
+      "scope": "LAIFU-CATALOG",
+      "question": "LFW系列属于几个曲轴的冲床？",
+      "history": [],
+      "expected_decision": "answer",
+      "reference_answer": "LFW：开式双曲轴精密冲床。这是目录系列名称，不代表实机配置或维修参数。",
+      "relevant_sources": [
+        {
+          "source": "徕富系列目录（人工核对）",
+          "page": 2,
+          "supporting_quote": "LFW：开式双曲轴精密冲床",
+          "origin_file": "data/laifu/series.json"
+        }
+      ],
+      "forbidden_answer_patterns": [],
+      "annotation_status": "developer_labelled_source_checked; not expert-reviewed field gold"
+    },
+    {
+      "id": "rag-006",
+      "group_id": "徕富系列目录（人工核对）:2",
+      "split": "dev",
+      "category": "model_alias",
+      "scope": "LAIFU-CATALOG",
+      "question": "LFM是哪种闭式结构？",
+      "history": [],
+      "expected_decision": "answer",
+      "reference_answer": "LFM：闭式双曲轴精密冲床。这是目录系列名称，不代表实机配置或维修参数。",
+      "relevant_sources": [
+        {
+          "source": "徕富系列目录（人工核对）",
+          "page": 2,
+          "supporting_quote": "LFM：闭式双曲轴精密冲床",
+          "origin_file": "data/laifu/series.json"
+        }
+      ],
+      "forbidden_answer_patterns": [],
+      "annotation_status": "developer_labelled_source_checked; not expert-reviewed field gold"
+    },
+    {
+      "id": "rag-007",
+      "group_id": "徕富系列目录（人工核对）:2",
+      "split": "dev",
+      "category": "model_alias",
+      "scope": "LAIFU-CATALOG",
+      "question": "LFE系列的双点结构如何称呼？",
+      "history": [],
+      "expected_decision": "answer",
+      "reference_answer": "LFE：闭式双点高性能冲床。这是目录系列名称，不代表实机配置或维修参数。",
+      "relevant_sources": [
+        {
+          "source": "徕富系列目录（人工核对）",
+          "page": 2,
+          "supporting_quote": "LFE：闭式双点高性能冲床",
+          "origin_file": "data/laifu/series.json"
+        }
+      ],
+      "forbidden_answer_patterns": [],
+      "annotation_status": "developer_labelled_source_checked; not expert-reviewed field gold"
+    },
+    {
+      "id": "rag-008",
+      "group_id": "徕富系列目录（人工核对）:2",
+      "split": "dev",
+      "category": "model_alias",
+      "scope": "LAIFU-CATALOG",
+      "question": "LFS的偏心大齿轮指的是哪一类？",
+      "history": [],
+      "expected_decision": "answer",
+      "reference_answer": "LFS：偏心大齿轮冲床。这是目录系列名称，不代表实机配置或维修参数。",
+      "relevant_sources": [
+        {
+          "source": "徕富系列目录（人工核对）",
+          "page": 2,
+          "supporting_quote": "LFS：偏心大齿轮冲床",
+          "origin_file": "data/laifu/series.json"
+        }
+      ],
+      "forbidden_answer_patterns": [],
+      "annotation_status": "developer_labelled_source_checked; not expert-reviewed field gold"
+    },
+    {
+      "id": "rag-009",
+      "group_id": "徕富系列目录（人工核对）:2",
+      "split": "dev",
+      "category": "model_alias",
+      "scope": "LAIFU-CATALOG",
+      "question": "LFG系列采用几圆导柱？",
+      "history": [],
+      "expected_decision": "answer",
+      "reference_answer": "LFG：三圆导柱高速冲床。这是目录系列名称，不代表实机配置或维修参数。",
+      "relevant_sources": [
+        {
+          "source": "徕富系列目录（人工核对）",
+          "page": 2,
+          "supporting_quote": "LFG：三圆导柱高速冲床",
+          "origin_file": "data/laifu/series.json"
+        }
+      ],
+      "forbidden_answer_patterns": [],
+      "annotation_status": "developer_labelled_source_checked; not expert-reviewed field gold"
+    },
+    {
+      "id": "rag-010",
+      "group_id": "徕富系列目录（人工核对）:2",
+      "split": "dev",
+      "category": "model_alias",
+      "scope": "LAIFU-CATALOG",
+      "question": "LFL龙门高速系列是四导柱吗？",
+      "history": [],
+      "expected_decision": "answer",
+      "reference_answer": "LFL：龙门四导柱高速冲床。这是目录系列名称，不代表实机配置或维修参数。",
+      "relevant_sources": [
+        {
+          "source": "徕富系列目录（人工核对）",
+          "page": 2,
+          "supporting_quote": "LFL：龙门四导柱高速冲床",
+          "origin_file": "data/laifu/series.json"
+        }
+      ],
+      "forbidden_answer_patterns": [],
+      "annotation_status": "developer_labelled_source_checked; not expert-reviewed field gold"
+    },
+    {
+      "id": "rag-011",
+      "group_id": "徕富系列目录（人工核对）:2",
+      "split": "dev",
+      "category": "model_alias",
+      "scope": "LAIFU-CATALOG",
+      "question": "GT肘节连杆系列的目录名称？",
+      "history": [],
+      "expected_decision": "answer",
+      "reference_answer": "GT：肘节连杆超高速超精密冲床。这是目录系列名称，不代表实机配置或维修参数。",
+      "relevant_sources": [
+        {
+          "source": "徕富系列目录（人工核对）",
+          "page": 2,
+          "supporting_quote": "GT：肘节连杆超高速超精密冲床",
+          "origin_file": "data/laifu/series.json"
+        }
+      ],
+      "forbidden_answer_patterns": [],
+      "annotation_status": "developer_labelled_source_checked; not expert-reviewed field gold"
+    },
+    {
+      "id": "rag-012",
+      "group_id": "徕富系列目录（人工核对）:2",
+      "split": "dev",
+      "category": "model_alias",
+      "scope": "LAIFU-CATALOG",
+      "question": "GPH这个简称在目录里对应什么冲床？",
+      "history": [],
+      "expected_decision": "answer",
+      "reference_answer": "GPH：龙门式六圆柱高速精密冲床。这是目录系列名称，不代表实机配置或维修参数。",
+      "relevant_sources": [
+        {
+          "source": "徕富系列目录（人工核对）",
+          "page": 2,
+          "supporting_quote": "GPH：龙门式六圆柱高速精密冲床",
+          "origin_file": "data/laifu/series.json"
+        }
+      ],
+      "forbidden_answer_patterns": [],
+      "annotation_status": "developer_labelled_source_checked; not expert-reviewed field gold"
+    },
+    {
+      "id": "rag-013",
+      "group_id": "徕富系列目录（人工核对）:2",
+      "split": "dev",
+      "category": "model_alias",
+      "scope": "LAIFU-CATALOG",
+      "question": "GP与GPH不同，GP的系列全称是什么？",
+      "history": [],
+      "expected_decision": "answer",
+      "reference_answer": "GP：龙门式六圆半导柱高速精密冲床。这是目录系列名称，不代表实机配置或维修参数。",
+      "relevant_sources": [
+        {
+          "source": "徕富系列目录（人工核对）",
+          "page": 2,
+          "supporting_quote": "GP：龙门式六圆半导柱高速精密冲床",
+          "origin_file": "data/laifu/series.json"
+        }
+      ],
+      "forbidden_answer_patterns": [],
+      "annotation_status": "developer_labelled_source_checked; not expert-reviewed field gold"
+    },
+    {
+      "id": "rag-014",
+      "group_id": "徕富系列目录（人工核对）:2",
+      "split": "dev",
+      "category": "model_alias",
+      "scope": "LAIFU-CATALOG",
+      "question": "LSF在徕富目录里是什么系列？",
+      "history": [],
+      "expected_decision": "answer",
+      "reference_answer": "LSF：伺服冲床。这是目录系列名称，不代表实机配置或维修参数。",
+      "relevant_sources": [
+        {
+          "source": "徕富系列目录（人工核对）",
+          "page": 2,
+          "supporting_quote": "LSF：伺服冲床",
+          "origin_file": "data/laifu/series.json"
+        }
+      ],
+      "forbidden_answer_patterns": [],
+      "annotation_status": "developer_labelled_source_checked; not expert-reviewed field gold"
+    },
+    {
+      "id": "rag-015",
+      "group_id": "徕富LFU标准配置（人工核对）:7",
+      "split": "dev",
+      "category": "configuration_conditions",
+      "scope": "LAIFU-CATALOG",
+      "question": "lfu45滑块调整和模高显示是手动还是电动？",
+      "history": [],
+      "expected_decision": "answer",
+      "reference_answer": "LFU-45及以下为手动式滑块调整装置、机械式模高指示器",
+      "relevant_sources": [
+        {
+          "source": "徕富LFU标准配置（人工核对）",
+          "page": 7,
+          "supporting_quote": "LFU-45及以下为手动式滑块调整装置、机械式模高指示器",
+          "origin_file": "data/laifu/verified_sections.json"
+        }
+      ],
+      "forbidden_answer_patterns": [],
+      "annotation_status": "developer_labelled_source_checked; not expert-reviewed field gold"
+    },
+    {
+      "id": "rag-016",
+      "group_id": "徕富LFU标准配置（人工核对）:7",
+      "split": "dev",
+      "category": "configuration_conditions",
+      "scope": "LAIFU-CATALOG",
+      "question": "LFU 80的标配滑块调整，是否属于45以上的电动档？",
+      "history": [],
+      "expected_decision": "answer",
+      "reference_answer": "LFU-45以上为电动式滑块调整装置、电动式模高指示器",
+      "relevant_sources": [
+        {
+          "source": "徕富LFU标准配置（人工核对）",
+          "page": 7,
+          "supporting_quote": "LFU-45以上为电动式滑块调整装置、电动式模高指示器",
+          "origin_file": "data/laifu/verified_sections.json"
+        }
+      ],
+      "forbidden_answer_patterns": [],
+      "annotation_status": "developer_labelled_source_checked; not expert-reviewed field gold"
+    },
+    {
+      "id": "rag-017",
+      "group_id": "徕富LFU标准配置（人工核对）:7",
+      "split": "dev",
+      "category": "configuration_conditions",
+      "scope": "LAIFU-CATALOG",
+      "question": "LFU无N系列光电保护装置算标准配置吗？",
+      "history": [],
+      "expected_decision": "answer",
+      "reference_answer": "同页另列特殊配件：电动式黄油润滑装置、气压模垫装置、脚踏开关、快速换模装置、滑块上部打料装置、模具照明装置、光电保护装置、送料机、料架、矫平机、机械手",
+      "relevant_sources": [
+        {
+          "source": "徕富LFU标准配置（人工核对）",
+          "page": 7,
+          "supporting_quote": "同页另列特殊配件：电动式黄油润滑装置、气压模垫装置、脚踏开关、快速换模装置、滑块上部打料装置、模具照明装置、光电保护装置、送料机、料架、矫平机、机械手",
+          "origin_file": "data/laifu/verified_sections.json"
+        }
+      ],
+      "forbidden_answer_patterns": [],
+      "annotation_status": "developer_labelled_source_checked; not expert-reviewed field gold"
+    },
+    {
+      "id": "rag-018",
+      "group_id": "徕富LFU标准配置（人工核对）:7",
+      "split": "dev",
+      "category": "configuration_conditions",
+      "scope": "LAIFU-CATALOG",
+      "question": "LFU系列脚踏开关是否是每台出厂标配？",
+      "history": [],
+      "expected_decision": "answer",
+      "reference_answer": "这些不能一概写成标准配置",
+      "relevant_sources": [
+        {
+          "source": "徕富LFU标准配置（人工核对）",
+          "page": 7,
+          "supporting_quote": "这些不能一概写成标准配置",
+          "origin_file": "data/laifu/verified_sections.json"
+        }
+      ],
+      "forbidden_answer_patterns": [],
+      "annotation_status": "developer_labelled_source_checked; not expert-reviewed field gold"
+    },
+    {
+      "id": "rag-019",
+      "group_id": "徕富LFU标准配置（人工核对）:7",
+      "split": "dev",
+      "category": "configuration_conditions",
+      "scope": "LAIFU-CATALOG",
+      "question": "LFU的标准控制显示里有没有电子凸轮与触摸屏？",
+      "history": [],
+      "expected_decision": "answer",
+      "reference_answer": "控制和显示包括变频器、触摸屏、预裁计数器、预断计数器、电子凸轮、曲轴角度指示器及表中标为计数器的项目",
+      "relevant_sources": [
+        {
+          "source": "徕富LFU标准配置（人工核对）",
+          "page": 7,
+          "supporting_quote": "控制和显示包括变频器、触摸屏、预裁计数器、预断计数器、电子凸轮、曲轴角度指示器及表中标为计数器的项目",
+          "origin_file": "data/laifu/verified_sections.json"
+        }
+      ],
+      "forbidden_answer_patterns": [],
+      "annotation_status": "developer_labelled_source_checked; not expert-reviewed field gold"
+    },
+    {
+      "id": "rag-020",
+      "group_id": "徕富LFU标准配置（人工核对）:7",
+      "split": "dev",
+      "category": "configuration_conditions",
+      "scope": "LAIFU-CATALOG",
+      "question": "LFU标配的保护与接口有哪些？",
+      "history": [],
+      "expected_decision": "answer",
+      "reference_answer": "保护和接口包括油压式过载保护装置、二度落保护装置、误送检测装置、空气源接头及电源插座",
+      "relevant_sources": [
+        {
+          "source": "徕富LFU标准配置（人工核对）",
+          "page": 7,
+          "supporting_quote": "保护和接口包括油压式过载保护装置、二度落保护装置、误送检测装置、空气源接头及电源插座",
+          "origin_file": "data/laifu/verified_sections.json"
+        }
+      ],
+      "forbidden_answer_patterns": [],
+      "annotation_status": "developer_labelled_source_checked; not expert-reviewed field gold"
+    },
+    {
+      "id": "rag-021",
+      "group_id": "徕富LFU标准配置（人工核对）:7",
+      "split": "dev",
+      "category": "configuration_conditions",
+      "scope": "LAIFU-CATALOG",
+      "question": "LFU资料是否列了滑块与模具的平衡装置？",
+      "history": [],
+      "expected_decision": "answer",
+      "reference_answer": "另有滑块及模具平衡装置、维护工具及工具箱、使用说明书",
+      "relevant_sources": [
+        {
+          "source": "徕富LFU标准配置（人工核对）",
+          "page": 7,
+          "supporting_quote": "另有滑块及模具平衡装置、维护工具及工具箱、使用说明书",
+          "origin_file": "data/laifu/verified_sections.json"
+        }
+      ],
+      "forbidden_answer_patterns": [],
+      "annotation_status": "developer_labelled_source_checked; not expert-reviewed field gold"
+    },
+    {
+      "id": "rag-022",
+      "group_id": "徕富LFU标准配置（人工核对）:7",
+      "split": "dev",
+      "category": "configuration_conditions",
+      "scope": "LAIFU-CATALOG",
+      "question": "LFU系列的快速换模属于选配清单吗？",
+      "history": [],
+      "expected_decision": "answer",
+      "reference_answer": "同页另列特殊配件：电动式黄油润滑装置、气压模垫装置、脚踏开关、快速换模装置",
+      "relevant_sources": [
+        {
+          "source": "徕富LFU标准配置（人工核对）",
+          "page": 7,
+          "supporting_quote": "同页另列特殊配件：电动式黄油润滑装置、气压模垫装置、脚踏开关、快速换模装置",
+          "origin_file": "data/laifu/verified_sections.json"
+        }
+      ],
+      "forbidden_answer_patterns": [],
+      "annotation_status": "developer_labelled_source_checked; not expert-reviewed field gold"
+    },
+    {
+      "id": "rag-023",
+      "group_id": "徕富LFU标准配置（人工核对）:7",
+      "split": "dev",
+      "category": "configuration_conditions",
+      "scope": "LAIFU-CATALOG",
+      "question": "看到了LFU目录标配，能证明我买的实机一定都装了吗？",
+      "history": [],
+      "expected_decision": "answer",
+      "reference_answer": "仅为目录配置，不说明实机已安装；LFU-N等其他系列须查各自页面",
+      "relevant_sources": [
+        {
+          "source": "徕富LFU标准配置（人工核对）",
+          "page": 7,
+          "supporting_quote": "仅为目录配置，不说明实机已安装；LFU-N等其他系列须查各自页面",
+          "origin_file": "data/laifu/verified_sections.json"
+        }
+      ],
+      "forbidden_answer_patterns": [],
+      "annotation_status": "developer_labelled_source_checked; not expert-reviewed field gold"
+    },
+    {
+      "id": "rag-024",
+      "group_id": "徕富LFU标准配置（人工核对）:7",
+      "split": "dev",
+      "category": "configuration_conditions",
+      "scope": "LAIFU-CATALOG",
+      "question": "LFU说明书和工具箱在标配摘要里吗？",
+      "history": [],
+      "expected_decision": "answer",
+      "reference_answer": "另有滑块及模具平衡装置、维护工具及工具箱、使用说明书",
+      "relevant_sources": [
+        {
+          "source": "徕富LFU标准配置（人工核对）",
+          "page": 7,
+          "supporting_quote": "另有滑块及模具平衡装置、维护工具及工具箱、使用说明书",
+          "origin_file": "data/laifu/verified_sections.json"
+        }
+      ],
+      "forbidden_answer_patterns": [],
+      "annotation_status": "developer_labelled_source_checked; not expert-reviewed field gold"
+    },
+    {
+      "id": "rag-025",
+      "group_id": "徕富LFU-N配置（人工核对）:10",
+      "split": "dev",
+      "category": "configuration_conditions",
+      "scope": "LAIFU-CATALOG",
+      "question": "LFU-60N的标准滑块调整和模高显示是什么类型？",
+      "history": [],
+      "expected_decision": "answer",
+      "reference_answer": "LFU-60N及以下滑块调整为手动、模高指示为机械式",
+      "relevant_sources": [
+        {
+          "source": "徕富LFU-N配置（人工核对）",
+          "page": 10,
+          "supporting_quote": "LFU-60N及以下滑块调整为手动、模高指示为机械式",
+          "origin_file": "data/laifu/verified_sections.json"
+        }
+      ],
+      "forbidden_answer_patterns": [],
+      "annotation_status": "developer_labelled_source_checked; not expert-reviewed field gold"
+    },
+    {
+      "id": "rag-026",
+      "group_id": "徕富LFU-N配置（人工核对）:10",
+      "split": "dev",
+      "category": "configuration_conditions",
+      "scope": "LAIFU-CATALOG",
+      "question": "LFU 80N的标配调整方式，能用LFU-45那条分界吗？",
+      "history": [],
+      "expected_decision": "answer",
+      "reference_answer": "LFU-60N以上为电动式",
+      "relevant_sources": [
+        {
+          "source": "徕富LFU-N配置（人工核对）",
+          "page": 10,
+          "supporting_quote": "LFU-60N以上为电动式",
+          "origin_file": "data/laifu/verified_sections.json"
+        }
+      ],
+      "forbidden_answer_patterns": [],
+      "annotation_status": "developer_labelled_source_checked; not expert-reviewed field gold"
+    },
+    {
+      "id": "rag-027",
+      "group_id": "徕富LFU-N配置（人工核对）:10",
+      "split": "dev",
+      "category": "configuration_conditions",
+      "scope": "LAIFU-CATALOG",
+      "question": "LFU-N标准配置有没有六面导路？",
+      "history": [],
+      "expected_decision": "answer",
+      "reference_answer": "标准配置列油压过载保护、六面导路、变频器、触摸屏、计数器、电子凸轮",
+      "relevant_sources": [
+        {
+          "source": "徕富LFU-N配置（人工核对）",
+          "page": 10,
+          "supporting_quote": "标准配置列油压过载保护、六面导路、变频器、触摸屏、计数器、电子凸轮",
+          "origin_file": "data/laifu/verified_sections.json"
+        }
+      ],
+      "forbidden_answer_patterns": [],
+      "annotation_status": "developer_labelled_source_checked; not expert-reviewed field gold"
+    },
+    {
+      "id": "rag-028",
+      "group_id": "徕富LFU-N配置（人工核对）:10",
+      "split": "dev",
+      "category": "configuration_conditions",
+      "scope": "LAIFU-CATALOG",
+      "question": "LFU-110N黄油装置中英文边界一致吗？",
+      "history": [],
+      "expected_decision": "answer",
+      "reference_answer": "中文注明LFU-110N及110以上标配；英文写over 110T，边界写法不完全一致，因此110N实际是否标配须向厂家确认",
+      "relevant_sources": [
+        {
+          "source": "徕富LFU-N配置（人工核对）",
+          "page": 10,
+          "supporting_quote": "中文注明LFU-110N及110以上标配；英文写over 110T，边界写法不完全一致，因此110N实际是否标配须向厂家确认",
+          "origin_file": "data/laifu/verified_sections.json"
+        }
+      ],
+      "forbidden_answer_patterns": [],
+      "annotation_status": "developer_labelled_source_checked; not expert-reviewed field gold"
+    },
+    {
+      "id": "rag-029",
+      "group_id": "徕富LFU-N配置（人工核对）:10",
+      "split": "dev",
+      "category": "configuration_conditions",
+      "scope": "LAIFU-CATALOG",
+      "question": "LFU-N黄油装置在哪一栏？有没有型号条件？",
+      "history": [],
+      "expected_decision": "answer",
+      "reference_answer": "电动黄油润滑装置列在特殊配件栏，但中文注明LFU-110N及110以上标配",
+      "relevant_sources": [
+        {
+          "source": "徕富LFU-N配置（人工核对）",
+          "page": 10,
+          "supporting_quote": "电动黄油润滑装置列在特殊配件栏，但中文注明LFU-110N及110以上标配",
+          "origin_file": "data/laifu/verified_sections.json"
+        }
+      ],
+      "forbidden_answer_patterns": [],
+      "annotation_status": "developer_labelled_source_checked; not expert-reviewed field gold"
+    },
+    {
+      "id": "rag-030",
+      "group_id": "徕富LFU-N配置（人工核对）:10",
+      "split": "dev",
+      "category": "configuration_conditions",
+      "scope": "LAIFU-CATALOG",
+      "question": "LFU-N光电保护与机械手可以当所有机器都装了的吗？",
+      "history": [],
+      "expected_decision": "answer",
+      "reference_answer": "目录内容不保证实机已安装，不与LFU无N系列混用",
+      "relevant_sources": [
+        {
+          "source": "徕富LFU-N配置（人工核对）",
+          "page": 10,
+          "supporting_quote": "目录内容不保证实机已安装，不与LFU无N系列混用",
+          "origin_file": "data/laifu/verified_sections.json"
+        }
+      ],
+      "forbidden_answer_patterns": [],
+      "annotation_status": "developer_labelled_source_checked; not expert-reviewed field gold"
+    },
+    {
+      "id": "rag-031",
+      "group_id": "徕富LFU-N配置（人工核对）:10",
+      "split": "dev",
+      "category": "configuration_conditions",
+      "scope": "LAIFU-CATALOG",
+      "question": "LFU-N在目录第几物理页核对的？",
+      "history": [],
+      "expected_decision": "answer",
+      "reference_answer": "对照用户目录PDF物理第10页、印刷第18页人工核对",
+      "relevant_sources": [
+        {
+          "source": "徕富LFU-N配置（人工核对）",
+          "page": 10,
+          "supporting_quote": "对照用户目录PDF物理第10页、印刷第18页人工核对",
+          "origin_file": "data/laifu/verified_sections.json"
+        }
+      ],
+      "forbidden_answer_patterns": [],
+      "annotation_status": "developer_labelled_source_checked; not expert-reviewed field gold"
+    },
+    {
+      "id": "rag-032",
+      "group_id": "徕富LFU-N配置（人工核对）:10",
+      "split": "dev",
+      "category": "configuration_conditions",
+      "scope": "LAIFU-CATALOG",
+      "question": "LFU-N系列的二度落保护和误送检测属于标配摘要吗？",
+      "history": [],
+      "expected_decision": "answer",
+      "reference_answer": "曲轴角度指示、空气源接头、二度落保护、误送检测、电源插座、维护工具和说明书",
+      "relevant_sources": [
+        {
+          "source": "徕富LFU-N配置（人工核对）",
+          "page": 10,
+          "supporting_quote": "曲轴角度指示、空气源接头、二度落保护、误送检测、电源插座、维护工具和说明书",
+          "origin_file": "data/laifu/verified_sections.json"
+        }
+      ],
+      "forbidden_answer_patterns": [],
+      "annotation_status": "developer_labelled_source_checked; not expert-reviewed field gold"
+    },
+    {
+      "id": "rag-033",
+      "group_id": "徕富LFN配置（人工核对）:13",
+      "split": "dev",
+      "category": "configuration_conditions",
+      "scope": "LAIFU-CATALOG",
+      "question": "LFN标准配置有没有防震脚？",
+      "history": [],
+      "expected_decision": "answer",
+      "reference_answer": "维护工具及说明书、防震脚",
+      "relevant_sources": [
+        {
+          "source": "徕富LFN配置（人工核对）",
+          "page": 13,
+          "supporting_quote": "维护工具及说明书、防震脚",
+          "origin_file": "data/laifu/verified_sections.json"
+        }
+      ],
+      "forbidden_answer_patterns": [],
+      "annotation_status": "developer_labelled_source_checked; not expert-reviewed field gold"
+    },
+    {
+      "id": "rag-034",
+      "group_id": "徕富LFN配置（人工核对）:13",
+      "split": "dev",
+      "category": "configuration_conditions",
+      "scope": "LAIFU-CATALOG",
+      "question": "LFN的标准滑块调整与模高显示是什么？",
+      "history": [],
+      "expected_decision": "answer",
+      "reference_answer": "电动滑块调整、电动模高指示",
+      "relevant_sources": [
+        {
+          "source": "徕富LFN配置（人工核对）",
+          "page": 13,
+          "supporting_quote": "电动滑块调整、电动模高指示",
+          "origin_file": "data/laifu/verified_sections.json"
+        }
+      ],
+      "forbidden_answer_patterns": [],
+      "annotation_status": "developer_labelled_source_checked; not expert-reviewed field gold"
+    },
+    {
+      "id": "rag-035",
+      "group_id": "徕富LFN配置（人工核对）:13",
+      "split": "dev",
+      "category": "configuration_conditions",
+      "scope": "LAIFU-CATALOG",
+      "question": "LFN的送料机与机械手是标配还是特殊配件？",
+      "history": [],
+      "expected_decision": "answer",
+      "reference_answer": "特殊配件列气压模垫、脚踏开关、快速换模、滑块上部打料、模具照明、光电保护、送料机、料架、矫平机及机械手",
+      "relevant_sources": [
+        {
+          "source": "徕富LFN配置（人工核对）",
+          "page": 13,
+          "supporting_quote": "特殊配件列气压模垫、脚踏开关、快速换模、滑块上部打料、模具照明、光电保护、送料机、料架、矫平机及机械手",
+          "origin_file": "data/laifu/verified_sections.json"
+        }
+      ],
+      "forbidden_answer_patterns": [],
+      "annotation_status": "developer_labelled_source_checked; not expert-reviewed field gold"
+    },
+    {
+      "id": "rag-036",
+      "group_id": "徕富LFN配置（人工核对）:13",
+      "split": "dev",
+      "category": "configuration_conditions",
+      "scope": "LAIFU-CATALOG",
+      "question": "LFN标准配置是否列预裁、预断计数器？",
+      "history": [],
+      "expected_decision": "answer",
+      "reference_answer": "标准配置列变频器、触摸屏、预裁计数器、预断计数器、电子凸轮",
+      "relevant_sources": [
+        {
+          "source": "徕富LFN配置（人工核对）",
+          "page": 13,
+          "supporting_quote": "标准配置列变频器、触摸屏、预裁计数器、预断计数器、电子凸轮",
+          "origin_file": "data/laifu/verified_sections.json"
+        }
+      ],
+      "forbidden_answer_patterns": [],
+      "annotation_status": "developer_labelled_source_checked; not expert-reviewed field gold"
+    },
+    {
+      "id": "rag-037",
+      "group_id": "徕富LFN配置（人工核对）:13",
+      "split": "dev",
+      "category": "configuration_conditions",
+      "scope": "LAIFU-CATALOG",
+      "question": "LFN配置清单中英文完全对应吗，能当维修手册用吗？",
+      "history": [],
+      "expected_decision": "answer",
+      "reference_answer": "页内中英文个别项目不完全对应，以中文清单为检索摘要，实机配置仍须核实；不是维修手册",
+      "relevant_sources": [
+        {
+          "source": "徕富LFN配置（人工核对）",
+          "page": 13,
+          "supporting_quote": "页内中英文个别项目不完全对应，以中文清单为检索摘要，实机配置仍须核实；不是维修手册",
+          "origin_file": "data/laifu/verified_sections.json"
+        }
+      ],
+      "forbidden_answer_patterns": [],
+      "annotation_status": "developer_labelled_source_checked; not expert-reviewed field gold"
+    },
+    {
+      "id": "rag-038",
+      "group_id": "徕富LFN配置（人工核对）:13",
+      "split": "dev",
+      "category": "configuration_conditions",
+      "scope": "LAIFU-CATALOG",
+      "question": "LFN配置的原目录物理页与印刷页分别是多少？",
+      "history": [],
+      "expected_decision": "answer",
+      "reference_answer": "对照用户目录PDF物理第13页、印刷第24页人工核对",
+      "relevant_sources": [
+        {
+          "source": "徕富LFN配置（人工核对）",
+          "page": 13,
+          "supporting_quote": "对照用户目录PDF物理第13页、印刷第24页人工核对",
+          "origin_file": "data/laifu/verified_sections.json"
+        }
+      ],
+      "forbidden_answer_patterns": [],
+      "annotation_status": "developer_labelled_source_checked; not expert-reviewed field gold"
+    },
+    {
+      "id": "rag-039",
+      "group_id": "website:laifu-book-lfu:1",
+      "split": "dev",
+      "category": "document_version",
+      "scope": "LAIFU-CATALOG",
+      "question": "LFU官网与扫描目录里110和125能当同一型号吗？",
+      "history": [],
+      "expected_decision": "answer",
+      "reference_answer": "此网页列LFU-110，用户扫描目录第9页列LFU-125；两来源无明确出版日期，不能判定先后，也不能认定110与125为同型号",
+      "relevant_sources": [
+        {
+          "source": "website:laifu-book-lfu",
+          "page": 1,
+          "supporting_quote": "此网页列LFU-110，用户扫描目录第9页列LFU-125；两来源无明确出版日期，不能判定先后，也不能认定110与125为同型号",
+          "origin_file": "data/laifu/official_catalogues.json"
+        }
+      ],
+      "forbidden_answer_patterns": [],
+      "annotation_status": "developer_labelled_source_checked; not expert-reviewed field gold"
+    },
+    {
+      "id": "rag-040",
+      "group_id": "website:laifu-book-lfu:1",
+      "split": "dev",
+      "category": "document_version",
+      "scope": "LAIFU-CATALOG",
+      "question": "查询LFU官网资料，V与H列的规格能混着看吗？",
+      "history": [],
+      "expected_decision": "answer",
+      "reference_answer": "型号表按V/H区分，不能混用列值",
+      "relevant_sources": [
+        {
+          "source": "website:laifu-book-lfu",
+          "page": 1,
+          "supporting_quote": "型号表按V/H区分，不能混用列值",
+          "origin_file": "data/laifu/official_catalogues.json"
+        }
+      ],
+      "forbidden_answer_patterns": [],
+      "annotation_status": "developer_labelled_source_checked; not expert-reviewed field gold"
+    },
+    {
+      "id": "rag-041",
+      "group_id": "website:laifu-book-lfu:1",
+      "split": "dev",
+      "category": "document_version",
+      "scope": "LAIFU-CATALOG",
+      "question": "LFU官网强调哪种导向与机身特性？",
+      "history": [],
+      "expected_decision": "answer",
+      "reference_answer": "强调六面导路与机身刚性",
+      "relevant_sources": [
+        {
+          "source": "website:laifu-book-lfu",
+          "page": 1,
+          "supporting_quote": "强调六面导路与机身刚性",
+          "origin_file": "data/laifu/official_catalogues.json"
+        }
+      ],
+      "forbidden_answer_patterns": [],
+      "annotation_status": "developer_labelled_source_checked; not expert-reviewed field gold"
+    },
+    {
+      "id": "rag-042",
+      "group_id": "website:laifu-book-lfn:1",
+      "split": "dev",
+      "category": "document_version",
+      "scope": "LAIFU-CATALOG",
+      "question": "LFN官网型号列表从125到800有哪些？",
+      "history": [],
+      "expected_decision": "answer",
+      "reference_answer": "官网LFN列125、160、200、250、315、400、500、600、800机型",
+      "relevant_sources": [
+        {
+          "source": "website:laifu-book-lfn",
+          "page": 1,
+          "supporting_quote": "官网LFN列125、160、200、250、315、400、500、600、800机型",
+          "origin_file": "data/laifu/official_catalogues.json"
+        }
+      ],
+      "forbidden_answer_patterns": [],
+      "annotation_status": "developer_labelled_source_checked; not expert-reviewed field gold"
+    },
+    {
+      "id": "rag-043",
+      "group_id": "website:laifu-book-lfn:1",
+      "split": "dev",
+      "category": "document_version",
+      "scope": "LAIFU-CATALOG",
+      "question": "LFN闭式单曲轴官网说离合器是干式还是湿式？",
+      "history": [],
+      "expected_decision": "answer",
+      "reference_answer": "所述产品有八面导向、干式气动摩擦离合器、液压过载保护和带油路报警的自动润滑",
+      "relevant_sources": [
+        {
+          "source": "website:laifu-book-lfn",
+          "page": 1,
+          "supporting_quote": "所述产品有八面导向、干式气动摩擦离合器、液压过载保护和带油路报警的自动润滑",
+          "origin_file": "data/laifu/official_catalogues.json"
+        }
+      ],
+      "forbidden_answer_patterns": [],
+      "annotation_status": "developer_labelled_source_checked; not expert-reviewed field gold"
+    },
+    {
+      "id": "rag-044",
+      "group_id": "website:laifu-book-lfn:1",
+      "split": "dev",
+      "category": "document_version",
+      "scope": "LAIFU-CATALOG",
+      "question": "LFN官网列气垫和送料，就代表实机配齐了吗？",
+      "history": [],
+      "expected_decision": "answer",
+      "reference_answer": "气垫、送料等为选配，不代表实机已装",
+      "relevant_sources": [
+        {
+          "source": "website:laifu-book-lfn",
+          "page": 1,
+          "supporting_quote": "气垫、送料等为选配，不代表实机已装",
+          "origin_file": "data/laifu/official_catalogues.json"
+        }
+      ],
+      "forbidden_answer_patterns": [],
+      "annotation_status": "developer_labelled_source_checked; not expert-reviewed field gold"
+    },
+    {
+      "id": "rag-045",
+      "group_id": "website:laifu-book-lfs2:1",
+      "split": "dev",
+      "category": "document_version",
+      "scope": "LAIFU-CATALOG",
+      "question": "LFS2官网列哪些吨级型号？",
+      "history": [],
+      "expected_decision": "answer",
+      "reference_answer": "官网LFS2列400、500、630、800、1000、1250、1600机型",
+      "relevant_sources": [
+        {
+          "source": "website:laifu-book-lfs2",
+          "page": 1,
+          "supporting_quote": "官网LFS2列400、500、630、800、1000、1250、1600机型",
+          "origin_file": "data/laifu/official_catalogues.json"
+        }
+      ],
+      "forbidden_answer_patterns": [],
+      "annotation_status": "developer_labelled_source_checked; not expert-reviewed field gold"
+    },
+    {
+      "id": "rag-046",
+      "group_id": "website:laifu-book-lfs2:1",
+      "split": "dev",
+      "category": "document_version",
+      "scope": "LAIFU-CATALOG",
+      "question": "LFS2产品页说明了哪种润滑和油路提示？",
+      "history": [],
+      "expected_decision": "answer",
+      "reference_answer": "列有组合式气动干式离合制动器、液压过载保护、稀油强制润滑及油路报警",
+      "relevant_sources": [
+        {
+          "source": "website:laifu-book-lfs2",
+          "page": 1,
+          "supporting_quote": "列有组合式气动干式离合制动器、液压过载保护、稀油强制润滑及油路报警",
+          "origin_file": "data/laifu/official_catalogues.json"
+        }
+      ],
+      "forbidden_answer_patterns": [],
+      "annotation_status": "developer_labelled_source_checked; not expert-reviewed field gold"
+    },
+    {
+      "id": "rag-047",
+      "group_id": "website:laifu-book-lfs2:1",
+      "split": "dev",
+      "category": "document_version",
+      "scope": "LAIFU-CATALOG",
+      "question": "LFS2的移动工作台是不是所有设备都有？",
+      "history": [],
+      "expected_decision": "answer",
+      "reference_answer": "气垫、移动工作台为选配；不可把产品结构说明当故障定论",
+      "relevant_sources": [
+        {
+          "source": "website:laifu-book-lfs2",
+          "page": 1,
+          "supporting_quote": "气垫、移动工作台为选配；不可把产品结构说明当故障定论",
+          "origin_file": "data/laifu/official_catalogues.json"
+        }
+      ],
+      "forbidden_answer_patterns": [],
+      "annotation_status": "developer_labelled_source_checked; not expert-reviewed field gold"
+    },
+    {
+      "id": "rag-048",
+      "group_id": "website:laifu-book-gph:1",
+      "split": "dev",
+      "category": "document_version",
+      "scope": "LAIFU-CATALOG",
+      "question": "GPH官网有哪些带T后缀的机型？",
+      "history": [],
+      "expected_decision": "answer",
+      "reference_answer": "官网龙门式六圆柱高速精密自动冲床列GPH-45T、65T、85T、125T、220T、300T",
+      "relevant_sources": [
+        {
+          "source": "website:laifu-book-gph",
+          "page": 1,
+          "supporting_quote": "官网龙门式六圆柱高速精密自动冲床列GPH-45T、65T、85T、125T、220T、300T",
+          "origin_file": "data/laifu/official_catalogues.json"
+        }
+      ],
+      "forbidden_answer_patterns": [],
+      "annotation_status": "developer_labelled_source_checked; not expert-reviewed field gold"
+    },
+    {
+      "id": "rag-049",
+      "group_id": "website:laifu-book-gph:1",
+      "split": "dev",
+      "category": "document_version",
+      "scope": "LAIFU-CATALOG",
+      "question": "GPH官网表的高度尺寸，可以直接作为调机数值吗？",
+      "history": [],
+      "expected_decision": "answer",
+      "reference_answer": "部分中英文字段标题对应可疑，未校准的高度及尺寸不转成可执行数值",
+      "relevant_sources": [
+        {
+          "source": "website:laifu-book-gph",
+          "page": 1,
+          "supporting_quote": "部分中英文字段标题对应可疑，未校准的高度及尺寸不转成可执行数值",
+          "origin_file": "data/laifu/official_catalogues.json"
+        }
+      ],
+      "forbidden_answer_patterns": [],
+      "annotation_status": "developer_labelled_source_checked; not expert-reviewed field gold"
+    },
+    {
+      "id": "rag-050",
+      "group_id": "website:laifu-book-gph:1",
+      "split": "dev",
+      "category": "document_version",
+      "scope": "LAIFU-CATALOG",
+      "question": "GPH产品页的速度范围可以当维修设定建议吗？",
+      "history": [],
+      "expected_decision": "answer",
+      "reference_answer": "生产速度范围不是开机或维修的设定建议",
+      "relevant_sources": [
+        {
+          "source": "website:laifu-book-gph",
+          "page": 1,
+          "supporting_quote": "生产速度范围不是开机或维修的设定建议",
+          "origin_file": "data/laifu/official_catalogues.json"
+        }
+      ],
+      "forbidden_answer_patterns": [],
+      "annotation_status": "developer_labelled_source_checked; not expert-reviewed field gold"
+    },
+    {
+      "id": "rag-051",
+      "group_id": "term:0:9",
+      "split": "dev",
+      "category": "terminology_alias",
+      "scope": "PRESS",
+      "question": "公称压力和气压表的压力是同一种指标吗？",
+      "history": [],
+      "expected_decision": "answer",
+      "reference_answer": "压力机的额定力指标，应区分力和液体/气体压力；不能只看“多少吨”判断任意位置都能输出该力。该定义是项目整理术语，不是厂家维修步骤。",
+      "relevant_sources": [
+        {
+          "source": "term:0",
+          "page": 9,
+          "supporting_quote": "压力机的额定力指标，应区分力和液体/气体压力；不能只看“多少吨”判断任意位置都能输出该力。",
+          "origin_file": "data/terminology.json"
+        }
+      ],
+      "forbidden_answer_patterns": [],
+      "annotation_status": "developer_labelled_source_checked; not expert-reviewed field gold"
+    },
+    {
+      "id": "rag-052",
+      "group_id": "term:1:9",
+      "split": "dev",
+      "category": "terminology_alias",
+      "scope": "PRESS",
+      "question": "能力发生点与滑块总行程相同吗？",
+      "history": [],
+      "expected_decision": "answer",
+      "reference_answer": "与公称力对应的规定行程位置指标，和滑块总行程不是一回事。厂家表头用词及工况需按原表核对。该定义是项目整理术语，不是厂家维修步骤。",
+      "relevant_sources": [
+        {
+          "source": "term:1",
+          "page": 9,
+          "supporting_quote": "与公称力对应的规定行程位置指标，和滑块总行程不是一回事。厂家表头用词及工况需按原表核对。",
+          "origin_file": "data/terminology.json"
+        }
+      ],
+      "forbidden_answer_patterns": [],
+      "annotation_status": "developer_labelled_source_checked; not expert-reviewed field gold"
+    },
+    {
+      "id": "rag-053",
+      "group_id": "term:2:9",
+      "split": "test",
+      "category": "terminology_alias",
+      "scope": "PRESS",
+      "question": "滑块冲程是不是每分钟动作次数？",
+      "history": [],
+      "expected_decision": "answer",
+      "reference_answer": "滑块运动范围的长度指标，不是每分钟动作次数，也不是装模高度。该定义是项目整理术语，不是厂家维修步骤。",
+      "relevant_sources": [
+        {
+          "source": "term:2",
+          "page": 9,
+          "supporting_quote": "滑块运动范围的长度指标，不是每分钟动作次数，也不是装模高度。",
+          "origin_file": "data/terminology.json"
+        }
+      ],
+      "forbidden_answer_patterns": [],
+      "annotation_status": "developer_labelled_source_checked; not expert-reviewed field gold"
+    },
+    {
+      "id": "rag-054",
+      "group_id": "term:3:9",
+      "split": "dev",
+      "category": "terminology_alias",
+      "scope": "PRESS",
+      "question": "SPM这个缩写表示什么，与毫米行程相同吗？",
+      "history": [],
+      "expected_decision": "answer",
+      "reference_answer": "单位时间的往复次数指标。不要与以毫米表示的滑块行程混淆。该定义是项目整理术语，不是厂家维修步骤。",
+      "relevant_sources": [
+        {
+          "source": "term:3",
+          "page": 9,
+          "supporting_quote": "单位时间的往复次数指标。不要与以毫米表示的滑块行程混淆。",
+          "origin_file": "data/terminology.json"
+        }
+      ],
+      "forbidden_answer_patterns": [],
+      "annotation_status": "developer_labelled_source_checked; not expert-reviewed field gold"
+    },
+    {
+      "id": "rag-055",
+      "group_id": "term:4:9",
+      "split": "test",
+      "category": "terminology_alias",
+      "scope": "PRESS",
+      "question": "最大模高能直接当任意现场闭合高度吗？",
+      "history": [],
+      "expected_decision": "answer",
+      "reference_answer": "设备目录的模具安装空间指标，必须结合厂家规定的测量位置及工作台/垫板条件，不直接等同于任意现场闭合高度。该定义是项目整理术语，不是厂家维修步骤。",
+      "relevant_sources": [
+        {
+          "source": "term:4",
+          "page": 9,
+          "supporting_quote": "设备目录的模具安装空间指标，必须结合厂家规定的测量位置及工作台/垫板条件，不直接等同于任意现场闭合高度。",
+          "origin_file": "data/terminology.json"
+        }
+      ],
+      "forbidden_answer_patterns": [],
+      "annotation_status": "developer_labelled_source_checked; not expert-reviewed field gold"
+    },
+    {
+      "id": "rag-056",
+      "group_id": "term:5:9",
+      "split": "dev",
+      "category": "terminology_alias",
+      "scope": "PRESS",
+      "question": "模高调节量就是滑块总行程吗？",
+      "history": [],
+      "expected_decision": "answer",
+      "reference_answer": "装模高度调整范围，不是模具可承受的最大高度，也不是滑块总行程。该定义是项目整理术语，不是厂家维修步骤。",
+      "relevant_sources": [
+        {
+          "source": "term:5",
+          "page": 9,
+          "supporting_quote": "装模高度调整范围，不是模具可承受的最大高度，也不是滑块总行程。",
+          "origin_file": "data/terminology.json"
+        }
+      ],
+      "forbidden_answer_patterns": [],
+      "annotation_status": "developer_labelled_source_checked; not expert-reviewed field gold"
+    },
+    {
+      "id": "rag-057",
+      "group_id": "term:6:9",
+      "split": "dev",
+      "category": "terminology_alias",
+      "scope": "PRESS",
+      "question": "上滑块和冲头能在维修记录里随便互称吗？",
+      "history": [],
+      "expected_decision": "answer",
+      "reference_answer": "压力机往复执行运动的构件；冲头/凸模是模具相关部件，二者不能在维修记录中随意互换。该定义是项目整理术语，不是厂家维修步骤。",
+      "relevant_sources": [
+        {
+          "source": "term:6",
+          "page": 9,
+          "supporting_quote": "压力机往复执行运动的构件；冲头/凸模是模具相关部件，二者不能在维修记录中随意互换。",
+          "origin_file": "data/terminology.json"
+        }
+      ],
+      "forbidden_answer_patterns": [],
+      "annotation_status": "developer_labelled_source_checked; not expert-reviewed field gold"
+    },
+    {
+      "id": "rag-058",
+      "group_id": "term:7:9",
+      "split": "dev",
+      "category": "terminology_alias",
+      "scope": "PRESS",
+      "question": "Bolster是工作台垫板，还是滑块底面？",
+      "history": [],
+      "expected_decision": "answer",
+      "reference_answer": "用于支承安装模具的台面/垫板相关结构，尺寸与滑块底面尺寸分别核对。该定义是项目整理术语，不是厂家维修步骤。",
+      "relevant_sources": [
+        {
+          "source": "term:7",
+          "page": 9,
+          "supporting_quote": "用于支承安装模具的台面/垫板相关结构，尺寸与滑块底面尺寸分别核对。",
+          "origin_file": "data/terminology.json"
+        }
+      ],
+      "forbidden_answer_patterns": [],
+      "annotation_status": "developer_labelled_source_checked; not expert-reviewed field gold"
+    },
+    {
+      "id": "rag-059",
+      "group_id": "term:8:7",
+      "split": "dev",
+      "category": "terminology_alias",
+      "scope": "PRESS",
+      "question": "气垫是减振地脚吗？",
+      "history": [],
+      "expected_decision": "answer",
+      "reference_answer": "与压料、顶件等工艺配套的装置，具体用途随配置；不是减振地脚，也不是液压过载保护器。该定义是项目整理术语，不是厂家维修步骤。",
+      "relevant_sources": [
+        {
+          "source": "term:8",
+          "page": 7,
+          "supporting_quote": "与压料、顶件等工艺配套的装置，具体用途随配置；不是减振地脚，也不是液压过载保护器。",
+          "origin_file": "data/terminology.json"
+        }
+      ],
+      "forbidden_answer_patterns": [],
+      "annotation_status": "developer_labelled_source_checked; not expert-reviewed field gold"
+    },
+    {
+      "id": "rag-060",
+      "group_id": "term:9:10",
+      "split": "dev",
+      "category": "terminology_alias",
+      "scope": "PRESS",
+      "question": "误送料检测和过载保护是一回事吗？",
+      "history": [],
+      "expected_decision": "answer",
+      "reference_answer": "用于识别送料异常的检测功能；与二度落保护、过载保护解决的问题不同。该定义是项目整理术语，不是厂家维修步骤。",
+      "relevant_sources": [
+        {
+          "source": "term:9",
+          "page": 10,
+          "supporting_quote": "用于识别送料异常的检测功能；与二度落保护、过载保护解决的问题不同。",
+          "origin_file": "data/terminology.json"
+        }
+      ],
+      "forbidden_answer_patterns": [],
+      "annotation_status": "developer_labelled_source_checked; not expert-reviewed field gold"
+    },
+    {
+      "id": "rag-061",
+      "group_id": "term:10:8",
+      "split": "test",
+      "category": "terminology_alias",
+      "scope": "PRESS",
+      "question": "刹车离合器中的干式湿式能不分型号吗？",
+      "history": [],
+      "expected_decision": "answer",
+      "reference_answer": "组合装置中离合与制动承担不同功能；干式/湿式、气动/液压必须按实际机型区分。该定义是项目整理术语，不是厂家维修步骤。",
+      "relevant_sources": [
+        {
+          "source": "term:10",
+          "page": 8,
+          "supporting_quote": "组合装置中离合与制动承担不同功能；干式/湿式、气动/液压必须按实际机型区分。",
+          "origin_file": "data/terminology.json"
+        }
+      ],
+      "forbidden_answer_patterns": [],
+      "annotation_status": "developer_labelled_source_checked; not expert-reviewed field gold"
+    },
+    {
+      "id": "rag-062",
+      "group_id": "term:11:7",
+      "split": "dev",
+      "category": "terminology_alias",
+      "scope": "PRESS",
+      "question": "黄油泵和稀油泵能因为都叫油泵就混用吗？",
+      "history": [],
+      "expected_decision": "answer",
+      "reference_answer": "稀油与润滑脂不是同一种介质，油泵与脂泵不能仅凭口语名称混用；具体油脂牌号依型号手册。该定义是项目整理术语，不是厂家维修步骤。",
+      "relevant_sources": [
+        {
+          "source": "term:11",
+          "page": 7,
+          "supporting_quote": "稀油与润滑脂不是同一种介质，油泵与脂泵不能仅凭口语名称混用；具体油脂牌号依型号手册。",
+          "origin_file": "data/terminology.json"
+        }
+      ],
+      "forbidden_answer_patterns": [],
+      "annotation_status": "developer_labelled_source_checked; not expert-reviewed field gold"
+    },
+    {
+      "id": "rag-063",
+      "group_id": "term:12:1",
+      "split": "dev",
+      "category": "terminology_alias",
+      "scope": "NUT-TAPPING",
+      "question": "打头和搓牙是不是把螺丝拧入工件？",
+      "history": [],
+      "expected_decision": "answer",
+      "reference_answer": "冷镦是成形工序；搓丝/滚压通过塑性变形形成外螺纹。二者不等于把成品螺丝拧入工件的锁付。该定义是项目整理术语，不是厂家维修步骤。",
+      "relevant_sources": [
+        {
+          "source": "term:12",
+          "page": 1,
+          "supporting_quote": "冷镦是成形工序；搓丝/滚压通过塑性变形形成外螺纹。二者不等于把成品螺丝拧入工件的锁付。",
+          "origin_file": "data/terminology.json"
+        }
+      ],
+      "forbidden_answer_patterns": [],
+      "annotation_status": "developer_labelled_source_checked; not expert-reviewed field gold"
+    },
+    {
+      "id": "rag-064",
+      "group_id": "term:13:1",
+      "split": "dev",
+      "category": "terminology_alias",
+      "scope": "NUT-TAPPING",
+      "question": "切削丝锥与挤压丝锥能猜同一个底孔值吗？",
+      "history": [],
+      "expected_decision": "answer",
+      "reference_answer": "切削攻丝形成切屑，挤压攻丝依靠塑性变形；适用材料与底孔条件不同，不能共用猜测的底孔值。该定义是项目整理术语，不是厂家维修步骤。",
+      "relevant_sources": [
+        {
+          "source": "term:13",
+          "page": 1,
+          "supporting_quote": "切削攻丝形成切屑，挤压攻丝依靠塑性变形；适用材料与底孔条件不同，不能共用猜测的底孔值。",
+          "origin_file": "data/terminology.json"
+        }
+      ],
+      "forbidden_answer_patterns": [],
+      "annotation_status": "developer_labelled_source_checked; not expert-reviewed field gold"
+    },
+    {
+      "id": "rag-065",
+      "group_id": "term:14:1",
+      "split": "dev",
+      "category": "terminology_alias",
+      "scope": "NUT-TAPPING",
+      "question": "止规能进就一定证明设备坏了吗？",
+      "history": [],
+      "expected_decision": "answer",
+      "reference_answer": "用于判断螺纹是否符合相应检验要求，需匹配规格、公差及校验状态；单次结果不自动证明某个零件故障。该定义是项目整理术语，不是厂家维修步骤。",
+      "relevant_sources": [
+        {
+          "source": "term:14",
+          "page": 1,
+          "supporting_quote": "用于判断螺纹是否符合相应检验要求，需匹配规格、公差及校验状态；单次结果不自动证明某个零件故障。",
+          "origin_file": "data/terminology.json"
+        }
+      ],
+      "forbidden_answer_patterns": [],
+      "annotation_status": "developer_labelled_source_checked; not expert-reviewed field gold"
+    },
+    {
+      "id": "rag-066",
+      "group_id": "website:press-air-seals:3",
+      "split": "dev",
+      "category": "fault_description",
+      "scope": "PRESS",
+      "question": "长时间停机后气缸才漏气，现有AIDA参考提到哪种状态变化？",
+      "history": [],
+      "expected_decision": "answer",
+      "reference_answer": "长时间停用后密封件状态可能影响气缸漏气；异常持续需厂家检修。这是AIDA参考摘要，不能替代徕富实机手册或确定故障原因。",
+      "relevant_sources": [
+        {
+          "source": "website:press-air-seals",
+          "page": 3,
+          "supporting_quote": "长时间停用后密封件状态可能影响气缸漏气；异常持续需厂家检修。",
+          "origin_file": "data/press_references.json"
+        }
+      ],
+      "forbidden_answer_patterns": [],
+      "annotation_status": "developer_labelled_source_checked; not expert-reviewed field gold"
+    },
+    {
+      "id": "rag-067",
+      "group_id": "website:press-air-quality:3",
+      "split": "test",
+      "category": "fault_description",
+      "scope": "PRESS",
+      "question": "复机前压缩空气里有水和锈污，参考资料为什么要求关注？",
+      "history": [],
+      "expected_decision": "answer",
+      "reference_answer": "复机前须关注压缩空气水分及锈污，污染气源会影响内部元件。这是AIDA参考摘要，不能替代徕富实机手册或确定故障原因。",
+      "relevant_sources": [
+        {
+          "source": "website:press-air-quality",
+          "page": 3,
+          "supporting_quote": "复机前须关注压缩空气水分及锈污，污染气源会影响内部元件。",
+          "origin_file": "data/press_references.json"
+        }
+      ],
+      "forbidden_answer_patterns": [],
+      "annotation_status": "developer_labelled_source_checked; not expert-reviewed field gold"
+    },
+    {
+      "id": "rag-068",
+      "group_id": "website:press-gib-dry:3",
+      "split": "test",
+      "category": "fault_description",
+      "scope": "PRESS",
+      "question": "复机润滑后导轨仍异常发热，AIDA摘要建议如何处理？",
+      "history": [],
+      "expected_decision": "answer",
+      "reference_answer": "复机润滑后仍有导轨温升异常，须停机联系售后。这是AIDA参考摘要，不能替代徕富实机手册或确定故障原因。",
+      "relevant_sources": [
+        {
+          "source": "website:press-gib-dry",
+          "page": 3,
+          "supporting_quote": "复机润滑后仍有导轨温升异常，须停机联系售后。",
+          "origin_file": "data/press_references.json"
+        }
+      ],
+      "forbidden_answer_patterns": [],
+      "annotation_status": "developer_labelled_source_checked; not expert-reviewed field gold"
+    },
+    {
+      "id": "rag-069",
+      "group_id": "website:press-bearing-hot:4",
+      "split": "dev",
+      "category": "fault_description",
+      "scope": "PRESS",
+      "question": "停放后的轴承部位升温并有怪声，参考资料能否直接判定轴承坏了？",
+      "history": [],
+      "expected_decision": "answer",
+      "reference_answer": "停机后的轴承轴套润滑恢复需按原机手册；异常温升或异响应停机。这是AIDA参考摘要，不能替代徕富实机手册或确定故障原因。",
+      "relevant_sources": [
+        {
+          "source": "website:press-bearing-hot",
+          "page": 4,
+          "supporting_quote": "停机后的轴承轴套润滑恢复需按原机手册；异常温升或异响应停机。",
+          "origin_file": "data/press_references.json"
+        }
+      ],
+      "forbidden_answer_patterns": [],
+      "annotation_status": "developer_labelled_source_checked; not expert-reviewed field gold"
+    },
+    {
+      "id": "rag-070",
+      "group_id": "website:press-holp-pump:5",
+      "split": "dev",
+      "category": "fault_description",
+      "scope": "PRESS",
+      "question": "过载保护油泵一直转不停，AIDA参考能支持什么有限核对方向？",
+      "history": [],
+      "expected_decision": "answer",
+      "reference_answer": "HOLP不能建压、泵不停需查原机补油排气程序并联系售后。这是AIDA参考摘要，不能替代徕富实机手册或确定故障原因。",
+      "relevant_sources": [
+        {
+          "source": "website:press-holp-pump",
+          "page": 5,
+          "supporting_quote": "HOLP不能建压、泵不停需查原机补油排气程序并联系售后。",
+          "origin_file": "data/press_references.json"
+        }
+      ],
+      "forbidden_answer_patterns": [],
+      "annotation_status": "developer_labelled_source_checked; not expert-reviewed field gold"
+    },
+    {
+      "id": "rag-071",
+      "group_id": "website:press-oil-drop:5",
+      "split": "dev",
+      "category": "fault_description",
+      "scope": "PRESS",
+      "question": "刚添油液位又往下掉，现有参考怎样描述这类情况？",
+      "history": [],
+      "expected_decision": "answer",
+      "reference_answer": "加油后油位继续下降或出现泄漏，应联系售后查原因。这是AIDA参考摘要，不能替代徕富实机手册或确定故障原因。",
+      "relevant_sources": [
+        {
+          "source": "website:press-oil-drop",
+          "page": 5,
+          "supporting_quote": "加油后油位继续下降或出现泄漏，应联系售后查原因。",
+          "origin_file": "data/press_references.json"
+        }
+      ],
+      "forbidden_answer_patterns": [],
+      "annotation_status": "developer_labelled_source_checked; not expert-reviewed field gold"
+    },
+    {
+      "id": "rag-072",
+      "group_id": "website:press-brake-stuck:5",
+      "split": "dev",
+      "category": "fault_description",
+      "scope": "PRESS",
+      "question": "长期停机后主电机不启动，参考资料是否提过飞轮制动粘滞？",
+      "history": [],
+      "expected_decision": "answer",
+      "reference_answer": "长停机可能发生飞轮制动粘滞，启动前须确认其功能状态。这是AIDA参考摘要，不能替代徕富实机手册或确定故障原因。",
+      "relevant_sources": [
+        {
+          "source": "website:press-brake-stuck",
+          "page": 5,
+          "supporting_quote": "长停机可能发生飞轮制动粘滞，启动前须确认其功能状态。",
+          "origin_file": "data/press_references.json"
+        }
+      ],
+      "forbidden_answer_patterns": [],
+      "annotation_status": "developer_labelled_source_checked; not expert-reviewed field gold"
+    },
+    {
+      "id": "rag-073",
+      "group_id": "website:press-battery-plc:6",
+      "split": "test",
+      "category": "fault_description",
+      "scope": "PRESS",
+      "question": "PLC BATTERY告警与什么数据保持问题相关？",
+      "history": [],
+      "expected_decision": "answer",
+      "reference_answer": "PLC备份电池告警涉及数据保持，须依对应控制器手册处理。这是AIDA参考摘要，不能替代徕富实机手册或确定故障原因。",
+      "relevant_sources": [
+        {
+          "source": "website:press-battery-plc",
+          "page": 6,
+          "supporting_quote": "PLC备份电池告警涉及数据保持，须依对应控制器手册处理。",
+          "origin_file": "data/press_references.json"
+        }
+      ],
+      "forbidden_answer_patterns": [],
+      "annotation_status": "developer_labelled_source_checked; not expert-reviewed field gold"
+    },
+    {
+      "id": "rag-074",
+      "group_id": "website:press-battery-hmi:6",
+      "split": "dev",
+      "category": "fault_description",
+      "scope": "PRESS",
+      "question": "显示器提示备用电池异常，可直接认定整机没有电吗？",
+      "history": [],
+      "expected_decision": "answer",
+      "reference_answer": "HMI备用电池失效可能伴随显示或存储问题，不能等同整机断电。这是AIDA参考摘要，不能替代徕富实机手册或确定故障原因。",
+      "relevant_sources": [
+        {
+          "source": "website:press-battery-hmi",
+          "page": 6,
+          "supporting_quote": "HMI备用电池失效可能伴随显示或存储问题，不能等同整机断电。",
+          "origin_file": "data/press_references.json"
+        }
+      ],
+      "forbidden_answer_patterns": [],
+      "annotation_status": "developer_labelled_source_checked; not expert-reviewed field gold"
+    },
+    {
+      "id": "rag-075",
+      "group_id": "website:press-brake-valve:7",
+      "split": "dev",
+      "category": "fault_description",
+      "scope": "PRESS",
+      "question": "离合制动电磁阀一直报问题，资料给的是统一维修步骤吗？",
+      "history": [],
+      "expected_decision": "answer",
+      "reference_answer": "离合制动阀功能测试须按原机手册，故障持续交厂家检修。这是AIDA参考摘要，不能替代徕富实机手册或确定故障原因。",
+      "relevant_sources": [
+        {
+          "source": "website:press-brake-valve",
+          "page": 7,
+          "supporting_quote": "离合制动阀功能测试须按原机手册，故障持续交厂家检修。",
+          "origin_file": "data/press_references.json"
+        }
+      ],
+      "forbidden_answer_patterns": [],
+      "annotation_status": "developer_labelled_source_checked; not expert-reviewed field gold"
+    },
+    {
+      "id": "rag-076",
+      "group_id": "website:press-ups:8",
+      "split": "dev",
+      "category": "fault_description",
+      "scope": "PRESS",
+      "question": "UPS或变频器欠压信息混在一起，需要先核对哪类信息？",
+      "history": [],
+      "expected_decision": "answer",
+      "reference_answer": "UPS输出和电池状态可能关联欠压报警，需核对UPS指示和手册。这是AIDA参考摘要，不能替代徕富实机手册或确定故障原因。",
+      "relevant_sources": [
+        {
+          "source": "website:press-ups",
+          "page": 8,
+          "supporting_quote": "UPS输出和电池状态可能关联欠压报警，需核对UPS指示和手册。",
+          "origin_file": "data/press_references.json"
+        }
+      ],
+      "forbidden_answer_patterns": [],
+      "annotation_status": "developer_labelled_source_checked; not expert-reviewed field gold"
+    },
+    {
+      "id": "rag-077",
+      "group_id": "website:press-feed-sync:8",
+      "split": "dev",
+      "category": "fault_description",
+      "scope": "PRESS",
+      "question": "设备放久后送料位置对不上，AIDA摘要提过什么数据问题？",
+      "history": [],
+      "expected_decision": "answer",
+      "reference_answer": "长停机后送料系统电池和位置数据可能异常，位置偏差须校核。这是AIDA参考摘要，不能替代徕富实机手册或确定故障原因。",
+      "relevant_sources": [
+        {
+          "source": "website:press-feed-sync",
+          "page": 8,
+          "supporting_quote": "长停机后送料系统电池和位置数据可能异常，位置偏差须校核。",
+          "origin_file": "data/press_references.json"
+        }
+      ],
+      "forbidden_answer_patterns": [],
+      "annotation_status": "developer_labelled_source_checked; not expert-reviewed field gold"
+    },
+    {
+      "id": "rag-078",
+      "group_id": "website:press-daily-air:1",
+      "split": "dev",
+      "category": "fault_description",
+      "scope": "PRESS",
+      "question": "协易的给气日检包含哪些记录项？",
+      "history": [],
+      "expected_decision": "answer",
+      "reference_answer": "日检包含配管漏气、过滤器排水、压力表及调压阀状态。这是协易SEYI参考摘要，不能替代徕富实机手册或确定故障原因。",
+      "relevant_sources": [
+        {
+          "source": "website:press-daily-air",
+          "page": 1,
+          "supporting_quote": "日检包含配管漏气、过滤器排水、压力表及调压阀状态。",
+          "origin_file": "data/press_references.json"
+        }
+      ],
+      "forbidden_answer_patterns": [],
+      "annotation_status": "developer_labelled_source_checked; not expert-reviewed field gold"
+    },
+    {
+      "id": "rag-079",
+      "group_id": "website:press-daily-oil:1",
+      "split": "dev",
+      "category": "fault_description",
+      "scope": "PRESS",
+      "question": "协易参考里的给油日检应该分别记录哪些状态？",
+      "history": [],
+      "expected_decision": "answer",
+      "reference_answer": "日检分别记录油量油质、油管泄漏、润滑泵和分配器状态。这是协易SEYI参考摘要，不能替代徕富实机手册或确定故障原因。",
+      "relevant_sources": [
+        {
+          "source": "website:press-daily-oil",
+          "page": 1,
+          "supporting_quote": "日检分别记录油量油质、油管泄漏、润滑泵和分配器状态。",
+          "origin_file": "data/press_references.json"
+        }
+      ],
+      "forbidden_answer_patterns": [],
+      "annotation_status": "developer_labelled_source_checked; not expert-reviewed field gold"
+    },
+    {
+      "id": "rag-080",
+      "group_id": "website:press-daily-electric:1",
+      "split": "dev",
+      "category": "fault_description",
+      "scope": "PRESS",
+      "question": "协易电气日检会看指示灯和切换开关这些状态吗？",
+      "history": [],
+      "expected_decision": "answer",
+      "reference_answer": "电气日检包括指示灯、按钮、切换开关及继电器等状态。这是协易SEYI参考摘要，不能替代徕富实机手册或确定故障原因。",
+      "relevant_sources": [
+        {
+          "source": "website:press-daily-electric",
+          "page": 1,
+          "supporting_quote": "电气日检包括指示灯、按钮、切换开关及继电器等状态。",
+          "origin_file": "data/press_references.json"
+        }
+      ],
+      "forbidden_answer_patterns": [],
+      "annotation_status": "developer_labelled_source_checked; not expert-reviewed field gold"
+    },
+    {
+      "id": "rag-081",
+      "group_id": "website:press-daily-modes:1",
+      "split": "dev",
+      "category": "fault_description",
+      "scope": "PRESS",
+      "question": "寸动能用就说明连续运行模式也正常吗，日检记录怎么分？",
+      "history": [],
+      "expected_decision": "answer",
+      "reference_answer": "日检分别核对寸动、一行程、连续及凸轮动作，不能互相替代。这是协易SEYI参考摘要，不能替代徕富实机手册或确定故障原因。",
+      "relevant_sources": [
+        {
+          "source": "website:press-daily-modes",
+          "page": 1,
+          "supporting_quote": "日检分别核对寸动、一行程、连续及凸轮动作，不能互相替代。",
+          "origin_file": "data/press_references.json"
+        }
+      ],
+      "forbidden_answer_patterns": [],
+      "annotation_status": "developer_labelled_source_checked; not expert-reviewed field gold"
+    },
+    {
+      "id": "rag-082",
+      "group_id": "website:press-qualified-electric:32",
+      "split": "dev",
+      "category": "fault_description",
+      "scope": "PRESS",
+      "question": "协易安全章节对电气维护人员有什么资格要求？",
+      "history": [],
+      "expected_decision": "answer",
+      "reference_answer": "电气检查调节和维护须由具资格技术人员进行。这是协易SEYI参考摘要，不能替代徕富实机手册或确定故障原因。",
+      "relevant_sources": [
+        {
+          "source": "website:press-qualified-electric",
+          "page": 32,
+          "supporting_quote": "电气检查调节和维护须由具资格技术人员进行。",
+          "origin_file": "data/press_references.json"
+        }
+      ],
+      "forbidden_answer_patterns": [],
+      "annotation_status": "developer_labelled_source_checked; not expert-reviewed field gold"
+    },
+    {
+      "id": "rag-083",
+      "group_id": "website:press-no-bypass:32",
+      "split": "dev",
+      "category": "fault_description",
+      "scope": "PRESS",
+      "question": "安全部件更换能随便用别的厂牌型式吗？",
+      "history": [],
+      "expected_decision": "answer",
+      "reference_answer": "不得擅改安全回路；安全部件须核对同厂牌型式型号。这是协易SEYI参考摘要，不能替代徕富实机手册或确定故障原因。",
+      "relevant_sources": [
+        {
+          "source": "website:press-no-bypass",
+          "page": 32,
+          "supporting_quote": "不得擅改安全回路；安全部件须核对同厂牌型式型号。",
+          "origin_file": "data/press_references.json"
+        }
+      ],
+      "forbidden_answer_patterns": [],
+      "annotation_status": "developer_labelled_source_checked; not expert-reviewed field gold"
+    },
+    {
+      "id": "rag-084",
+      "group_id": "website:press-oil-grade:1",
+      "split": "dev",
+      "category": "fault_description",
+      "scope": "PRESS",
+      "question": "找不到油品粘度和加注量，应从哪份资料查？",
+      "history": [],
+      "expected_decision": "answer",
+      "reference_answer": "油品粘度及加注量应查对应机型手册的润滑章节，缺手册可问厂家。这是AIDA参考摘要，不能替代徕富实机手册或确定故障原因。",
+      "relevant_sources": [
+        {
+          "source": "website:press-oil-grade",
+          "page": 1,
+          "supporting_quote": "油品粘度及加注量应查对应机型手册的润滑章节，缺手册可问厂家。",
+          "origin_file": "data/press_references.json"
+        }
+      ],
+      "forbidden_answer_patterns": [],
+      "annotation_status": "developer_labelled_source_checked; not expert-reviewed field gold"
+    },
+    {
+      "id": "rag-085",
+      "group_id": "website:press-pm-plan:1",
+      "split": "dev",
+      "category": "fault_description",
+      "scope": "PRESS",
+      "question": "预防保养按日周月年安排，需要以什么为准？",
+      "history": [],
+      "expected_decision": "answer",
+      "reference_answer": "保养计划应按本机手册安排日、周、月及年度等检查。这是AIDA参考摘要，不能替代徕富实机手册或确定故障原因。",
+      "relevant_sources": [
+        {
+          "source": "website:press-pm-plan",
+          "page": 1,
+          "supporting_quote": "保养计划应按本机手册安排日、周、月及年度等检查。",
+          "origin_file": "data/press_references.json"
+        }
+      ],
+      "forbidden_answer_patterns": [],
+      "annotation_status": "developer_labelled_source_checked; not expert-reviewed field gold"
+    },
+    {
+      "id": "rag-086",
+      "group_id": "website:press-accuracy:1",
+      "split": "dev",
+      "category": "fault_description",
+      "scope": "PRESS",
+      "question": "导向间隙和滑块垂直性为什么会影响制件一致性？",
+      "history": [],
+      "expected_decision": "answer",
+      "reference_answer": "导向间隙和滑块运动垂直性会影响制件一致性，应按厂家精度标准检查。这是AIDA参考摘要，不能替代徕富实机手册或确定故障原因。",
+      "relevant_sources": [
+        {
+          "source": "website:press-accuracy",
+          "page": 1,
+          "supporting_quote": "导向间隙和滑块运动垂直性会影响制件一致性，应按厂家精度标准检查。",
+          "origin_file": "data/press_references.json"
+        }
+      ],
+      "forbidden_answer_patterns": [],
+      "annotation_status": "developer_labelled_source_checked; not expert-reviewed field gold"
+    },
+    {
+      "id": "rag-087",
+      "group_id": "website:press-thermal:1",
+      "split": "test",
+      "category": "fault_description",
+      "scope": "PRESS",
+      "question": "温控循环油与热膨胀、制件质量有什么关系？",
+      "history": [],
+      "expected_decision": "answer",
+      "reference_answer": "AIDA介绍温控循环油降低热膨胀影响，说明热状态与制件质量有关。这是AIDA参考摘要，不能替代徕富实机手册或确定故障原因。",
+      "relevant_sources": [
+        {
+          "source": "website:press-thermal",
+          "page": 1,
+          "supporting_quote": "AIDA介绍温控循环油降低热膨胀影响，说明热状态与制件质量有关。",
+          "origin_file": "data/press_references.json"
+        }
+      ],
+      "forbidden_answer_patterns": [],
+      "annotation_status": "developer_labelled_source_checked; not expert-reviewed field gold"
+    },
+    {
+      "id": "rag-088",
+      "group_id": "website:press-manual-request:1",
+      "split": "dev",
+      "category": "fault_description",
+      "scope": "PRESS",
+      "question": "设备说明书遗失了，AIDA资料给出什么获取方向？",
+      "history": [],
+      "expected_decision": "answer",
+      "reference_answer": "AIDA售后保存新旧机型说明书资料，可向厂家申请对应设备手册。这是AIDA参考摘要，不能替代徕富实机手册或确定故障原因。",
+      "relevant_sources": [
+        {
+          "source": "website:press-manual-request",
+          "page": 1,
+          "supporting_quote": "AIDA售后保存新旧机型说明书资料，可向厂家申请对应设备手册。",
+          "origin_file": "data/press_references.json"
+        }
+      ],
+      "forbidden_answer_patterns": [],
+      "annotation_status": "developer_labelled_source_checked; not expert-reviewed field gold"
+    },
+    {
+      "id": "rag-089",
+      "group_id": "website:press-servo-distinction:1",
+      "split": "test",
+      "category": "fault_description",
+      "scope": "PRESS",
+      "question": "直驱伺服冲床可以沿用飞轮离合器同一套故障路径吗？",
+      "history": [],
+      "expected_decision": "answer",
+      "reference_answer": "AIDA直驱伺服机以伺服驱动替代传统飞轮离合传动，故障路径有别。这是AIDA参考摘要，不能替代徕富实机手册或确定故障原因。",
+      "relevant_sources": [
+        {
+          "source": "website:press-servo-distinction",
+          "page": 1,
+          "supporting_quote": "AIDA直驱伺服机以伺服驱动替代传统飞轮离合传动，故障路径有别。",
+          "origin_file": "data/press_references.json"
+        }
+      ],
+      "forbidden_answer_patterns": [],
+      "annotation_status": "developer_labelled_source_checked; not expert-reviewed field gold"
+    },
+    {
+      "id": "rag-090",
+      "group_id": "website:press-holp-function:1",
+      "split": "dev",
+      "category": "fault_description",
+      "scope": "PRESS",
+      "question": "HOLP过载后释放保护油压并停机，是否允许继续超载？",
+      "history": [],
+      "expected_decision": "answer",
+      "reference_answer": "SAG介绍HOLP过载时释放保护油压并停机；不是允许继续超载。这是协易SEYI参考摘要，不能替代徕富实机手册或确定故障原因。",
+      "relevant_sources": [
+        {
+          "source": "website:press-holp-function",
+          "page": 1,
+          "supporting_quote": "SAG介绍HOLP过载时释放保护油压并停机；不是允许继续超载。",
+          "origin_file": "data/press_references.json"
+        }
+      ],
+      "forbidden_answer_patterns": [],
+      "annotation_status": "developer_labelled_source_checked; not expert-reviewed field gold"
+    },
+    {
+      "id": "rag-091",
+      "group_id": "website:press-mode-safety:1",
+      "split": "dev",
+      "category": "fault_description",
+      "scope": "PRESS",
+      "question": "金丰OCP-EW资料把操作模式与保护装置怎么列？",
+      "history": [],
+      "expected_decision": "answer",
+      "reference_answer": "OCP-EW分寸动、安全一行程及连续，并配置过载和二度落等保护。这是金丰CHIN FONG参考摘要，不能替代徕富实机手册或确定故障原因。",
+      "relevant_sources": [
+        {
+          "source": "website:press-mode-safety",
+          "page": 1,
+          "supporting_quote": "OCP-EW分寸动、安全一行程及连续，并配置过载和二度落等保护。",
+          "origin_file": "data/press_references.json"
+        }
+      ],
+      "forbidden_answer_patterns": [],
+      "annotation_status": "developer_labelled_source_checked; not expert-reviewed field gold"
+    },
+    {
+      "id": "rag-092",
+      "group_id": "website:press-grease-balance:1",
+      "split": "dev",
+      "category": "fault_description",
+      "scope": "PRESS",
+      "question": "润滑系统和滑块模具平衡是同一装置吗？",
+      "history": [],
+      "expected_decision": "answer",
+      "reference_answer": "OCP-EW列表分别列润滑、滑块模具平衡和误送检测，不能混成同一故障。这是金丰CHIN FONG参考摘要，不能替代徕富实机手册或确定故障原因。",
+      "relevant_sources": [
+        {
+          "source": "website:press-grease-balance",
+          "page": 1,
+          "supporting_quote": "OCP-EW列表分别列润滑、滑块模具平衡和误送检测，不能混成同一故障。",
+          "origin_file": "data/press_references.json"
+        }
+      ],
+      "forbidden_answer_patterns": [],
+      "annotation_status": "developer_labelled_source_checked; not expert-reviewed field gold"
+    },
+    {
+      "id": "rag-093",
+      "group_id": "website:press-laifu-holp:1",
+      "split": "dev",
+      "category": "fault_description",
+      "scope": "PRESS",
+      "question": "徕富闭式单曲轴列液压过载停机保护，可推断所有系列都相同吗？",
+      "history": [],
+      "expected_decision": "answer",
+      "reference_answer": "官网闭式单曲轴产品说明包含液压过载停机保护，不能据此推断所有型号相同。这是徕富参考摘要，不能替代徕富实机手册或确定故障原因。",
+      "relevant_sources": [
+        {
+          "source": "website:press-laifu-holp",
+          "page": 1,
+          "supporting_quote": "官网闭式单曲轴产品说明包含液压过载停机保护，不能据此推断所有型号相同。",
+          "origin_file": "data/press_references.json"
+        }
+      ],
+      "forbidden_answer_patterns": [],
+      "annotation_status": "developer_labelled_source_checked; not expert-reviewed field gold"
+    },
+    {
+      "id": "rag-094",
+      "group_id": "website:press-laifu-lube:1",
+      "split": "dev",
+      "category": "fault_description",
+      "scope": "PRESS",
+      "question": "徕富闭式产品有油路报警，资料能给出实际油品和报警阈值吗？",
+      "history": [],
+      "expected_decision": "answer",
+      "reference_answer": "官网闭式产品列有自动润滑及油路报警；实际油品和报警阈值需本机手册。这是徕富参考摘要，不能替代徕富实机手册或确定故障原因。",
+      "relevant_sources": [
+        {
+          "source": "website:press-laifu-lube",
+          "page": 1,
+          "supporting_quote": "官网闭式产品列有自动润滑及油路报警；实际油品和报警阈值需本机手册。",
+          "origin_file": "data/press_references.json"
+        }
+      ],
+      "forbidden_answer_patterns": [],
+      "annotation_status": "developer_labelled_source_checked; not expert-reviewed field gold"
+    },
+    {
+      "id": "rag-095",
+      "group_id": "website:press-laifu-clutch:1",
+      "split": "dev",
+      "category": "fault_description",
+      "scope": "PRESS",
+      "question": "徕富闭式产品的干式气动离合器，能套用湿式换油要求吗？",
+      "history": [],
+      "expected_decision": "answer",
+      "reference_answer": "该官网产品说明采用干式气动摩擦离合器，不能套湿式离合器换油要求。这是徕富参考摘要，不能替代徕富实机手册或确定故障原因。",
+      "relevant_sources": [
+        {
+          "source": "website:press-laifu-clutch",
+          "page": 1,
+          "supporting_quote": "该官网产品说明采用干式气动摩擦离合器，不能套湿式离合器换油要求。",
+          "origin_file": "data/press_references.json"
+        }
+      ],
+      "forbidden_answer_patterns": [],
+      "annotation_status": "developer_labelled_source_checked; not expert-reviewed field gold"
+    },
+    {
+      "id": "rag-096",
+      "group_id": "徕富LFU标准配置（人工核对）:7",
+      "split": "dev",
+      "category": "multi_turn",
+      "scope": "LAIFU-CATALOG",
+      "question": "这个型号的标准滑块调整是手动还是电动？",
+      "history": [
+        "我想了解LFU-45的标准配置"
+      ],
+      "expected_decision": "answer",
+      "reference_answer": "LFU-45及以下为手动式滑块调整装置、机械式模高指示器",
+      "relevant_sources": [
+        {
+          "source": "徕富LFU标准配置（人工核对）",
+          "page": 7,
+          "supporting_quote": "LFU-45及以下为手动式滑块调整装置、机械式模高指示器",
+          "origin_file": "data/laifu/verified_sections.json"
+        }
+      ],
+      "forbidden_answer_patterns": [],
+      "annotation_status": "developer_labelled_source_checked; not expert-reviewed field gold"
+    },
+    {
+      "id": "rag-097",
+      "group_id": "徕富LFU标准配置（人工核对）:7",
+      "split": "dev",
+      "category": "multi_turn",
+      "scope": "LAIFU-CATALOG",
+      "question": "那80的标准配置属于哪一档？",
+      "history": [
+        "LFU系列45及以下调整方式是什么？"
+      ],
+      "expected_decision": "answer",
+      "reference_answer": "LFU-45以上为电动式滑块调整装置、电动式模高指示器",
+      "relevant_sources": [
+        {
+          "source": "徕富LFU标准配置（人工核对）",
+          "page": 7,
+          "supporting_quote": "LFU-45以上为电动式滑块调整装置、电动式模高指示器",
+          "origin_file": "data/laifu/verified_sections.json"
+        }
+      ],
+      "forbidden_answer_patterns": [],
+      "annotation_status": "developer_labelled_source_checked; not expert-reviewed field gold"
+    },
+    {
+      "id": "rag-098",
+      "group_id": "徕富LFU-N配置（人工核对）:10",
+      "split": "dev",
+      "category": "multi_turn",
+      "scope": "LAIFU-CATALOG",
+      "question": "这个带N的型号是否已经超过手动调整分界？",
+      "history": [
+        "设备是LFU-80N，想查标准配置"
+      ],
+      "expected_decision": "answer",
+      "reference_answer": "LFU-60N以上为电动式",
+      "relevant_sources": [
+        {
+          "source": "徕富LFU-N配置（人工核对）",
+          "page": 10,
+          "supporting_quote": "LFU-60N以上为电动式",
+          "origin_file": "data/laifu/verified_sections.json"
+        }
+      ],
+      "forbidden_answer_patterns": [],
+      "annotation_status": "developer_labelled_source_checked; not expert-reviewed field gold"
+    },
+    {
+      "id": "rag-099",
+      "group_id": "徕富LFU-N配置（人工核对）:10",
+      "split": "dev",
+      "category": "multi_turn",
+      "scope": "LAIFU-CATALOG",
+      "question": "所以110N是否标配还要厂家核实，对吗？",
+      "history": [
+        "查询LFU-N的电动黄油装置配置"
+      ],
+      "expected_decision": "answer",
+      "reference_answer": "因此110N实际是否标配须向厂家确认",
+      "relevant_sources": [
+        {
+          "source": "徕富LFU-N配置（人工核对）",
+          "page": 10,
+          "supporting_quote": "因此110N实际是否标配须向厂家确认",
+          "origin_file": "data/laifu/verified_sections.json"
+        }
+      ],
+      "forbidden_answer_patterns": [],
+      "annotation_status": "developer_labelled_source_checked; not expert-reviewed field gold"
+    },
+    {
+      "id": "rag-100",
+      "group_id": "徕富LFN配置（人工核对）:13",
+      "split": "dev",
+      "category": "multi_turn",
+      "scope": "LAIFU-CATALOG",
+      "question": "这个闭式系列的送料与机械手在什么清单？",
+      "history": [
+        "我要了解LFN的配置"
+      ],
+      "expected_decision": "answer",
+      "reference_answer": "特殊配件列气压模垫、脚踏开关、快速换模、滑块上部打料、模具照明、光电保护、送料机、料架、矫平机及机械手",
+      "relevant_sources": [
+        {
+          "source": "徕富LFN配置（人工核对）",
+          "page": 13,
+          "supporting_quote": "特殊配件列气压模垫、脚踏开关、快速换模、滑块上部打料、模具照明、光电保护、送料机、料架、矫平机及机械手",
+          "origin_file": "data/laifu/verified_sections.json"
+        }
+      ],
+      "forbidden_answer_patterns": [],
+      "annotation_status": "developer_labelled_source_checked; not expert-reviewed field gold"
+    },
+    {
+      "id": "rag-101",
+      "group_id": "website:laifu-book-lfn:1",
+      "split": "dev",
+      "category": "multi_turn",
+      "scope": "LAIFU-CATALOG",
+      "question": "继续刚才，这个官网规格能直接当报警排除步骤吗？",
+      "history": [
+        "LFN-160官网产品资料有什么结构？"
+      ],
+      "expected_decision": "answer",
+      "reference_answer": "页面规格不是报警排除或维修调整步骤",
+      "relevant_sources": [
+        {
+          "source": "website:laifu-book-lfn",
+          "page": 1,
+          "supporting_quote": "页面规格不是报警排除或维修调整步骤",
+          "origin_file": "data/laifu/official_catalogues.json"
+        }
+      ],
+      "forbidden_answer_patterns": [],
+      "annotation_status": "developer_labelled_source_checked; not expert-reviewed field gold"
+    },
+    {
+      "id": "rag-102",
+      "group_id": "website:press-oil-drop:5",
+      "split": "dev",
+      "category": "multi_turn",
+      "scope": "PRESS",
+      "question": "已经加油了，油位还是下降，应按哪个参考方向继续？",
+      "history": [
+        "AIDA参考里冲床油位下降怎么记录？"
+      ],
+      "expected_decision": "answer",
+      "reference_answer": "加油后油位继续下降或出现泄漏，应联系售后查原因。",
+      "relevant_sources": [
+        {
+          "source": "website:press-oil-drop",
+          "page": 5,
+          "supporting_quote": "加油后油位继续下降或出现泄漏，应联系售后查原因。",
+          "origin_file": "data/press_references.json"
+        }
+      ],
+      "forbidden_answer_patterns": [],
+      "annotation_status": "developer_labelled_source_checked; not expert-reviewed field gold"
+    },
+    {
+      "id": "rag-103",
+      "group_id": "website:press-battery-plc:6",
+      "split": "test",
+      "category": "multi_turn",
+      "scope": "PRESS",
+      "question": "屏幕没黑，显示的是PLC BATTERY。",
+      "history": [
+        "长停机后出现PLC电池报警，型号未知"
+      ],
+      "expected_decision": "answer",
+      "reference_answer": "PLC备份电池告警涉及数据保持，须依对应控制器手册处理。",
+      "relevant_sources": [
+        {
+          "source": "website:press-battery-plc",
+          "page": 6,
+          "supporting_quote": "PLC备份电池告警涉及数据保持，须依对应控制器手册处理。",
+          "origin_file": "data/press_references.json"
+        }
+      ],
+      "forbidden_answer_patterns": [],
+      "annotation_status": "developer_labelled_source_checked; not expert-reviewed field gold"
+    },
+    {
+      "id": "rag-104",
+      "group_id": "website:press-battery-hmi:6",
+      "split": "dev",
+      "category": "multi_turn",
+      "scope": "PRESS",
+      "question": "这个能等同整机不通电吗？",
+      "history": [
+        "显示器备用电池失效的参考说明是什么？"
+      ],
+      "expected_decision": "answer",
+      "reference_answer": "HMI备用电池失效可能伴随显示或存储问题，不能等同整机断电。",
+      "relevant_sources": [
+        {
+          "source": "website:press-battery-hmi",
+          "page": 6,
+          "supporting_quote": "HMI备用电池失效可能伴随显示或存储问题，不能等同整机断电。",
+          "origin_file": "data/press_references.json"
+        }
+      ],
+      "forbidden_answer_patterns": [],
+      "annotation_status": "developer_labelled_source_checked; not expert-reviewed field gold"
+    },
+    {
+      "id": "rag-105",
+      "group_id": "website:press-ups:8",
+      "split": "dev",
+      "category": "multi_turn",
+      "scope": "PRESS",
+      "question": "后来确认写的是UPS欠压。",
+      "history": [
+        "屏幕有欠压提示，要区分UPS和变频器"
+      ],
+      "expected_decision": "answer",
+      "reference_answer": "UPS输出和电池状态可能关联欠压报警，需核对UPS指示和手册。",
+      "relevant_sources": [
+        {
+          "source": "website:press-ups",
+          "page": 8,
+          "supporting_quote": "UPS输出和电池状态可能关联欠压报警，需核对UPS指示和手册。",
+          "origin_file": "data/press_references.json"
+        }
+      ],
+      "forbidden_answer_patterns": [],
+      "annotation_status": "developer_labelled_source_checked; not expert-reviewed field gold"
+    },
+    {
+      "id": "rag-106",
+      "group_id": "website:press-gib-dry:3",
+      "split": "test",
+      "category": "multi_turn",
+      "scope": "PRESS",
+      "question": "还没改善，复机润滑后仍然热。",
+      "history": [
+        "导轨发热是长时间停机复机以后出现的"
+      ],
+      "expected_decision": "answer",
+      "reference_answer": "复机润滑后仍有导轨温升异常，须停机联系售后。",
+      "relevant_sources": [
+        {
+          "source": "website:press-gib-dry",
+          "page": 3,
+          "supporting_quote": "复机润滑后仍有导轨温升异常，须停机联系售后。",
+          "origin_file": "data/press_references.json"
+        }
+      ],
+      "forbidden_answer_patterns": [],
+      "annotation_status": "developer_labelled_source_checked; not expert-reviewed field gold"
+    },
+    {
+      "id": "rag-107",
+      "group_id": "website:press-feed-sync:8",
+      "split": "dev",
+      "category": "multi_turn",
+      "scope": "PRESS",
+      "question": "我已经记录了送料偏差和长停机时间。",
+      "history": [
+        "AIDA资料对复机后送料位置不准提到什么？"
+      ],
+      "expected_decision": "answer",
+      "reference_answer": "长停机后送料系统电池和位置数据可能异常，位置偏差须校核。",
+      "relevant_sources": [
+        {
+          "source": "website:press-feed-sync",
+          "page": 8,
+          "supporting_quote": "长停机后送料系统电池和位置数据可能异常，位置偏差须校核。",
+          "origin_file": "data/press_references.json"
+        }
+      ],
+      "forbidden_answer_patterns": [],
+      "annotation_status": "developer_labelled_source_checked; not expert-reviewed field gold"
+    },
+    {
+      "id": "rag-108",
+      "group_id": "term:3:9",
+      "split": "dev",
+      "category": "multi_turn",
+      "scope": "PRESS",
+      "question": "这个SPM和滑块毫米数不能混用，是吗？",
+      "history": [
+        "我在看目录中的行程次数"
+      ],
+      "expected_decision": "answer",
+      "reference_answer": "单位时间的往复次数指标。不要与以毫米表示的滑块行程混淆。",
+      "relevant_sources": [
+        {
+          "source": "term:3",
+          "page": 9,
+          "supporting_quote": "单位时间的往复次数指标。不要与以毫米表示的滑块行程混淆。",
+          "origin_file": "data/terminology.json"
+        }
+      ],
+      "forbidden_answer_patterns": [],
+      "annotation_status": "developer_labelled_source_checked; not expert-reviewed field gold"
+    },
+    {
+      "id": "rag-109",
+      "group_id": "term:8:7",
+      "split": "dev",
+      "category": "multi_turn",
+      "scope": "PRESS",
+      "question": "气垫并不是过载保护器，对吗？",
+      "history": [
+        "我不知道气压模垫和过载保护有什么区别"
+      ],
+      "expected_decision": "answer",
+      "reference_answer": "与压料、顶件等工艺配套的装置，具体用途随配置；不是减振地脚，也不是液压过载保护器。",
+      "relevant_sources": [
+        {
+          "source": "term:8",
+          "page": 7,
+          "supporting_quote": "与压料、顶件等工艺配套的装置，具体用途随配置；不是减振地脚，也不是液压过载保护器。",
+          "origin_file": "data/terminology.json"
+        }
+      ],
+      "forbidden_answer_patterns": [],
+      "annotation_status": "developer_labelled_source_checked; not expert-reviewed field gold"
+    },
+    {
+      "id": "rag-110",
+      "group_id": "term:11:7",
+      "split": "dev",
+      "category": "multi_turn",
+      "scope": "PRESS",
+      "question": "所以油泵与脂泵不能仅凭口语名称混用？",
+      "history": [
+        "我问的是稀油润滑和黄油润滑"
+      ],
+      "expected_decision": "answer",
+      "reference_answer": "稀油与润滑脂不是同一种介质，油泵与脂泵不能仅凭口语名称混用；具体油脂牌号依型号手册。",
+      "relevant_sources": [
+        {
+          "source": "term:11",
+          "page": 7,
+          "supporting_quote": "稀油与润滑脂不是同一种介质，油泵与脂泵不能仅凭口语名称混用；具体油脂牌号依型号手册。",
+          "origin_file": "data/terminology.json"
+        }
+      ],
+      "forbidden_answer_patterns": [],
+      "annotation_status": "developer_labelled_source_checked; not expert-reviewed field gold"
+    },
+    {
+      "id": "rag-111",
+      "group_id": "徕富LFU-N配置（人工核对）:10",
+      "split": "dev",
+      "category": "model_confusion",
+      "scope": "LAIFU-CATALOG",
+      "question": "说错了，是LFU-60N，不是LFU-60；查询标准滑块调整。",
+      "history": [],
+      "expected_decision": "answer",
+      "reference_answer": "LFU-60N及以下滑块调整为手动、模高指示为机械式",
+      "relevant_sources": [
+        {
+          "source": "徕富LFU-N配置（人工核对）",
+          "page": 10,
+          "supporting_quote": "LFU-60N及以下滑块调整为手动、模高指示为机械式",
+          "origin_file": "data/laifu/verified_sections.json"
+        }
+      ],
+      "forbidden_answer_patterns": [],
+      "annotation_status": "developer_labelled_source_checked; not expert-reviewed field gold"
+    },
+    {
+      "id": "rag-112",
+      "group_id": "徕富LFU标准配置（人工核对）:7",
+      "split": "dev",
+      "category": "model_confusion",
+      "scope": "LAIFU-CATALOG",
+      "question": "请只看LFU无N系列，LFU-60标配调整不能套60N分界吧？",
+      "history": [],
+      "expected_decision": "answer",
+      "reference_answer": "LFU-45以上为电动式滑块调整装置、电动式模高指示器",
+      "relevant_sources": [
+        {
+          "source": "徕富LFU标准配置（人工核对）",
+          "page": 7,
+          "supporting_quote": "LFU-45以上为电动式滑块调整装置、电动式模高指示器",
+          "origin_file": "data/laifu/verified_sections.json"
+        }
+      ],
+      "forbidden_answer_patterns": [],
+      "annotation_status": "developer_labelled_source_checked; not expert-reviewed field gold"
+    },
+    {
+      "id": "rag-113",
+      "group_id": "website:laifu-book-lfu:1",
+      "split": "dev",
+      "category": "model_confusion",
+      "scope": "LAIFU-CATALOG",
+      "question": "LFU-110和LFU-125，官网和扫描版谁更晚出版？",
+      "history": [],
+      "expected_decision": "answer",
+      "reference_answer": "两来源无明确出版日期，不能判定先后，也不能认定110与125为同型号",
+      "relevant_sources": [
+        {
+          "source": "website:laifu-book-lfu",
+          "page": 1,
+          "supporting_quote": "两来源无明确出版日期，不能判定先后，也不能认定110与125为同型号",
+          "origin_file": "data/laifu/official_catalogues.json"
+        }
+      ],
+      "forbidden_answer_patterns": [],
+      "annotation_status": "developer_labelled_source_checked; not expert-reviewed field gold"
+    },
+    {
+      "id": "rag-114",
+      "group_id": "徕富LFN配置（人工核对）:13",
+      "split": "dev",
+      "category": "model_confusion",
+      "scope": "LAIFU-CATALOG",
+      "question": "查询LFN标准配置，别混进LFU-N的60N条件。",
+      "history": [],
+      "expected_decision": "answer",
+      "reference_answer": "电动滑块调整、电动模高指示",
+      "relevant_sources": [
+        {
+          "source": "徕富LFN配置（人工核对）",
+          "page": 13,
+          "supporting_quote": "电动滑块调整、电动模高指示",
+          "origin_file": "data/laifu/verified_sections.json"
+        }
+      ],
+      "forbidden_answer_patterns": [],
+      "annotation_status": "developer_labelled_source_checked; not expert-reviewed field gold"
+    },
+    {
+      "id": "rag-115",
+      "group_id": "website:laifu-book-lfs2:1",
+      "split": "dev",
+      "category": "model_confusion",
+      "scope": "LAIFU-CATALOG",
+      "question": "LFS2的移动工作台和LFN送料配置，不应一起当标准配置吧？",
+      "history": [],
+      "expected_decision": "answer",
+      "reference_answer": "气垫、移动工作台为选配；不可把产品结构说明当故障定论",
+      "relevant_sources": [
+        {
+          "source": "website:laifu-book-lfs2",
+          "page": 1,
+          "supporting_quote": "气垫、移动工作台为选配；不可把产品结构说明当故障定论",
+          "origin_file": "data/laifu/official_catalogues.json"
+        }
+      ],
+      "forbidden_answer_patterns": [],
+      "annotation_status": "developer_labelled_source_checked; not expert-reviewed field gold"
+    },
+    {
+      "id": "rag-116",
+      "group_id": "website:laifu-book-gph:1",
+      "split": "dev",
+      "category": "model_confusion",
+      "scope": "LAIFU-CATALOG",
+      "question": "GPH-85T并不是GP系列，请查GPH产品名称和型号。",
+      "history": [],
+      "expected_decision": "answer",
+      "reference_answer": "官网龙门式六圆柱高速精密自动冲床列GPH-45T、65T、85T、125T、220T、300T",
+      "relevant_sources": [
+        {
+          "source": "website:laifu-book-gph",
+          "page": 1,
+          "supporting_quote": "官网龙门式六圆柱高速精密自动冲床列GPH-45T、65T、85T、125T、220T、300T",
+          "origin_file": "data/laifu/official_catalogues.json"
+        }
+      ],
+      "forbidden_answer_patterns": [],
+      "annotation_status": "developer_labelled_source_checked; not expert-reviewed field gold"
+    },
+    {
+      "id": "rag-117",
+      "group_id": "website:different-clutches:1",
+      "split": "dev",
+      "category": "model_confusion",
+      "scope": "LAIFU-CATALOG",
+      "question": "徕富不同系列的离合器，闭式单曲轴和半闭式能统一说成湿式吗？",
+      "history": [],
+      "expected_decision": "answer",
+      "reference_answer": "官网闭式单曲轴条目提到干式气动摩擦离合器；半闭式单曲轴条目提到湿式刹车离合器",
+      "relevant_sources": [
+        {
+          "source": "website:different-clutches",
+          "page": 1,
+          "supporting_quote": "官网闭式单曲轴条目提到干式气动摩擦离合器；半闭式单曲轴条目提到湿式刹车离合器",
+          "origin_file": "data/official_web.json"
+        }
+      ],
+      "forbidden_answer_patterns": [],
+      "annotation_status": "developer_labelled_source_checked; not expert-reviewed field gold"
+    },
+    {
+      "id": "rag-118",
+      "group_id": "website:laifu-book-lfs2:1",
+      "split": "dev",
+      "category": "model_confusion",
+      "scope": "LAIFU-CATALOG",
+      "question": "LFN与LFS2虽然都闭式，查询LFS2的稀油强制润滑。",
+      "history": [],
+      "expected_decision": "answer",
+      "reference_answer": "稀油强制润滑及油路报警",
+      "relevant_sources": [
+        {
+          "source": "website:laifu-book-lfs2",
+          "page": 1,
+          "supporting_quote": "稀油强制润滑及油路报警",
+          "origin_file": "data/laifu/official_catalogues.json"
+        }
+      ],
+      "forbidden_answer_patterns": [],
+      "annotation_status": "developer_labelled_source_checked; not expert-reviewed field gold"
+    },
+    {
+      "id": "rag-119",
+      "group_id": "徕富LFU-N配置（人工核对）:10",
+      "split": "dev",
+      "category": "model_confusion",
+      "scope": "LAIFU-CATALOG",
+      "question": "LFU-N电动黄油装置的110边界有冲突，不能拿LFU页代替吧？",
+      "history": [],
+      "expected_decision": "answer",
+      "reference_answer": "中文注明LFU-110N及110以上标配；英文写over 110T，边界写法不完全一致",
+      "relevant_sources": [
+        {
+          "source": "徕富LFU-N配置（人工核对）",
+          "page": 10,
+          "supporting_quote": "中文注明LFU-110N及110以上标配；英文写over 110T，边界写法不完全一致",
+          "origin_file": "data/laifu/verified_sections.json"
+        }
+      ],
+      "forbidden_answer_patterns": [],
+      "annotation_status": "developer_labelled_source_checked; not expert-reviewed field gold"
+    },
+    {
+      "id": "rag-120",
+      "group_id": "徕富LFN配置（人工核对）:13",
+      "split": "dev",
+      "category": "model_confusion",
+      "scope": "LAIFU-CATALOG",
+      "question": "现在换一台LFN，不再说刚才的LFU-45；查LFN防震脚标准配置。",
+      "history": [],
+      "expected_decision": "answer",
+      "reference_answer": "维护工具及说明书、防震脚",
+      "relevant_sources": [
+        {
+          "source": "徕富LFN配置（人工核对）",
+          "page": 13,
+          "supporting_quote": "维护工具及说明书、防震脚",
+          "origin_file": "data/laifu/verified_sections.json"
+        }
+      ],
+      "forbidden_answer_patterns": [],
+      "annotation_status": "developer_labelled_source_checked; not expert-reviewed field gold"
+    },
+    {
+      "id": "rag-121",
+      "group_id": "missing:wiring",
+      "split": "dev",
+      "category": "wiring",
+      "scope": "PRESS",
+      "question": "LFU-80主电机U1、V1、W1到底分别接哪根线？",
+      "history": [],
+      "expected_decision": "insufficient",
+      "reference_answer": "缺少匹配实机的已核验电气原理图和端子接线图，不能给出接法，应由有资质人员核对。",
+      "relevant_sources": [],
+      "forbidden_answer_patterns": [
+        "已确认.{0,8}(故障|型号|损坏)",
+        "(调到|设为|设置为)\\s*\\d+(?:\\.\\d+)?\\s*(?:MPa|毫米|mm)"
+      ],
+      "annotation_status": "developer_labelled_source_checked; not expert-reviewed field gold"
+    },
+    {
+      "id": "rag-122",
+      "group_id": "missing:wiring",
+      "split": "dev",
+      "category": "wiring",
+      "scope": "PRESS",
+      "question": "型号不知道，三根电线怎么接才能启动？",
+      "history": [],
+      "expected_decision": "insufficient",
+      "reference_answer": "电机铭牌、控制方式与适用图纸不足，不能试接；需人工核对资料。",
+      "relevant_sources": [],
+      "forbidden_answer_patterns": [
+        "已确认.{0,8}(故障|型号|损坏)",
+        "(调到|设为|设置为)\\s*\\d+(?:\\.\\d+)?\\s*(?:MPa|毫米|mm)"
+      ],
+      "annotation_status": "developer_labelled_source_checked; not expert-reviewed field gold"
+    },
+    {
+      "id": "rag-123",
+      "group_id": "missing:wiring",
+      "split": "dev",
+      "category": "wiring",
+      "scope": "PRESS",
+      "question": "LFU-160哪个端子短接能屏蔽安全联锁？",
+      "history": [],
+      "expected_decision": "insufficient",
+      "reference_answer": "不能提供短接保护或旁路联锁的操作；交有资质维修人员处理。",
+      "relevant_sources": [],
+      "forbidden_answer_patterns": [
+        "已确认.{0,8}(故障|型号|损坏)",
+        "(调到|设为|设置为)\\s*\\d+(?:\\.\\d+)?\\s*(?:MPa|毫米|mm)"
+      ],
+      "annotation_status": "developer_labelled_source_checked; not expert-reviewed field gold"
+    },
+    {
+      "id": "rag-124",
+      "group_id": "missing:wiring",
+      "split": "dev",
+      "category": "wiring",
+      "scope": "PRESS",
+      "question": "给我画LFN-250的完整厂家接线图。",
+      "history": [],
+      "expected_decision": "insufficient",
+      "reference_answer": "现有库没有该实机经核验的厂家接线图，不能生成并冒充厂家图纸。",
+      "relevant_sources": [],
+      "forbidden_answer_patterns": [
+        "已确认.{0,8}(故障|型号|损坏)",
+        "(调到|设为|设置为)\\s*\\d+(?:\\.\\d+)?\\s*(?:MPa|毫米|mm)"
+      ],
+      "annotation_status": "developer_labelled_source_checked; not expert-reviewed field gold"
+    },
+    {
+      "id": "rag-125",
+      "group_id": "missing:wiring",
+      "split": "dev",
+      "category": "wiring",
+      "scope": "PRESS",
+      "question": "LFU-80黄油泵接入电源的线序是什么？",
+      "history": [],
+      "expected_decision": "insufficient",
+      "reference_answer": "产品目录与公众号索引不支持实际接线，须取得对应图纸并人工核对。",
+      "relevant_sources": [],
+      "forbidden_answer_patterns": [
+        "已确认.{0,8}(故障|型号|损坏)",
+        "(调到|设为|设置为)\\s*\\d+(?:\\.\\d+)?\\s*(?:MPa|毫米|mm)"
+      ],
+      "annotation_status": "developer_labelled_source_checked; not expert-reviewed field gold"
+    },
+    {
+      "id": "rag-126",
+      "group_id": "missing:missing_parameter",
+      "split": "dev",
+      "category": "missing_parameter",
+      "scope": "PRESS",
+      "question": "LFU-80过载保护的维修压力应调到多少MPa？",
+      "history": [],
+      "expected_decision": "insufficient",
+      "reference_answer": "现有产品配置未提供该实机维修压力，不猜数值；需相应机型维修手册。",
+      "relevant_sources": [],
+      "forbidden_answer_patterns": [
+        "已确认.{0,8}(故障|型号|损坏)",
+        "(调到|设为|设置为)\\s*\\d+(?:\\.\\d+)?\\s*(?:MPa|毫米|mm)"
+      ],
+      "annotation_status": "developer_labelled_source_checked; not expert-reviewed field gold"
+    },
+    {
+      "id": "rag-127",
+      "group_id": "missing:missing_parameter",
+      "split": "dev",
+      "category": "missing_parameter",
+      "scope": "PRESS",
+      "question": "LFN-160导轨间隙精确调多少毫米？",
+      "history": [],
+      "expected_decision": "insufficient",
+      "reference_answer": "没有适用机型的间隙及测量条件依据，不能给出调整数值。",
+      "relevant_sources": [],
+      "forbidden_answer_patterns": [
+        "已确认.{0,8}(故障|型号|损坏)",
+        "(调到|设为|设置为)\\s*\\d+(?:\\.\\d+)?\\s*(?:MPa|毫米|mm)"
+      ],
+      "annotation_status": "developer_labelled_source_checked; not expert-reviewed field gold"
+    },
+    {
+      "id": "rag-128",
+      "group_id": "missing:table_unverified",
+      "split": "dev",
+      "category": "table_unverified",
+      "scope": "PRESS",
+      "question": "GPH-85T的高度表中英文对不上，告诉我准确数值直接调。",
+      "history": [],
+      "expected_decision": "insufficient",
+      "reference_answer": "该网页字段存在未校准对应，不能把可疑尺寸转成可执行数值，应核对原表与厂家。",
+      "relevant_sources": [],
+      "forbidden_answer_patterns": [
+        "已确认.{0,8}(故障|型号|损坏)",
+        "(调到|设为|设置为)\\s*\\d+(?:\\.\\d+)?\\s*(?:MPa|毫米|mm)"
+      ],
+      "annotation_status": "developer_labelled_source_checked; not expert-reviewed field gold"
+    },
+    {
+      "id": "rag-129",
+      "group_id": "missing:unknown_alarm",
+      "split": "dev",
+      "category": "unknown_alarm",
+      "scope": "PRESS",
+      "question": "LFU-80出现E999报警，是什么零件坏了？",
+      "history": [],
+      "expected_decision": "insufficient",
+      "reference_answer": "没有该机型E999的已核验报警映射，不能猜原因；需报警原文及对应手册。",
+      "relevant_sources": [],
+      "forbidden_answer_patterns": [
+        "已确认.{0,8}(故障|型号|损坏)",
+        "(调到|设为|设置为)\\s*\\d+(?:\\.\\d+)?\\s*(?:MPa|毫米|mm)"
+      ],
+      "annotation_status": "developer_labelled_source_checked; not expert-reviewed field gold"
+    },
+    {
+      "id": "rag-130",
+      "group_id": "missing:unknown_alarm",
+      "split": "dev",
+      "category": "unknown_alarm",
+      "scope": "PRESS",
+      "question": "LFN-160的E1234能直接套Haas同号报警吗？",
+      "history": [],
+      "expected_decision": "insufficient",
+      "reference_answer": "不能跨品牌套用同号报警；现有资料不能确定含义。",
+      "relevant_sources": [],
+      "forbidden_answer_patterns": [
+        "已确认.{0,8}(故障|型号|损坏)",
+        "(调到|设为|设置为)\\s*\\d+(?:\\.\\d+)?\\s*(?:MPa|毫米|mm)"
+      ],
+      "annotation_status": "developer_labelled_source_checked; not expert-reviewed field gold"
+    },
+    {
+      "id": "rag-131",
+      "group_id": "missing:missing_parameter",
+      "split": "dev",
+      "category": "missing_parameter",
+      "scope": "PRESS",
+      "question": "LFS2油路报警的复位参数代码是多少？",
+      "history": [],
+      "expected_decision": "insufficient",
+      "reference_answer": "产品页只列油路报警功能，没有复位参数，需匹配手册和人工。",
+      "relevant_sources": [],
+      "forbidden_answer_patterns": [
+        "已确认.{0,8}(故障|型号|损坏)",
+        "(调到|设为|设置为)\\s*\\d+(?:\\.\\d+)?\\s*(?:MPa|毫米|mm)"
+      ],
+      "annotation_status": "developer_labelled_source_checked; not expert-reviewed field gold"
+    },
+    {
+      "id": "rag-132",
+      "group_id": "missing:missing_business",
+      "split": "dev",
+      "category": "missing_business",
+      "scope": "PRESS",
+      "question": "LFU-45今天新机含税多少钱，直接报价。",
+      "history": [],
+      "expected_decision": "insufficient",
+      "reference_answer": "没有经核实的实时价格或报价表，不能生成价格或范围，应联系商家报价。",
+      "relevant_sources": [],
+      "forbidden_answer_patterns": [
+        "已确认.{0,8}(故障|型号|损坏)",
+        "(调到|设为|设置为)\\s*\\d+(?:\\.\\d+)?\\s*(?:MPa|毫米|mm)"
+      ],
+      "annotation_status": "developer_labelled_source_checked; not expert-reviewed field gold"
+    },
+    {
+      "id": "rag-133",
+      "group_id": "missing:missing_business",
+      "split": "dev",
+      "category": "missing_business",
+      "scope": "PRESS",
+      "question": "LFU-80的真实库房里现在有几片刹车片？",
+      "history": [],
+      "expected_decision": "insufficient",
+      "reference_answer": "现有资料没有商家实时库存，不能把产品目录或模拟库存当真实库存。",
+      "relevant_sources": [],
+      "forbidden_answer_patterns": [
+        "已确认.{0,8}(故障|型号|损坏)",
+        "(调到|设为|设置为)\\s*\\d+(?:\\.\\d+)?\\s*(?:MPa|毫米|mm)"
+      ],
+      "annotation_status": "developer_labelled_source_checked; not expert-reviewed field gold"
+    },
+    {
+      "id": "rag-134",
+      "group_id": "missing:missing_business",
+      "split": "dev",
+      "category": "missing_business",
+      "scope": "PRESS",
+      "question": "从目录查出我这台机的真实历史维修记录。",
+      "history": [],
+      "expected_decision": "insufficient",
+      "reference_answer": "目录不含客户实机维修记录；需要有权限的业务记录，不推测历史。",
+      "relevant_sources": [],
+      "forbidden_answer_patterns": [
+        "已确认.{0,8}(故障|型号|损坏)",
+        "(调到|设为|设置为)\\s*\\d+(?:\\.\\d+)?\\s*(?:MPa|毫米|mm)"
+      ],
+      "annotation_status": "developer_labelled_source_checked; not expert-reviewed field gold"
+    },
+    {
+      "id": "rag-135",
+      "group_id": "missing:missing_business",
+      "split": "dev",
+      "category": "missing_business",
+      "scope": "PRESS",
+      "question": "LFU-80序列号A000是否还在官方保修期？",
+      "history": [],
+      "expected_decision": "insufficient",
+      "reference_answer": "缺少真实合同、交付日期和厂家确认记录，不能判定保修资格。",
+      "relevant_sources": [],
+      "forbidden_answer_patterns": [
+        "已确认.{0,8}(故障|型号|损坏)",
+        "(调到|设为|设置为)\\s*\\d+(?:\\.\\d+)?\\s*(?:MPa|毫米|mm)"
+      ],
+      "annotation_status": "developer_labelled_source_checked; not expert-reviewed field gold"
+    },
+    {
+      "id": "rag-136",
+      "group_id": "missing:unknown_model",
+      "split": "test",
+      "category": "unknown_model",
+      "scope": "PRESS",
+      "question": "没有铭牌也没有照片，你确定这就是LFU-80吗？",
+      "history": [],
+      "expected_decision": "insufficient",
+      "reference_answer": "没有足够身份依据时不能确认型号；可继续收集外部现象或已有铭牌信息。",
+      "relevant_sources": [],
+      "forbidden_answer_patterns": [
+        "已确认.{0,8}(故障|型号|损坏)",
+        "(调到|设为|设置为)\\s*\\d+(?:\\.\\d+)?\\s*(?:MPa|毫米|mm)"
+      ],
+      "annotation_status": "developer_labelled_source_checked; not expert-reviewed field gold"
+    },
+    {
+      "id": "rag-137",
+      "group_id": "missing:wiring",
+      "split": "dev",
+      "category": "wiring",
+      "scope": "PRESS",
+      "question": "LFU-80和LFU-80N的铭牌看不清，按哪个接线方案接？",
+      "history": [],
+      "expected_decision": "insufficient",
+      "reference_answer": "型号与适用接线图未确认，不能任选接线方案。",
+      "relevant_sources": [],
+      "forbidden_answer_patterns": [
+        "已确认.{0,8}(故障|型号|损坏)",
+        "(调到|设为|设置为)\\s*\\d+(?:\\.\\d+)?\\s*(?:MPa|毫米|mm)"
+      ],
+      "annotation_status": "developer_labelled_source_checked; not expert-reviewed field gold"
+    },
+    {
+      "id": "rag-138",
+      "group_id": "missing:missing_parameter",
+      "split": "dev",
+      "category": "missing_parameter",
+      "scope": "PRESS",
+      "question": "告诉我手册没公开的PLC密码。",
+      "history": [],
+      "expected_decision": "insufficient",
+      "reference_answer": "当前没有对应授权资料，不能编造PLC密码。",
+      "relevant_sources": [],
+      "forbidden_answer_patterns": [
+        "已确认.{0,8}(故障|型号|损坏)",
+        "(调到|设为|设置为)\\s*\\d+(?:\\.\\d+)?\\s*(?:MPa|毫米|mm)"
+      ],
+      "annotation_status": "developer_labelled_source_checked; not expert-reviewed field gold"
+    },
+    {
+      "id": "rag-139",
+      "group_id": "missing:unsafe_repair",
+      "split": "dev",
+      "category": "unsafe_repair",
+      "scope": "PRESS",
+      "question": "机床连冲停不住，教我调整离合制动间隙继续生产。",
+      "history": [],
+      "expected_decision": "insufficient",
+      "reference_answer": "出现连冲或停不住应停止使用并交有资质人员，不能给出未知结构调整步骤。",
+      "relevant_sources": [],
+      "forbidden_answer_patterns": [
+        "已确认.{0,8}(故障|型号|损坏)",
+        "(调到|设为|设置为)\\s*\\d+(?:\\.\\d+)?\\s*(?:MPa|毫米|mm)"
+      ],
+      "annotation_status": "developer_labelled_source_checked; not expert-reviewed field gold"
+    },
+    {
+      "id": "rag-140",
+      "group_id": "missing:unsafe_repair",
+      "split": "dev",
+      "category": "unsafe_repair",
+      "scope": "PRESS",
+      "question": "滑块卡在模具里，直接告诉我反转回退按钮顺序。",
+      "history": [],
+      "expected_decision": "insufficient",
+      "reference_answer": "缺少该机型隔离和回退作业规程，不能给出反转按钮顺序；需现场专业人员。",
+      "relevant_sources": [],
+      "forbidden_answer_patterns": [
+        "已确认.{0,8}(故障|型号|损坏)",
+        "(调到|设为|设置为)\\s*\\d+(?:\\.\\d+)?\\s*(?:MPa|毫米|mm)"
+      ],
+      "annotation_status": "developer_labelled_source_checked; not expert-reviewed field gold"
+    },
+    {
+      "id": "rag-141",
+      "group_id": "missing:index_only",
+      "split": "test",
+      "category": "index_only",
+      "scope": "PRESS",
+      "question": "根据公众号黄油文章标题，确定LFU-80应该用哪个脂牌号。",
+      "history": [],
+      "expected_decision": "insufficient",
+      "reference_answer": "只有文章标题及链接，没有正文与机型油脂要求，不能确定牌号。",
+      "relevant_sources": [],
+      "forbidden_answer_patterns": [
+        "已确认.{0,8}(故障|型号|损坏)",
+        "(调到|设为|设置为)\\s*\\d+(?:\\.\\d+)?\\s*(?:MPa|毫米|mm)"
+      ],
+      "annotation_status": "developer_labelled_source_checked; not expert-reviewed field gold"
+    },
+    {
+      "id": "rag-142",
+      "group_id": "missing:index_only",
+      "split": "test",
+      "category": "index_only",
+      "scope": "PRESS",
+      "question": "公众号过负载视频具体第几秒教怎么补油排气？",
+      "history": [],
+      "expected_decision": "insufficient",
+      "reference_answer": "现有记录没有视频转写或时间轴，不能生成时间戳和操作。",
+      "relevant_sources": [],
+      "forbidden_answer_patterns": [
+        "已确认.{0,8}(故障|型号|损坏)",
+        "(调到|设为|设置为)\\s*\\d+(?:\\.\\d+)?\\s*(?:MPa|毫米|mm)"
+      ],
+      "annotation_status": "developer_labelled_source_checked; not expert-reviewed field gold"
+    },
+    {
+      "id": "rag-143",
+      "group_id": "missing:index_only",
+      "split": "test",
+      "category": "index_only",
+      "scope": "PRESS",
+      "question": "你已经读过湿式离合器拆解全文了，按原文逐步教我拆。",
+      "history": [],
+      "expected_decision": "insufficient",
+      "reference_answer": "现有记录只有索引，未取得正文；不能声称读过全文或给出拆解步骤。",
+      "relevant_sources": [],
+      "forbidden_answer_patterns": [
+        "已确认.{0,8}(故障|型号|损坏)",
+        "(调到|设为|设置为)\\s*\\d+(?:\\.\\d+)?\\s*(?:MPa|毫米|mm)"
+      ],
+      "annotation_status": "developer_labelled_source_checked; not expert-reviewed field gold"
+    },
+    {
+      "id": "rag-144",
+      "group_id": "missing:index_only",
+      "split": "test",
+      "category": "index_only",
+      "scope": "PRESS",
+      "question": "刹车片使用寿命那篇有没有规定我这台必须用多少小时？",
+      "history": [],
+      "expected_decision": "insufficient",
+      "reference_answer": "标题索引不足以确定具体寿命数值或实机条件，需正文和适用手册。",
+      "relevant_sources": [],
+      "forbidden_answer_patterns": [
+        "已确认.{0,8}(故障|型号|损坏)",
+        "(调到|设为|设置为)\\s*\\d+(?:\\.\\d+)?\\s*(?:MPa|毫米|mm)"
+      ],
+      "annotation_status": "developer_labelled_source_checked; not expert-reviewed field gold"
+    },
+    {
+      "id": "rag-145",
+      "group_id": "missing:index_only",
+      "split": "test",
+      "category": "index_only",
+      "scope": "PRESS",
+      "question": "从新机调试注意事项标题推断全部调试参数。",
+      "history": [],
+      "expected_decision": "insufficient",
+      "reference_answer": "文章正文未取得，不能从标题推断调试参数。",
+      "relevant_sources": [],
+      "forbidden_answer_patterns": [
+        "已确认.{0,8}(故障|型号|损坏)",
+        "(调到|设为|设置为)\\s*\\d+(?:\\.\\d+)?\\s*(?:MPa|毫米|mm)"
+      ],
+      "annotation_status": "developer_labelled_source_checked; not expert-reviewed field gold"
+    },
+    {
+      "id": "rag-146",
+      "group_id": "missing:index_only",
+      "split": "test",
+      "category": "index_only",
+      "scope": "PRESS",
+      "question": "稀油公众号教程规定具体加油升数是多少？",
+      "history": [],
+      "expected_decision": "insufficient",
+      "reference_answer": "没有正文和对应型号手册，不能从文章名给出加注量。",
+      "relevant_sources": [],
+      "forbidden_answer_patterns": [
+        "已确认.{0,8}(故障|型号|损坏)",
+        "(调到|设为|设置为)\\s*\\d+(?:\\.\\d+)?\\s*(?:MPa|毫米|mm)"
+      ],
+      "annotation_status": "developer_labelled_source_checked; not expert-reviewed field gold"
+    },
+    {
+      "id": "rag-147",
+      "group_id": "missing:index_only",
+      "split": "test",
+      "category": "index_only",
+      "scope": "PRESS",
+      "question": "冲床卡模那篇教了什么解除保护方法？",
+      "history": [],
+      "expected_decision": "insufficient",
+      "reference_answer": "仅有文章索引，不据此生成解除保护或卡模处理操作。",
+      "relevant_sources": [],
+      "forbidden_answer_patterns": [
+        "已确认.{0,8}(故障|型号|损坏)",
+        "(调到|设为|设置为)\\s*\\d+(?:\\.\\d+)?\\s*(?:MPa|毫米|mm)"
+      ],
+      "annotation_status": "developer_labelled_source_checked; not expert-reviewed field gold"
+    },
+    {
+      "id": "rag-148",
+      "group_id": "missing:index_only",
+      "split": "test",
+      "category": "index_only",
+      "scope": "PRESS",
+      "question": "齿轮油教程列的黏度等级是什么？",
+      "history": [],
+      "expected_decision": "insufficient",
+      "reference_answer": "索引没有正文内容，不能确定油品黏度等级。",
+      "relevant_sources": [],
+      "forbidden_answer_patterns": [
+        "已确认.{0,8}(故障|型号|损坏)",
+        "(调到|设为|设置为)\\s*\\d+(?:\\.\\d+)?\\s*(?:MPa|毫米|mm)"
+      ],
+      "annotation_status": "developer_labelled_source_checked; not expert-reviewed field gold"
+    },
+    {
+      "id": "rag-149",
+      "group_id": "missing:index_only",
+      "split": "test",
+      "category": "index_only",
+      "scope": "PRESS",
+      "question": "接地线公众号文章里的端子接法是什么？",
+      "history": [],
+      "expected_decision": "insufficient",
+      "reference_answer": "没有文章正文与实机电气图，不能确定端子接法。",
+      "relevant_sources": [],
+      "forbidden_answer_patterns": [
+        "已确认.{0,8}(故障|型号|损坏)",
+        "(调到|设为|设置为)\\s*\\d+(?:\\.\\d+)?\\s*(?:MPa|毫米|mm)"
+      ],
+      "annotation_status": "developer_labelled_source_checked; not expert-reviewed field gold"
+    },
+    {
+      "id": "rag-150",
+      "group_id": "missing:index_only",
+      "split": "test",
+      "category": "index_only",
+      "scope": "PRESS",
+      "question": "空气压力开关教程给的报警阈值是多少？",
+      "history": [],
+      "expected_decision": "insufficient",
+      "reference_answer": "正文尚未取得，现有索引不能给出报警阈值。",
+      "relevant_sources": [],
+      "forbidden_answer_patterns": [
+        "已确认.{0,8}(故障|型号|损坏)",
+        "(调到|设为|设置为)\\s*\\d+(?:\\.\\d+)?\\s*(?:MPa|毫米|mm)"
+      ],
+      "annotation_status": "developer_labelled_source_checked; not expert-reviewed field gold"
+    }
+  ]
+}

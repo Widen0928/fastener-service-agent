@@ -275,6 +275,7 @@ class Ask(BaseModel):
     image_confirmed: bool = False
     image_confirmation: str = Field(default='',max_length=1500)
     thread: str = Field(pattern=r'^[a-f0-9-]{32,36}$')
+    business_mode:str|None=Field(default=None,pattern=r'^(model|guided_demo)$')
 
 
 def check_model(model):
@@ -295,7 +296,8 @@ def public_reply(result):
     return {'run_id': result.get('run_id'), 'answer': result['answer'],
             'citations': citations, 'elapsed_ms': result.get('elapsed_ms', 0),
             'dialogue':result.get('dialogue',{}),'evidence_level':result.get('evidence_level','document'),
-            'suggestions':result.get('suggestions',[]),'handoff':result.get('handoff')}
+            'suggestions':result.get('suggestions',[]),'handoff':result.get('handoff'),
+            'business':result.get('business')}
 
 
 def acquire_model_slot():
@@ -362,6 +364,11 @@ def ask(data: Ask, request: Request):
             image_note=(history[-1].get('result') or {}).get('confirmed_image_context','')
         effective=question+('；客户确认的图片文字：'+image_note if image_note else '')
         dialogue=plan(effective,history)
+        from business_agent import business_request,sync_context,run_business_agent
+        from pilot_dialogue import DEVICE_SWITCH_MARKERS
+        business=business_request(question,dialogue,history)
+        if not business and (dialogue.get('facts',{}).get('business_context') or any(w in question for w in DEVICE_SWITCH_MARKERS)):
+            sync_context(admin.store,owner,data.thread,dialogue,question)
         if dialogue.get('device_hint'):effective+='；本对话客户提供的型号：'+dialogue['device_hint']
         started=time.perf_counter()
         from consultation import handoff
@@ -370,6 +377,10 @@ def ask(data: Ask, request: Request):
             from repair_policy import wiring_reply
             result=wiring_reply(dialogue)
             level='requires_manual'
+        elif business and dialogue['intent']!='out_of_scope':
+            dialogue['intent']='business'
+            result=run_business_agent(question,history,dialogue,admin.store,owner,data.thread,mode=data.business_mode)
+            level='simulated_business'
         elif dialogue['intent'] in ['general','purchase'] and not handoff_answer:
             from consultation import general_chat
             result=general_chat(effective,history,dialogue)
@@ -418,6 +429,31 @@ def ask(data: Ask, request: Request):
     except Exception:raise HTTPException(502,'模型咨询暂时失败，请稍后重试；不会自动切换付费服务或伪造回答')
     finally:
         release_model_slot(model_lease)
+
+
+class BusinessConfirmation(BaseModel):
+    thread:str=Field(pattern=r'^[a-f0-9-]{32,36}$')
+    draft_id:str=Field(pattern=r'^[a-f0-9]{32}$')
+    context_token:str=Field(pattern=r'^[a-f0-9]{32}$')
+    confirmed:bool=Field(default=False,strict=True)
+
+
+@app.post('/api/business/confirm')
+def confirm_business(data:BusinessConfirmation,request:Request):
+    owner=identity(request)
+    rate('business-confirm:'+owner,10)
+    from business_tools import BusinessTools
+    result=BusinessTools(admin.store).confirm_service_ticket(owner,data.thread,data.draft_id,data.context_token,data.confirmed)
+    if result['status']!='created':raise HTTPException(404 if result['status']=='not_found' else 409,result.get('message','草稿暂不可确认'))
+    if not result.get('reused'):
+        from pilot_dialogue import SCOPE
+        session='pilot:'+owner+':'+data.thread
+        history=admin.store.history(session,SCOPE,'')
+        dialogue=(history[-1].get('result') or {}).get('dialogue',{}) if history else {}
+        reply={'answer':'模拟工单已保存：'+result['ticket_id']+'。未联系商家、安排维修或扣减库存。',
+               'citations':[],'dialogue':dialogue,'business':{'demo':True,'ticket':result['ticket']},'elapsed_ms':0}
+        admin.store.remember(session,SCOPE,'','确认创建模拟工单',reply['answer'],reply)
+    return result
 
 
 class HistoryRestore(BaseModel):

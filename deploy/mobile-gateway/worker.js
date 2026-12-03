@@ -9,6 +9,7 @@ const ROUTES = new Map([
   ['/api/login', ['POST']], ['/api/logout', ['POST']],
   ['/api/ask', ['POST']], ['/api/feedback', ['POST']],
   ['/api/images/analyze', ['POST']], ['/api/history/restore', ['POST']],
+  ['/api/business/confirm', ['POST']],
 ]);
 const SECURITY = {
   'cache-control': 'no-store', 'cdn-cache-control': 'no-store',

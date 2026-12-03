@@ -12,6 +12,9 @@ let trialTimer;
 let humanSummary='';
 let uploadLimitBytes=3*1024*1024;
 let busy=false,version=0,imageId='',imageConfirmed=false,previewUrl='';
+const businessDemo=new URLSearchParams(window.location.search).get('business_demo')==='1';
+const businessCards=new Set();
+let businessContext='';
 let thread=localStorage.getItem('laifu-pilot-thread')||crypto.randomUUID();
 localStorage.setItem('laifu-pilot-thread',thread);
 function el(tag,value,cls){const n=document.createElement(tag);n.textContent=value;if(cls)n.className=cls;return n}
@@ -24,13 +27,54 @@ async function api(path,body){
 }
 function bottom(){$('messages').scrollTop=$('messages').scrollHeight}
 function message(role,body){const row=el('div','','message '+role),bubble=el('div','','bubble');bubble.append(el('div',body,'body'));row.append(el('div',role==='user'?'你':'助手','avatar'),bubble);$('messages').append(row);bottom();return {row,bubble}}
-function setBusy(value){busy=value;for(const id of ['send','new-chat','logout','choose-image','confirm-image','remove-image'])$(id).disabled=value;document.querySelectorAll('#suggestions button').forEach(b=>b.disabled=value)}
-const initial=[{label:'设备有报警',question:'设备有报警，先看什么？',action:'send'},{label:'查询徕富配置',question:'LFU的标准配置有哪些？',action:'send'},{label:'官方黄油教程',question:'黄油官方教程在哪里？',action:'send'}];
+function setBusy(value){busy=value;for(const id of ['send','new-chat','logout','choose-image','confirm-image','remove-image'])$(id).disabled=value;document.querySelectorAll('#suggestions button').forEach(b=>b.disabled=value);for(const card of businessCards)card.button.disabled=value||card.stale||card.confirmed}
+const initial=[{label:'设备有报警',question:'设备有报警，先看什么？',action:'send'},{label:'查询徕富配置',question:'LFU的标准配置有哪些？',action:'send'},{label:'官方黄油教程',question:'黄油官方教程在哪里？',action:'send'},{label:'查询模拟库存',question:'查询LFU-80的模拟零件库存。',action:'send'},{label:'查询模拟维修记录',question:'查询LFU-80的模拟维修记录。',action:'send'},{label:'准备模拟工单',question:'LFU-80开机后主电机没有声音，请准备模拟售后工单。',action:'send'}];
 function suggestions(items=initial){
  $('suggestions').replaceChildren();
  for(const item of items){const b=el('button',item.label,'secondary');b.type='button';b.onclick=()=>{if(busy)return;$('question').value=item.question;if(item.action==='fill'){$('question').focus();return}submit()};$('suggestions').append(b)}
 }
-function welcome(){message('assistant','你好，我先帮你确认设备和问题。直接描述：设备型号（不知道可先不填）＋现象/报警原文＋何时出现＋已检查内容。也可以上传铭牌/报警图片。');suggestions();$('device-status').textContent='先告诉我设备和现象'}
+function welcome(){message('assistant','你好，我先帮你确认设备和问题。直接描述：设备型号（不知道可先不填）＋现象/报警原文＋何时出现＋已检查内容。也可以查询模拟库存、演示设备履历，或准备需要你确认的模拟工单。');if(businessDemo)message('assistant','当前为业务流程规则演示：不调用模型选择业务工具，库存、设备与维修记录均为模拟数据。');suggestions();$('device-status').textContent='先告诉我设备和现象'}
+function invalidateBusinessCards(reason='设备或对话已变化，请为当前设备重新准备草稿。'){
+ for(const card of businessCards){if(card.confirmed)continue;card.stale=true;card.button.disabled=true;card.info.textContent=reason}
+}
+function updateBusinessContext(reply){
+ const context=reply.business?.context||reply.dialogue?.facts?.business_context;
+ if(context&&typeof context.context_token==='string'){
+  businessContext=context.context_token;
+  for(const card of businessCards)if(card.contextToken!==businessContext&&!card.confirmed){card.stale=true;card.button.disabled=true;card.info.textContent='设备信息已变化，旧草稿不能确认。'}
+ }
+}
+function renderBusiness(reply,parent){
+ updateBusinessContext(reply);
+ const business=reply.business;if(!business?.demo)return;
+ const panel=el('section','','business-panel');
+ panel.append(el('strong','模拟售后业务'),el('p',business.selection_mode==='guided_demo'?'规则流程演示 · 未使用模型选择工具':business.results?.length?'模型选择业务工具 · 结果来自模拟业务数据':'业务工具流程 · 暂未取得查询结果','business-mode'));
+ const toolNames={lookup_parts_stock:'查询零件与库存',lookup_device_history:'查询设备与维修记录',prepare_service_ticket:'准备工单草稿'};
+ const statusNames={ok:'已查询',awaiting_confirmation:'待你确认',missing_parameters:'请补充参数',not_found:'未找到匹配的模拟记录',timeout:'查询超时，可重试',invalid_parameters:'信息需要核对',invalid_model:'型号不一致',not_requested:'尚未请求此操作'};
+ for(const item of business.results||[])panel.append(el('p',(toolNames[item.tool]||'业务查询')+'：'+(statusNames[item.result?.status]||'本轮未完成'),'business-tool-result'));
+ const draft=business.draft;
+ if(draft&&typeof draft.id==='string'&&typeof draft.context_token==='string'){
+  const draftBox=el('div','','business-draft');draftBox.append(el('h3','待确认的模拟工单草稿'));
+  draftBox.append(el('p','型号：'+String(draft.model||'待核对')+(draft.device_id?'\n演示设备：'+draft.device_id:'')),el('p','故障现象：'+String(draft.symptom||'待补充')));
+  if(draft.observations?.length)draftBox.append(el('p','用户报告的检查结果（未现场核验）：\n'+draft.observations.map(item=>(typeof item==='string'?item:(item.kind==='correction'?'更正：':'')+String(item.text||''))).join('\n')));
+  if(draft.requested_part)draftBox.append(el('p','拟查询零件：'+String(draft.requested_part.name||draft.requested_part.part_id||'待核对')+'；模拟库存快照：'+String(draft.requested_part.stock??'未知')+'件'));
+  draftBox.append(el('p','确认仅保存模拟工单，不联系商家、不安排维修、不扣减库存。','business-notice'));
+  const button=el('button','确认创建模拟工单'),info=el('p','核对以上信息后再确认。','business-confirm-status');button.type='button';info.setAttribute('role','status');
+  const card={button,info,contextToken:draft.context_token,stale:false,confirmed:false};businessCards.add(card);
+  const selectedThread=thread;
+  if(businessContext&&businessContext!==draft.context_token){card.stale=true;button.disabled=true;info.textContent='设备信息已变化，请重新准备草稿。'}
+  button.onclick=async()=>{
+   if(busy||card.confirmed||card.stale)return;
+   if(card.stale||thread!==selectedThread||businessContext!==draft.context_token){card.stale=true;button.disabled=true;info.textContent='已切换对话或设备，不能确认旧草稿。';return}
+   setBusy(true);info.textContent='正在保存模拟工单…';
+   try{const saved=await api('/api/business/confirm',{thread:selectedThread,draft_id:draft.id,context_token:draft.context_token,confirmed:true});const id=saved.ticket_id||saved.ticket?.id;if(!id)throw Error('未取得工单编号，请稍后核对。');card.confirmed=true;button.textContent='模拟工单已创建';info.textContent=(saved.reused?'该工单已存在，未重复创建：':'模拟工单编号：')+id+'。未安排真实维修。'}
+   catch(error){info.textContent=error.message;if(error.status===409||error.status===404){card.stale=true}}
+   finally{setBusy(false)}
+  };
+  draftBox.append(button,info);panel.append(draftBox);
+ }
+ parent.append(panel);
+}
 function openHumanContact(handoff){
  if(!handoff?.required)return;
  const dialog=$('human-dialog');
@@ -55,6 +99,7 @@ $('copy-human-summary').onclick=async()=>{
 function renderReply(reply){
  const answer=reply.answer.replace(/^【通用分析，未获厂家资料验证】\s*/, '');
  const m=message('assistant',answer);
+ renderBusiness(reply,m.bubble);
  const d=reply.dialogue||{};
  if(d.device_hint)$('device-status').textContent='客户提供的型号：'+d.device_hint;
  else $('device-status').textContent=d.intent==='catalogue'?'徕富产品资料查询':['fault','wiring'].includes(d.intent)?'疑似冲床售后问题 · 型号待确认':'先告诉我设备和现象';
@@ -67,7 +112,7 @@ function renderReply(reply){
 }
 async function refreshThreads(){const rows=await api('/api/threads');$('thread-list').replaceChildren(...rows.map(r=>{const b=el('button',r.title+' · '+r.turns+'轮','secondary');b.setAttribute('aria-current',r.id===thread?'true':'false');b.onclick=async()=>{if(busy)return;thread=r.id;localStorage.setItem('laifu-pilot-thread',thread);clearImage();$('question').value='';$('workspace').classList.remove('history-open');try{await loadHistory();await refreshThreads()}catch(e){$('ask-error').textContent=e.message}};return b}))}
 $('toggle-history').onclick=()=>$('workspace').classList.toggle('history-open');
-async function loadHistory(){const marker=++version;const rows=await api('/api/history?'+new URLSearchParams({thread}));if(marker!==version)return;$('messages').replaceChildren();if(!rows.length)welcome();else for(const row of rows){message('user',row.question);renderReply(row.reply)}}
+async function loadHistory(){const marker=++version;const rows=await api('/api/history?'+new URLSearchParams({thread}));if(marker!==version)return;businessCards.clear();businessContext='';$('messages').replaceChildren();if(!rows.length)welcome();else for(const row of rows){message('user',row.question);renderReply(row.reply)}}
 async function restorePendingHistory(){
  if(pendingRestoreToken===null)return null;
  try{
@@ -98,13 +143,14 @@ async function enter(status){
 }
 $('login-form').onsubmit=async e=>{e.preventDefault();$('login-button').disabled=true;$('login-error').textContent='';try{await api('/api/login',{code:$('access-code').value});$('access-code').value='';await enter()}catch(error){$('login-error').textContent=error.message}finally{$('login-button').disabled=false}};
 $('logout').onclick=async()=>{if(busy)return;try{await api('/api/logout',{});$('messages').replaceChildren();clearImage();$('workspace').hidden=true;$('login-panel').hidden=false;document.body.classList.remove('signed-in');await enter()}catch(e){$('ask-error').textContent=e.message}};
-$('new-chat').onclick=()=>{if(busy)return;version++;thread=crypto.randomUUID();localStorage.setItem('laifu-pilot-thread',thread);$('messages').replaceChildren();$('question').value='';$('ask-error').textContent='';clearImage();welcome();refreshThreads().catch(()=>{})};
+$('new-chat').onclick=()=>{if(busy)return;invalidateBusinessCards();businessCards.clear();businessContext='';version++;thread=crypto.randomUUID();localStorage.setItem('laifu-pilot-thread',thread);$('messages').replaceChildren();$('question').value='';$('ask-error').textContent='';clearImage();welcome();refreshThreads().catch(()=>{})};
 async function submit(){
  const question=$('question').value.trim();if(busy||!question)return;
+ if(/换台|另一台|新设备|换一台|换个设备/.test(question))invalidateBusinessCards();
  if(imageId&&!imageConfirmed){$('ask-error').textContent='请先核对并确认图片识别文字，或移除图片';return}
  version++;setBusy(true);$('ask-error').textContent='';$('request-status').textContent='正在确认问题并查阅资料…';message('user',question);$('question').value='';
  const pending=message('assistant','正在查阅资料并分析，请稍候…');pending.row.classList.add('pending');
- try{const reply=await api('/api/ask',{question,thread,image_id:imageId,image_confirmed:imageConfirmed,image_confirmation:imageId?$('image-observation').value:''});pending.row.remove();renderReply(reply);clearImage();if(reply.handoff?.required)openHumanContact(reply.handoff);await refreshThreads()}
+ try{const reply=await api('/api/ask',{question,thread,image_id:imageId,image_confirmed:imageConfirmed,image_confirmation:imageId?$('image-observation').value:'',...(businessDemo?{business_mode:'guided_demo'}:{})});pending.row.remove();renderReply(reply);clearImage();if(reply.handoff?.required)openHumanContact(reply.handoff);await refreshThreads()}
  catch(error){pending.row.remove();message('assistant','本次咨询未完成：'+error.message);$('ask-error').textContent=error.message;$('question').value=question}
  finally{setBusy(false);$('request-status').textContent='继续补充信息，助手会结合前文分析';if(!$('human-dialog').open&&!window.matchMedia('(pointer:coarse)').matches)$('question').focus()}
 }
