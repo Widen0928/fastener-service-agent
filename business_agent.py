@@ -10,6 +10,18 @@ import re
 BUSINESS_TERMS=('库存','配件','零件','备件','维修记录','维修历史','历史维修','设备档案','设备记录','工单','售后申请')
 
 
+def ticket_draft_requested(*requests):
+    """A later explicit refusal overrides a pending request to prepare a draft."""
+    requested=False
+    for clause in re.split(r'[，,。；;！？!?\n]', '；'.join(requests)):
+        if not re.search(r'工单|售后申请|报修',clause):continue
+        if re.search(r'(不要|不用|无需|不需要|先不|暂不|别|取消|撤销).{0,12}(工单|售后申请|报修)',clause):
+            requested=False
+        elif re.search(r'(准备|生成|创建|建立|申请|提交|开|发起|需要|帮我做).{0,12}(工单|售后申请|报修)',clause) or clause.strip() in ('报修','售后申请'):
+            requested=True
+    return requested
+
+
 def business_request(question, dialogue, history=()):
     if any(word in question for word in ('库存','维修记录','维修历史','历史维修','设备档案','设备记录','工单','售后申请')):return True
     if re.search(r'(查询|查一下|购买|想买|需要).{0,8}(零件|配件|备件)',question):return True
@@ -89,8 +101,12 @@ def run_business_agent(question, history, dialogue, store, owner, thread, *, mod
         if any(w in request for w in ('维修记录','维修历史','历史维修','设备档案','设备记录')):
             device=re.search(r'DEMO-[A-Za-z0-9-]+',request,re.I)
             calls.append(('lookup_device_history',{'model':model,'device_id':device.group().upper() if device else ''}))
-        if any(w in request for w in ('工单','售后申请')):
+        if ticket_draft_requested(original,question):
             calls.append(('prepare_service_ticket',{'symptom':facts.get('symptom') or question,'observations':[x['text'] for x in facts.get('observation_log',[])]}))
+        if not calls:
+            return {'answer':'本轮没有准备工单草稿。需要查询时，请说明零件库存或设备维修记录；需要工单时请明确提出。',
+                    'citations':[],'proposal':None,'trace':[],'mode':'business',
+                    'business':{'demo':True,'selection_mode':selected_mode,'status':'not_requested','context':context,'results':[],'draft':None}}
     else:
         import httpx
         current=model_config or config()
@@ -126,7 +142,7 @@ def run_business_agent(question, history, dialogue, store, owner, thread, *, mod
             value=tools.lookup_parts_stock(model=model,part_query=str(args.get('part_query',''))[:150])
         elif name=='lookup_device_history':
             value=tools.lookup_device_history(model=model,device_id=str(args.get('device_id',''))[:80])
-        elif not any(w in original+' '+question for w in ('工单','售后申请','报修')):
+        elif not ticket_draft_requested(original,question):
             value={'demo':True,'status':'not_requested','message':'尚未收到准备工单的请求，本轮只查询业务。'}
         else:
             symptom=facts.get('symptom','')

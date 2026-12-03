@@ -81,6 +81,17 @@ class BusinessOrchestratorTests(unittest.TestCase):
                 run_business_agent('LFU-80准备工单', [], self.dialogue(), self.store,
                                     'owner-a', 'thread-a', mode='model', model_config={'ready': True})
 
+    def test_negative_or_explanatory_ticket_mentions_do_not_prepare_drafts(self):
+        for question in ('LFU-80不要创建工单，只查库存', 'LFU-80先不准备工单', 'LFU-80工单是什么'):
+            for mode in ('model','guided_demo'):
+                with self.subTest(question=question,mode=mode), \
+                     patch('model_client.chat',return_value=model_reply('prepare_service_ticket',{})), \
+                     patch.object(BusinessTools,'prepare_service_ticket') as prepare:
+                    result=run_business_agent(question,[],self.dialogue(symptom='漏油',business_request='请准备工单'),
+                                              self.store,'owner-a','thread-a',mode=mode,model_config={'ready':True})
+                    prepare.assert_not_called()
+                    self.assertIsNone(result['business'].get('draft'))
+
     def test_timeout_is_displayed_without_inventing_inventory(self):
         timeout = {'status': 'timeout', 'parts': [], 'demo': True}
         with patch.object(BusinessTools, 'lookup_parts_stock', return_value=timeout), \
